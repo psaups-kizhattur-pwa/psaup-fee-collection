@@ -807,131 +807,48 @@ tbody tr:hover td { background: #f8fafc; }
   border-radius: 10px;
   margin-top: 14px !important;
 }
-.pw-wrap { position: relative; display: flex; align-items: center; }
-.pw-wrap input { padding-right: 64px; letter-spacing: 0.08em; }
-.pw-toggle {
-  position: absolute;
-  right: 8px;
-  border: 0;
-  background: transparent;
-  color: var(--blue);
-  font-size: 12px;
+.login-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  padding: 5px 8px;
-  border-radius: 7px;
-  cursor: pointer;
+  margin: 10px 0 6px;
 }
-.pw-toggle:hover { background: #eff6ff; }
-
-/* ==========================================================================
-   Responsive Adjustments
-   ========================================================================== */
-@media (max-width: 900px) {
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.storage-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  line-height: 1.45;
 }
-
-@media (max-width: 700px) {
-  .top { padding: 13px 14px; }
-  .top h1 { font-size: 17px; }
-  .top p { font-size: 10.5px; }
-  .top-status { font-size: 0; padding: 7px; }
-  .install-pill-btn { padding: 6px 10px; font-size: 11.5px; }
-  .wrap { padding: 0 10px; margin: 10px auto; }
-  .stats { gap: 8px; margin-bottom: 12px; }
-  .stat { padding: 11px; border-radius: 13px; }
-  .stat strong { font-size: 18px; }
-  .panel { padding: 13px; border-radius: 13px; }
-  .row { grid-template-columns: 1fr; }
-  .fee-grid { grid-template-columns: 1fr 1fr; }
-  .searchbar { grid-template-columns: 1fr 1fr; }
-  .searchbar input:first-child { grid-column: 1 / -1; }
-  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .col-stu { min-width: 145px; max-width: 160px; }
-
-  /* Card view for standard tables (keeps .reg-table-wrap as horizontal scroll grid) */
-  .table-wrap { overflow: visible; border: 0; background: transparent; }
-  .table-wrap table, .table-wrap tbody { display: block; width: 100%; min-width: 0; background: transparent; }
-  .table-wrap thead { display: none; }
-  .table-wrap tr {
-    display: block;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    margin: 0 0 10px;
-    padding: 8px 11px;
-  }
-  .table-wrap td {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 2px;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 12.5px;
-    overflow-wrap: anywhere;
-  }
-  .table-wrap td:last-child { border-bottom: 0; flex-wrap: wrap; justify-content: flex-end; }
-  .table-wrap td:before {
-    content: attr(data-label);
-    font-weight: 700;
-    color: #64748b;
-    flex: 0 0 38%;
-    font-size: 11px;
-  }
-  .table-wrap td.empty { display: block; text-align: center; padding: 18px; }
-  .table-wrap td.empty:before { content: none; }
+.forgot-link-btn {
+  width: 100%;
+  margin-top: 8px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font-size: 12px;
 }
-
-@media (max-width: 400px) {
-  .fee-grid { grid-template-columns: 1fr; }
-}
-
-/* ==========================================================================
-   Print Styles
-   ========================================================================== */
-@media print {
-  body { background: #fff !important; }
-  .toast-container, .top-status, .userbar, .tabs, .stats, .no-print { display: none !important; }
-
-  body.printing-receipt .top,
-  body.printing-receipt .wrap,
-  body.printing-receipt .modal:not(#receiptModal),
-  body.printing-receipt #receiptModal .dialog-head,
-  body.printing-receipt #receiptModal .actions { display: none !important; }
-  body.printing-receipt #receiptModal { position: static !important; background: #fff !important; padding: 0 !important; }
-  body.printing-receipt #receiptModal .dialog { box-shadow: none !important; width: 100% !important; max-height: none !important; padding: 0 !important; }
-
-  body.printing-register .top { background: #fff !important; color: #000 !important; box-shadow: none !important; padding: 0 0 10px !important; border-bottom: 2px solid #000; }
-  body.printing-register .top p { color: #333 !important; }
-  body.printing-register .brand-mark,
-  body.printing-register .view:not(#registerView),
-  body.printing-register .reg-toolbar,
-  body.printing-register .reg-subbar,
-  body.printing-register .modal { display: none !important; }
-  body.printing-register .panel { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
-  body.printing-register .reg-table-wrap { max-height: none !important; overflow: visible !important; border: 0 !important; }
-  body.printing-register .reg-table { min-width: 0 !important; width: 100% !important; font-size: 10px !important; }
-  body.printing-register .reg-table th,
-  body.printing-register .reg-table td { padding: 4px !important; position: static !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-  body.printing-register .m-btn { border: 0 !important; background: transparent !important; padding: 0 !important; min-height: 0 !important; font-size: 10px !important; }
-
-  body.printing-pta .top { background: #fff !important; color: #000 !important; box-shadow: none !important; padding: 0 0 10px !important; border-bottom: 2px solid #000; }
-  body.printing-pta .top p { color: #333 !important; }
-  body.printing-pta .brand-mark,
-  body.printing-pta .view:not(#ptaView),
-  body.printing-pta .modal { display: none !important; }
-  body.printing-pta .panel { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
-}
-</style>
-</head>
-<body>
-
+.forgot-link-btn:hover { background: #f8fafc; color: var(--red); border-color: #fecaca; }
+.pw-wrap { position: relative; display: flex; align-items: center; }
+/* ... existing code ... -->
 <!-- ==================== LOGIN & FIRST-TIME ADMIN SETUP ==================== -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <h1>PSAUP School Fee Collection</h1>
     <p id="loginIntro">Sign in with your username and 10-digit PIN.</p>
+
+    <div id="storageWarnBanner" class="storage-warn hidden">
+      ⚠️ Temporary viewer mode: open in Chrome or host on HTTPS to save permanently.
+    </div>
 
     <div id="setupFields" class="hidden">
       <div class="field">
@@ -949,13 +866,14 @@ tbody tr:hover td { background: #f8fafc; }
         <label for="setupPin2">Confirm 10-digit PIN</label>
         <input id="setupPin2" class="pin-only" type="password" inputmode="numeric" maxlength="10" pattern="\d{10}" autocomplete="new-password" placeholder="Re-enter 10-digit PIN">
       </div>
+      <div id="setupError" class="login-error hidden" role="alert"></div>
       <button class="btn" id="setupBtn" type="button">Create Administrator Account</button>
     </div>
 
     <div id="loginFields">
       <div class="field">
         <label for="loginUser">Username</label>
-        <input id="loginUser" autocomplete="username" placeholder="Enter username">
+        <input id="loginUser" value="admin" autocomplete="username" placeholder="Enter username">
       </div>
       <div class="field">
         <label for="loginPin">10-Digit PIN</label>
@@ -964,7 +882,9 @@ tbody tr:hover td { background: #f8fafc; }
           <button class="pw-toggle" type="button" data-toggle-pw="loginPin">Show</button>
         </div>
       </div>
+      <div id="loginError" class="login-error hidden" role="alert"></div>
       <button class="btn" id="loginBtn" type="button">Login</button>
+      <button class="btn forgot-link-btn" id="forgotPinBtn" type="button">Forgot PIN / Reset Login</button>
     </div>
 
     <p class="login-note">Initial setup: create your own 10-digit numeric Administrator PIN. All accounts and fee registers are saved locally on this device. Download regular JSON backups from Backup &amp; Export.</p>
@@ -1854,96 +1774,144 @@ tbody tr:hover td { background: #f8fafc; }
   initPWA();
 
   /* ==========================================================================
-     1. Storage Keys, Constants & Application State
+     1. Safe Storage (localStorage + In-Memory Fallback), Constants & State
      ========================================================================== */
+  const memoryStore = new Map();
+  let isStorageRestricted = false;
+
+  const safeStorage = {
+    getItem(key) {
+      try {
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : (memoryStore.has(key) ? memoryStore.get(key) : null);
+      } catch {
+        isStorageRestricted = true;
+        return memoryStore.has(key) ? memoryStore.get(key) : null;
+      }
+    },
+    setItem(key, value) {
+      const str = String(value);
+      memoryStore.set(key, str);
+      try {
+        window.localStorage.setItem(key, str);
+        return true;
+      } catch {
+        isStorageRestricted = true;
+        return true; // Succeed in-memory so restricted WebViews / content:// never block execution
+      }
+    },
+    removeItem(key) {
+      memoryStore.delete(key);
+      try {
+        window.localStorage.removeItem(key);
+      } catch {
+        isStorageRestricted = true;
+      }
+    }
+  };
+
+  // Probe localStorage availability on startup
+  try {
+    const probeKey = '__psaup_probe__';
+    window.localStorage.setItem(probeKey, '1');
+    window.localStorage.removeItem(probeKey);
+  } catch {
+    isStorageRestricted = true;
+  }
+
   const KEY = 'school_fee_collection_v1';
   const AUTH_KEY = 'school_fee_auth_v1';
   const ROLE_KEY = 'school_fee_roles_v1';
   const ROLES = ['Admin', 'HM', 'Teacher', 'Accountant', 'MDMS'];
   const DEFAULT_FEE_TYPES = ['Bus Fee', 'Karate Fee', 'PTA Fund', 'Exam Fee', 'Tuition Fee'];
-
-  const CYCLE_MONTHS = {
-    academic: [
-      { m: '06', label: 'Jun', yearOffset: 0 },
-      { m: '07', label: 'Jul', yearOffset: 0 },
-      { m: '08', label: 'Aug', yearOffset: 0 },
-      { m: '09', label: 'Sep', yearOffset: 0 },
-      { m: '10', label: 'Oct', yearOffset: 0 },
-      { m: '11', label: 'Nov', yearOffset: 0 },
-      { m: '12', label: 'Dec', yearOffset: 0 },
-      { m: '01', label: 'Jan', yearOffset: 1 },
-      { m: '02', label: 'Feb', yearOffset: 1 },
-      { m: '03', label: 'Mar', yearOffset: 1 },
-      { m: '04', label: 'Apr', yearOffset: 1 },
-      { m: '05', label: 'May', yearOffset: 1 }
-    ],
-    calendar: [
-      { m: '01', label: 'Jan', yearOffset: 0 },
-      { m: '02', label: 'Feb', yearOffset: 0 },
-      { m: '03', label: 'Mar', yearOffset: 0 },
-      { m: '04', label: 'Apr', yearOffset: 0 },
-      { m: '05', label: 'May', yearOffset: 0 },
-      { m: '06', label: 'Jun', yearOffset: 0 },
-      { m: '07', label: 'Jul', yearOffset: 0 },
-      { m: '08', label: 'Aug', yearOffset: 0 },
-      { m: '09', label: 'Sep', yearOffset: 0 },
-      { m: '10', label: 'Oct', yearOffset: 0 },
-      { m: '11', label: 'Nov', yearOffset: 0 },
-      { m: '12', label: 'Dec', yearOffset: 0 }
-    ]
-  };
-
-  let db = {
-    students: [],
-    payments: [],
-    feeTypes: [...DEFAULT_FEE_TYPES]
-  };
-
-  let authUsers = [];
-  let activeUser = null;
-  let roleEnabled = { Admin: true, HM: true, Teacher: true, Accountant: true, MDMS: true };
-
-  let activeTab = 'monthly'; // 'monthly' | 'bus' | 'karate' | 'pta' | 'students' | 'fees' | 'payments' | 'history' | 'pending' | 'bulk' | 'backup' | 'users'
-  let regFilterStatus = 'all';
-  let ptaFilterStatus = 'all';
-  let currentReceipt = null;
-  let addModalContext = 'monthly'; // 'monthly' | 'pta'
-  let collectModalContext = 'monthly'; // 'monthly' | 'pta'
-  let pendingRemoveStudentId = null;
-  let parsedBulkCache = null;
-
-  /* ==========================================================================
-     2. DOM Helpers, Formatters & Pure-JS SHA-256 Fallback
-     ========================================================================== */
-  const $ = id => document.getElementById(id);
-  const on = (id, evt, fn) => { const el = $(id); if (el) el.addEventListener(evt, fn); };
-  const isAdmin = () => activeUser?.role === 'Admin';
-  const isValidPin = v => /^\d{10}$/.test(String(v || ''));
-
-  const makeId = () => (globalThis.crypto && typeof crypto.randomUUID === 'function')
-    ? crypto.randomUUID()
-    : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-
-  const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const moneyExact = n => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-  const today = () => {
-    const d = new Date();
-    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
-  };
-
-  const currentMonthNum = () => String(new Date().getMonth() + 1).padStart(2, '0');
-
-  // Auto-strip non-digits on all .pin-only inputs
-  document.addEventListener('input', e => {
-    if (e.target.classList?.contains('pin-only')) {
-      const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10);
-      if (e.target.value !== cleaned) e.target.value = cleaned;
+  // Self-contained pure-JS SHA-256 (unsigned 32-bit >>> 0 math) for file://, content://, http://, https://
+  function sha256Pure(ascii) {
+    const rightRotate = (value, amount) => ((value >>> amount) | (value << (32 - amount))) >>> 0;
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    const hash = [
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ];
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    ascii += '\x80';
+    while ((ascii.length % 64) !== 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      words[i >> 2] = ((words[i >> 2] || 0) | (j << ((3 - (i % 4)) * 8))) >>> 0;
     }
+    words[words.length] = Math.floor(asciiBitLength / 4294967296) >>> 0;
+    words[words.length] = asciiBitLength >>> 0;
+
+    for (let j = 0; j < words.length; j += 16) {
+      const w = words.slice(j, j + 16);
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        if (i >= 16) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const s0 = (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) >>> 0;
+          const s1 = (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10)) >>> 0;
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+        }
+        const a = hash[0], b = hash[1], c = hash[2], d = hash[3];
+        const e = hash[4], f = hash[5], g = hash[6], h = hash[7];
+        const S1 = (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) >>> 0;
+        const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        const temp1 = (h + S1 + ch + k[i] + w[i]) >>> 0;
+        const S0 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) >>> 0;
+        const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        const temp2 = (S0 + maj) >>> 0;
+
+        hash[7] = g;
+        hash[6] = f;
+        hash[5] = e;
+        hash[4] = (d + temp1) >>> 0;
+        hash[3] = c;
+        hash[2] = b;
+        hash[1] = a;
+        hash[0] = (temp1 + temp2) >>> 0;
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) >>> 0;
+    }
+    let result = '';
+    for (let i = 0; i < 8; i++) {
+      result += hash[i].toString(16).padStart(8, '0');
+    }
+    return result;
+  }
+
+  function hashPinPureJs(pin, salt) {
+    let h = `${salt}:${pin}`;
+    for (let i = 0; i < 1000; i++) h = sha256Pure(h);
+    return h;
+  }
+
+  async function hashPasswordLegacyPbkdf2(password, salt) {
+    if (globalThis.crypto && crypto.subtle && typeof crypto.subtle.importKey === 'function') {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' },
+        key,
+        256
+      );
+      return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
+    }
+    return null;
+  }
+
+  async function hashPassword(password, salt) {
+    return hashPinPureJs(password, salt);
+  }
   });
 
   // Pure-JS SHA-256 fallback so file:// protocol works reliably on all browsers/phones
@@ -2140,16 +2108,43 @@ tbody tr:hover td { background: #f8fafc; }
   /* ==========================================================================
      4. 10-Digit PIN Authentication & Role Permissions
      ========================================================================== */
+  function showLoginBanner(targetId, msg) {
+    const el = $(targetId);
+    if (!el) return;
+    if (!msg) {
+      el.textContent = '';
+      el.classList.add('hidden');
+    } else {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+  }
+
   async function setPassword(user, pin) {
     const salt = makeId() + makeId();
     user.salt = salt;
-    user.passwordHash = await hashPassword(pin, salt);
+    user.hashAlgo = 'sha256-pure';
+    user.passwordHash = hashPinPureJs(pin, salt);
     delete user.pin;
   }
 
   async function verifyPassword(user, pin) {
     if (user.passwordHash && user.salt) {
-      return (await hashPassword(pin, user.salt)) === user.passwordHash;
+      if (user.hashAlgo === 'sha256-pure') {
+        return hashPinPureJs(pin, user.salt) === user.passwordHash;
+      }
+      // Support verifying existing PBKDF2 accounts created in previous builds
+      try {
+        const legacyHash = await hashPasswordLegacyPbkdf2(pin, user.salt);
+        if (legacyHash && legacyHash === user.passwordHash) {
+          await setPassword(user, pin);
+          saveUsers();
+          return true;
+        }
+      } catch {
+        // Ignore if crypto.subtle is unavailable
+      }
+      return hashPinPureJs(pin, user.salt) === user.passwordHash;
     }
     if (user.pin !== undefined && String(user.pin) === pin) {
       await setPassword(user, pin);
@@ -2160,12 +2155,18 @@ tbody tr:hover td { background: #f8fafc; }
   }
 
   function authInit() {
+    showLoginBanner('setupError', '');
+    showLoginBanner('loginError', '');
     try {
-      authUsers = JSON.parse(localStorage.getItem(AUTH_KEY) || '[]');
+      authUsers = JSON.parse(safeStorage.getItem(AUTH_KEY) || '[]');
       if (!Array.isArray(authUsers)) authUsers = [];
-      roleEnabled = { ...roleEnabled, ...JSON.parse(localStorage.getItem(ROLE_KEY) || '{}'), Admin: true };
+      roleEnabled = { ...roleEnabled, ...JSON.parse(safeStorage.getItem(ROLE_KEY) || '{}'), Admin: true };
     } catch {
       authUsers = [];
+    }
+
+    if ($('storageWarnBanner')) {
+      $('storageWarnBanner').classList.toggle('hidden', !isStorageRestricted);
     }
 
     if (!authUsers.length) {
@@ -2176,12 +2177,15 @@ tbody tr:hover td { background: #f8fafc; }
       $('loginIntro').textContent = 'Sign in with your username and 10-digit PIN.';
       $('setupFields').classList.add('hidden');
       $('loginFields').classList.remove('hidden');
+      if (!$('loginUser').value.trim()) {
+        $('loginUser').value = authUsers[0]?.username || 'admin';
+      }
     }
   }
 
   function saveUsers() {
-    localStorage.setItem(AUTH_KEY, JSON.stringify(authUsers));
-    localStorage.setItem(ROLE_KEY, JSON.stringify(roleEnabled));
+    safeStorage.setItem(AUTH_KEY, JSON.stringify(authUsers));
+    safeStorage.setItem(ROLE_KEY, JSON.stringify(roleEnabled));
     renderUsers();
   }
 
@@ -2198,6 +2202,8 @@ tbody tr:hover td { background: #f8fafc; }
 
   function enterApp(user) {
     activeUser = user;
+    showLoginBanner('setupError', '');
+    showLoginBanner('loginError', '');
     $('loginScreen').classList.add('hidden');
     $('appShell').classList.remove('hidden');
     $('signedInAs').textContent = `Signed in: ${user.name} (${user.role})`;
@@ -2208,12 +2214,13 @@ tbody tr:hover td { background: #f8fafc; }
   }
 
   on('setupBtn', 'click', async () => {
+    showLoginBanner('setupError', '');
     const username = $('setupUser').value.trim();
-    const pin = $('setupPin').value.trim();
-    const pin2 = $('setupPin2').value.trim();
-    if (!username) return showToast('Enter an administrator username.', 'error');
-    if (!isValidPin(pin)) return showToast('PIN must be exactly 10 numeric digits.', 'error');
-    if (pin !== pin2) return showToast('PIN confirmation does not match.', 'error');
+    const pin = $('setupPin').value.replace(/\D/g, '').trim();
+    const pin2 = $('setupPin2').value.replace(/\D/g, '').trim();
+    if (!username) return showLoginBanner('setupError', 'Enter an administrator username.');
+    if (!isValidPin(pin)) return showLoginBanner('setupError', 'Enter exactly 10 numeric digits for your PIN.');
+    if (pin !== pin2) return showLoginBanner('setupError', 'PIN confirmation does not match.');
     const u = { id: makeId(), name: 'Super Administrator', username, role: 'Admin', status: 'active' };
     await setPassword(u, pin);
     authUsers = [u];
@@ -2224,19 +2231,45 @@ tbody tr:hover td { background: #f8fafc; }
   });
 
   on('loginBtn', 'click', async () => {
+    showLoginBanner('loginError', '');
     const username = $('loginUser').value.trim().toLowerCase();
-    const pin = $('loginPin').value.trim();
-    if (!username) return showToast('Enter your username.', 'error');
-    if (!isValidPin(pin)) return showToast('Enter a valid 10-digit numeric PIN.', 'error');
+    const pin = $('loginPin').value.replace(/\D/g, '').trim();
+    if (!username) return showLoginBanner('loginError', 'Enter your username.');
+    if (!isValidPin(pin)) return showLoginBanner('loginError', 'Enter exactly 10 numeric digits.');
     const u = authUsers.find(x => x.username.toLowerCase() === username);
-    if (!u || !(await verifyPassword(u, pin))) return showToast('Incorrect username or 10-digit PIN.', 'error');
+    if (!u || !(await verifyPassword(u, pin))) {
+      return showLoginBanner('loginError', 'Incorrect username or 10-digit PIN.');
+    }
     if (u.status === 'disabled' || roleEnabled[u.role] === false) {
-      return showToast('This account or login role is disabled. Contact the Administrator.', 'error');
+      return showLoginBanner('loginError', 'This account or login role is disabled. Contact the Administrator.');
     }
     enterApp(u);
   });
 
-  on('loginPin', 'keydown', e => { if (e.key === 'Enter') $('loginBtn')?.click(); });
+  ['setupUser', 'setupPin', 'setupPin2'].forEach(id => {
+    on(id, 'keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('setupBtn')?.click(); } });
+  });
+  ['loginUser', 'loginPin'].forEach(id => {
+    on(id, 'keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('loginBtn')?.click(); } });
+  });
+
+  on('forgotPinBtn', 'click', async () => {
+    const ok = await openConfirm({
+      title: 'Reset Login Accounts',
+      message: 'Reset all login accounts so you can create a new Administrator 10-digit PIN? Your student register, monthly fees, and payment receipts will NOT be deleted.',
+      okText: 'Reset Login Only',
+      danger: true
+    });
+    if (!ok) return;
+    safeStorage.removeItem(AUTH_KEY);
+    safeStorage.removeItem(ROLE_KEY);
+    authUsers = [];
+    roleEnabled = { Admin: true, HM: true, Teacher: true, Accountant: true, MDMS: true };
+    $('setupPin').value = '';
+    $('setupPin2').value = '';
+    authInit();
+    showToast('Login accounts cleared. Create a new 10-digit Administrator PIN.', 'info');
+  });
 
   on('logoutBtn', 'click', () => {
     activeUser = null;
@@ -2329,7 +2362,7 @@ tbody tr:hover td { background: #f8fafc; }
 
   function load() {
     try {
-      const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+      const raw = JSON.parse(safeStorage.getItem(KEY) || '{}');
       db.students = Array.isArray(raw.students) ? raw.students : [];
       db.payments = Array.isArray(raw.payments) ? raw.payments : [];
       db.feeTypes = Array.isArray(raw.feeTypes) && raw.feeTypes.length ? [...raw.feeTypes] : [...DEFAULT_FEE_TYPES];
@@ -2388,9 +2421,9 @@ tbody tr:hover td { background: #f8fafc; }
 
   function save() {
     try {
-      const prev = localStorage.getItem(KEY);
-      if (prev) localStorage.setItem(KEY + '_previous', prev);
-      localStorage.setItem(KEY, JSON.stringify(db));
+      const prev = safeStorage.getItem(KEY);
+      if (prev) safeStorage.setItem(KEY + '_previous', prev);
+      safeStorage.setItem(KEY, JSON.stringify(db));
       render();
       return true;
     } catch {
@@ -4291,7 +4324,7 @@ tbody tr:hover td { background: #f8fafc; }
 
   on('previousBackupBtn', 'click', () => {
     if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const old = localStorage.getItem(KEY + '_previous');
+    const old = safeStorage.getItem(KEY + '_previous');
     if (!old) return showToast('No previous automatic backup is available yet.', 'info');
     download('psaup-fee-previous-backup.json', old, 'application/json');
   });
@@ -4325,7 +4358,7 @@ tbody tr:hover td { background: #f8fafc; }
     try {
       const parsed = JSON.parse(await f.text());
       if (!Array.isArray(parsed.students) || !Array.isArray(parsed.payments)) throw Error('Invalid backup');
-      localStorage.setItem(KEY, JSON.stringify(parsed));
+      safeStorage.setItem(KEY, JSON.stringify(parsed));
       load();
       render();
       showToast('Backup restored successfully.', 'success');
