@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fee Register">
-<meta name="description" content="PSAUP School Fee Collection & Monthly Register - Offline-ready student fee management">
-<title>PSAUP School Fee Collection &amp; Monthly Register</title>
+<meta name="description" content="PSAUP School Fee Collection & Fee Registers - Monthly & One-Time Fee Management">
+<title>PSAUP School Fee Collection &amp; Fee Registers</title>
 <style>
 /* ==========================================================================
    Design Tokens & Base Reset
@@ -99,7 +99,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .top p { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
 
 .top-status {
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -124,7 +123,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   align-items: center;
   gap: 8px;
 }
-.header-actions .top-status { margin-left: 0; }
 
 .install-pill-btn {
   display: inline-flex;
@@ -229,7 +227,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .ic-teal { background: #ccfbf1; color: #0f766e; }
 
 /* ==========================================================================
-   Navigation Tabs
+   Navigation Tabs & Dynamic Fee Section Pills
    ========================================================================== */
 .tabs {
   position: sticky;
@@ -258,6 +256,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-size: 12.5px;
   color: #475569;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   transition: background 0.15s, color 0.15s;
 }
 .tab:hover { background: #f1f5f9; color: #0f172a; }
@@ -267,6 +268,71 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-color: var(--navy);
   box-shadow: 0 2px 8px rgba(16, 29, 53, 0.2);
 }
+
+.tab-divider {
+  width: 1px;
+  background: var(--line);
+  margin: 4px 2px;
+  flex-shrink: 0;
+}
+
+.type-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.type-badge.monthly { background: #dbeafe; color: #1e40af; }
+.type-badge.onetime { background: #f3e8ff; color: #6b21a8; }
+.tab.active .type-badge.monthly { background: rgba(255,255,255,0.2); color: #fff; }
+.tab.active .type-badge.onetime { background: rgba(255,255,255,0.2); color: #fff; }
+
+/* Dynamic Fee Section Switcher Bar inside Register Workspace */
+.fee-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.fee-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.fee-pill-btn:hover { border-color: var(--blue); background: #eff6ff; }
+.fee-pill-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  box-shadow: 0 3px 10px rgba(16, 29, 53, 0.18);
+}
+.fee-pill-btn.active .type-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.fee-pill-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+}
+.fee-pill-btn.active .fee-pill-count { background: rgba(255, 255, 255, 0.18); color: #e2e8f0; }
 
 /* ==========================================================================
    Panels, Forms & Buttons
@@ -408,11 +474,11 @@ tbody tr:hover td { background: #f8fafc; }
 }
 
 /* ==========================================================================
-   School Monthly Register & Dedicated Fee Sections
+   KPI Strip, Toolbars & 12-Month Register Grid
    ========================================================================== */
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -427,29 +493,6 @@ tbody tr:hover td { background: #f8fafc; }
 .kpi-card.kpi-green strong { color: var(--green-ink); }
 .kpi-card.kpi-amber strong { color: var(--amber-ink); }
 .kpi-card.kpi-blue strong { color: var(--blue); }
-
-.mode-switch {
-  display: inline-flex;
-  background: #e2e8f0;
-  padding: 3px;
-  border-radius: 10px;
-  gap: 4px;
-}
-.mode-switch button {
-  border: 0;
-  background: transparent;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #475569;
-  cursor: pointer;
-}
-.mode-switch button.active {
-  background: #fff;
-  color: var(--navy);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
-}
 
 .reg-toolbar {
   display: grid;
@@ -538,7 +581,6 @@ tbody tr:hover td { background: #f8fafc; }
   color: #1e3a8a;
 }
 
-/* 12-Month Register Grid */
 .reg-table-wrap {
   overflow-x: auto;
   overflow-y: auto;
@@ -553,7 +595,7 @@ tbody tr:hover td { background: #f8fafc; }
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
-  min-width: 1260px;
+  min-width: 1280px;
   background: #fff;
 }
 .reg-table th, .reg-table td {
@@ -589,7 +631,7 @@ tbody tr:hover td { background: #f8fafc; }
 .sticky-col { position: sticky; background: #fff; z-index: 2; }
 .col-sl { left: 0; width: 46px; min-width: 46px; text-align: center !important; }
 .col-stu { left: 46px; min-width: 185px; max-width: 215px; box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05); }
-.col-rate { min-width: 82px; text-align: center !important; }
+.col-rate { min-width: 86px; text-align: center !important; }
 .reg-table tbody tr:hover td { background: #f8fafc; }
 .reg-table tbody tr:hover td.sticky-col { background: #f8fafc; }
 
@@ -647,8 +689,57 @@ tbody tr:hover td { background: #f8fafc; }
   border-radius: 14px;
 }
 .reg-empty-box h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
-.reg-empty-box p { margin: 0 auto 14px; max-width: 480px; color: var(--muted); font-size: 13px; }
+.reg-empty-box p { margin: 0 auto 14px; max-width: 520px; color: var(--muted); font-size: 13px; }
 .reg-empty-box .actions { justify-content: center; }
+
+/* Master List Selection Modal Rows */
+.master-select-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.master-stu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 11px;
+  background: #f8fafc;
+  transition: background 0.12s, border-color 0.12s;
+}
+.master-stu-row.checked {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+.master-stu-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+.master-stu-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+}
+.master-stu-rate {
+  width: 104px;
+  min-height: 32px !important;
+  padding: 4px 8px !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: right;
+  background: #fff !important;
+}
 
 /* ==========================================================================
    Modals & Receipt
@@ -674,7 +765,7 @@ tbody tr:hover td { background: #f8fafc; }
   overflow-y: auto;
   box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
 }
-.dialog.wide { width: min(680px, 100%); }
+.dialog.wide { width: min(740px, 100%); }
 
 .dialog-head {
   display: flex;
@@ -698,27 +789,6 @@ tbody tr:hover td { background: #f8fafc; }
   place-items: center;
 }
 .icon-close:hover { background: #e2e8f0; }
-
-.modal-tabs {
-  display: flex;
-  gap: 6px;
-  background: #f1f5f9;
-  padding: 4px;
-  border-radius: 10px;
-  margin-bottom: 14px;
-}
-.modal-tab {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 12.5px;
-  color: #475569;
-  cursor: pointer;
-}
-.modal-tab.active { background: #fff; color: var(--navy); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
 
 .receipt {
   border: 1.5px dashed #94a3b8;
@@ -915,7 +985,7 @@ tbody tr:hover td { background: #f8fafc; }
 
 @media print {
   body { background: #fff; }
-  .no-print, .top, .userbar, .stats, .tabs, .toast-container { display: none !important; }
+  .no-print, .top, .userbar, .stats, .tabs, .toast-container, .fee-switcher-bar { display: none !important; }
   .wrap { max-width: 100%; margin: 0; padding: 0; }
   .panel { border: 0; box-shadow: none; padding: 0; }
   .reg-table-wrap { max-height: none; overflow: visible; border: 1px solid #94a3b8; }
@@ -992,7 +1062,7 @@ tbody tr:hover td { background: #f8fafc; }
       <div class="brand-mark">SF</div>
       <div class="brand-copy">
         <h1>PSAUP School Fee Collection</h1>
-        <p>Monthly Fee Register · Bus Fee, Karate, PTA Fund &amp; Receipts</p>
+        <p>Unified Monthly &amp; One-Time Fee Registers · Master Student List &amp; Receipts</p>
       </div>
       <div class="header-actions no-print">
         <button class="install-pill-btn" id="headerInstallBtn" type="button" title="Install app on mobile phone">📲 Install App</button>
@@ -1013,7 +1083,7 @@ tbody tr:hover td { background: #f8fafc; }
 
     <!-- Top KPI Dashboard -->
     <section class="stats">
-      <div class="stat"><div class="stat-label"><span class="stat-icon ic-blue">♙</span><small>Total students</small></div><strong id="totalStudents">0</strong><em>Registered profiles</em></div>
+      <div class="stat"><div class="stat-label"><span class="stat-icon ic-blue">♙</span><small>Master students</small></div><strong id="totalStudents">0</strong><em>Total student profiles</em></div>
       <div class="stat"><div class="stat-label"><span class="stat-icon ic-green">₹</span><small>Total collected</small></div><strong id="totalCollected">₹0</strong><em>All recorded payments</em></div>
       <div class="stat"><div class="stat-label"><span class="stat-icon ic-purple">▤</span><small>Transactions</small></div><strong id="totalTransactions">0</strong><em>Payment receipts</em></div>
       <div class="stat"><div class="stat-label"><span class="stat-icon ic-amber">◷</span><small>Pending amount</small></div><strong id="totalPending">₹0</strong><em>Outstanding balance</em></div>
@@ -1021,50 +1091,42 @@ tbody tr:hover td { background: #f8fafc; }
       <div class="stat"><div class="stat-label"><span class="stat-icon ic-teal">↗</span><small>Collected today</small></div><strong id="todayCollected">₹0</strong><em>Payments dated today</em></div>
     </section>
 
-    <!-- Main Navigation Tabs -->
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="monthly" type="button">Monthly Register</button>
-      <button class="tab" data-tab="bus" type="button">🚌 Bus Fee</button>
-      <button class="tab" data-tab="karate" type="button">🥋 Karate</button>
-      <button class="tab" data-tab="pta" type="button">🏫 PTA Fund</button>
-      <button class="tab" data-tab="students" type="button">Student Register</button>
-      <button class="tab" data-tab="fees" type="button">Fee Types</button>
-      <button class="tab" data-tab="payments" type="button">Fee Collection</button>
-      <button class="tab" data-tab="history" type="button">Payment History</button>
-      <button class="tab" data-tab="pending" type="button">Pending Fees</button>
-      <button class="tab" data-tab="bulk" type="button">Bulk Import</button>
-      <button class="tab" data-tab="backup" type="button">Backup &amp; Export</button>
-      <button class="tab hidden" id="usersTab" data-tab="users" type="button">User Management</button>
-    </nav>
+    <!-- Dynamic Navigation Bar (Core Views + All Configured Fee Sections) -->
+    <nav class="tabs" id="mainNavTabs" role="tablist"></nav>
 
-    <!-- ==================== SHARED 12-MONTH REGISTER VIEW (Monthly / Bus / Karate / PTA Monthly) ==================== -->
-    <section id="registerView" class="view">
+    <!-- ==================== UNIFIED FEE REGISTERS WORKSPACE (MONTHLY & ONE-TIME) ==================== -->
+    <section id="registersView" class="view">
       <div class="panel">
+        <!-- Quick-Switch Pills for All Configured Fee Sections -->
+        <div class="fee-switcher-bar no-print" id="feeSectionPills"></div>
+
+        <!-- Dynamic Header & Primary Actions -->
         <div class="panel-head">
           <div>
-            <h2 id="regHeading">Monthly Fee Register</h2>
-            <p class="note" id="regSubMeta" style="margin-top:2px">Click any month cell to collect fee or view receipt. Click a student's rate badge to edit.</p>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <h2 id="activeFeeTitle">Fee Register</h2>
+              <span id="activeFeeTypeBadge" class="type-badge monthly">Monthly</span>
+            </div>
+            <p class="note" id="activeFeeSubtitle" style="margin-top:3px"></p>
           </div>
           <div class="actions no-print" style="margin-top:0">
-            <div id="regPtaModeSwitch" class="mode-switch hidden">
-              <button type="button" id="btnSwitchPtaAnnual">Annual / One-Time</button>
-              <button type="button" class="active">Monthly Register</button>
-            </div>
-            <button class="btn green admin-only-btn" id="openAddToRegBtn" type="button">+ Add / Enroll Student</button>
-            <button class="btn secondary" id="exportRegCsvBtn" type="button">Export Register CSV</button>
-            <button class="btn secondary" id="printRegBtn" type="button">Print Register</button>
+            <button class="btn green admin-only-btn" id="openMasterSelectBtn" type="button">👥 Select Students from Master List</button>
+            <button class="btn secondary admin-only-btn" id="openQuickNewStudentBtn" type="button">+ Add New Student</button>
+            <button class="btn secondary" id="exportActiveRegCsvBtn" type="button">Export CSV</button>
+            <button class="btn secondary" id="printActiveRegBtn" type="button">Print</button>
           </div>
         </div>
 
-        <!-- KPI Strip -->
+        <!-- 5-Card KPI Strip -->
         <div class="kpi-strip">
-          <div class="kpi-card"><small>Enrolled Students</small><strong id="rkEnrolled">0</strong></div>
-          <div class="kpi-card kpi-green"><small>Collected (Year)</small><strong id="rkCollected">₹0</strong></div>
-          <div class="kpi-card kpi-amber"><small>Pending (Elapsed Months)</small><strong id="rkPending">₹0</strong></div>
-          <div class="kpi-card kpi-blue"><small>Collected Today</small><strong id="rkToday">₹0</strong></div>
+          <div class="kpi-card"><small id="kpi1Label">Enrolled Students</small><strong id="kpi1Val">0</strong></div>
+          <div class="kpi-card"><small id="kpi2Label">Expected Total</small><strong id="kpi2Val">₹0</strong></div>
+          <div class="kpi-card kpi-green"><small id="kpi3Label">Collected (Year)</small><strong id="kpi3Val">₹0</strong></div>
+          <div class="kpi-card kpi-amber"><small id="kpi4Label">Pending Balance</small><strong id="kpi4Val">₹0</strong></div>
+          <div class="kpi-card kpi-blue"><small id="kpi5Label">Collected Today</small><strong id="kpi5Val">₹0</strong></div>
         </div>
 
-        <!-- Toolbar & Filters -->
+        <!-- Unified Toolbar -->
         <div class="reg-toolbar no-print">
           <div class="field">
             <label for="regYear">Academic Year</label>
@@ -1074,14 +1136,7 @@ tbody tr:hover td { background: #f8fafc; }
               <option value="2027-28">2027-28</option>
             </select>
           </div>
-          <div class="field" id="regFeeTypeWrap">
-            <label for="regFeeType">Fee Category</label>
-            <div style="display:flex;gap:5px">
-              <select id="regFeeType" style="flex:1"></select>
-              <button class="btn secondary sm admin-only-btn" id="quickAddFeeTypeBtn" type="button" title="Add new fee category">+</button>
-            </div>
-          </div>
-          <div class="field">
+          <div class="field" id="regCycleWrap">
             <label for="regCycle">Month Cycle</label>
             <select id="regCycle">
               <option value="academic">Academic (Jun – May)</option>
@@ -1102,70 +1157,21 @@ tbody tr:hover td { background: #f8fafc; }
           </div>
         </div>
 
-        <!-- Filter Chips & Quick 1-Click Mode -->
+        <!-- Filter Chips & Quick Collect Controls -->
         <div class="reg-subbar no-print">
-          <div class="chip-group" id="regStatusChips">
-            <button class="filter-chip active" data-reg-filter="all" type="button">All Students</button>
-            <button class="filter-chip" data-reg-filter="unpaid_month" type="button" id="unpaidMonthChip">Unpaid This Month</button>
-            <button class="filter-chip" data-reg-filter="fully_paid" type="button">Fully Paid</button>
-          </div>
+          <div class="chip-group" id="regStatusChips"></div>
 
-          <div class="quick-toggle" title="When ON, clicking an unpaid or partial month immediately marks it Paid in Cash with a toast Undo option">
+          <div id="monthlyQuickWrap" class="quick-toggle" title="When ON, clicking an unpaid or partial month immediately marks it Paid in Cash with a toast Undo option">
             <label class="switch">
               <input type="checkbox" id="quickModeToggle">
               <span class="slider"></span>
             </label>
             <span>Quick 1-Click Mode</span>
           </div>
-        </div>
 
-        <!-- Dynamic 12-Month Register Table Container -->
-        <div id="regGridContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== DEDICATED PTA FUND ANNUAL VIEW ==================== -->
-    <section id="ptaView" class="view hidden">
-      <div class="panel">
-        <div class="panel-head">
-          <div>
-            <h2>🏫 PTA Fund Register</h2>
-            <p class="note" style="margin-top:2px">Annual / One-Time PTA Fund collection. Click any student's PTA Due badge to edit inline.</p>
-          </div>
-          <div class="actions no-print" style="margin-top:0">
-            <div class="mode-switch">
-              <button type="button" class="active">Annual / One-Time</button>
-              <button type="button" id="btnSwitchPtaMonthly">Monthly Register</button>
-            </div>
-            <button class="btn green admin-only-btn" id="openAddToPtaBtn" type="button">+ Add / Enroll Students</button>
-            <button class="btn secondary" id="exportPtaCsvBtn" type="button">Export CSV</button>
-            <button class="btn secondary" id="printPtaBtn" type="button">Print Register</button>
-          </div>
-        </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-card"><small>Enrolled Students</small><strong id="ptaEnrolled">0</strong></div>
-          <div class="kpi-card"><small>Total PTA Due</small><strong id="ptaDue">₹0</strong></div>
-          <div class="kpi-card kpi-green"><small>Total PTA Collected</small><strong id="ptaCollected">₹0</strong></div>
-          <div class="kpi-card kpi-amber"><small>Pending PTA Balance</small><strong id="ptaPending">₹0</strong></div>
-        </div>
-
-        <div class="searchbar no-print">
-          <input id="ptaSearch" placeholder="Search name, admission no. or mobile">
-          <input id="ptaClass" placeholder="Filter class">
-          <input id="ptaDiv" placeholder="Filter division">
-        </div>
-
-        <div class="reg-subbar no-print">
-          <div class="chip-group" id="ptaStatusChips">
-            <button class="filter-chip active" data-pta-filter="all" type="button">All Students</button>
-            <button class="filter-chip" data-pta-filter="unpaid" type="button">Unpaid</button>
-            <button class="filter-chip" data-pta-filter="partial" type="button">Partial</button>
-            <button class="filter-chip" data-pta-filter="paid" type="button">Paid</button>
-          </div>
-          <div class="quick-toggle">
+          <div id="onetimeQuickWrap" class="quick-toggle hidden">
             <span>Quick Collect Mode:</span>
-            <select id="ptaQuickMode" class="quick-mode-select" aria-label="PTA Quick payment mode">
+            <select id="onetimeQuickMode" class="quick-mode-select" aria-label="One-Time Quick payment mode">
               <option>Cash</option>
               <option>UPI</option>
               <option>Bank Transfer</option>
@@ -1174,14 +1180,15 @@ tbody tr:hover td { background: #f8fafc; }
           </div>
         </div>
 
-        <div id="ptaTableContainer"></div>
+        <!-- Dynamic Register Table (12-Month Grid OR One-Time / Annual Table) -->
+        <div id="activeRegisterContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== STUDENT REGISTER VIEW ==================== -->
+    <!-- ==================== MASTER STUDENT REGISTER VIEW ==================== -->
     <section id="students" class="view hidden">
       <div class="panel" id="studentFormPanel">
-        <h2 id="studentFormTitle">Add Student</h2>
+        <h2 id="studentFormTitle">Add Student to Master List</h2>
         <form id="studentForm">
           <input type="hidden" id="editId">
           <div class="row">
@@ -1192,11 +1199,13 @@ tbody tr:hover td { background: #f8fafc; }
             <div class="field"><label for="division">Division</label><input id="division" placeholder="e.g. A" required></div>
             <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" type="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile"></div>
           </div>
+
           <div style="margin-top:14px">
-            <b>Fee amounts applicable to this student</b>
-            <p class="note">For monthly-enrolled categories, total due is synced automatically with the Monthly Register. Leave 0 if not applicable.</p>
-            <div id="studentFeeFields" class="fee-grid"></div>
+            <b>Enroll in Fee Sections for <span id="stuFormYearLabel">2026-27</span> (Optional)</b>
+            <p class="note">Check the fee sections applicable to this student and customize their rate if needed. You can also enroll students anytime inside each fee section.</p>
+            <div id="studentEnrollCheckboxes" class="fee-grid"></div>
           </div>
+
           <div class="actions">
             <button class="btn" type="submit" id="saveStudent">Save Student</button>
             <button class="btn secondary" type="button" id="cancelEdit">Clear</button>
@@ -1205,7 +1214,7 @@ tbody tr:hover td { background: #f8fafc; }
       </div>
 
       <div class="panel">
-        <h2>Student List</h2>
+        <h2>Master Student List</h2>
         <div class="searchbar">
           <input id="studentSearch" placeholder="Search name, admission no. or mobile">
           <input id="classFilter" placeholder="Filter class">
@@ -1214,53 +1223,74 @@ tbody tr:hover td { background: #f8fafc; }
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Sl. No.</th><th>Adm No.</th><th>Name</th><th>Class</th><th>Division</th><th>Mobile</th><th>Total Due</th><th>Paid</th><th>Pending</th><th>Actions</th></tr>
+              <tr><th>Sl. No.</th><th>Adm No.</th><th>Name</th><th>Class</th><th>Division</th><th>Mobile</th><th>Enrolled Fees</th><th>Total Due</th><th>Paid</th><th>Pending</th><th>Actions</th></tr>
             </thead>
             <tbody id="studentRows"></tbody>
           </table>
         </div>
-        <p class="note">Data is stored in this browser on this device only. Download a full backup regularly from Backup &amp; Export.</p>
+        <p class="note">This is the single master student database. Each fee section selects applicable students from this list.</p>
       </div>
     </section>
 
-    <!-- ==================== FEE TYPES VIEW ==================== -->
+    <!-- ==================== MANAGE FEES VIEW (UNLIMITED MONTHLY & ONE-TIME SECTIONS) ==================== -->
     <section id="fees" class="view hidden">
       <div class="panel">
-        <h2>Manage Fee Categories</h2>
-        <p class="note">Create and maintain fee categories used across Monthly Registers and Fee Collection.</p>
-        <form id="feeTypeForm">
-          <div class="row">
-            <div class="field"><label for="newFeeType">New Fee Category</label><input id="newFeeType" placeholder="e.g. Library Fee" required></div>
+        <h2>Create New Fee Section</h2>
+        <p class="note">Create unlimited custom fee sections. Choose <b>Monthly (12-Month Register)</b> for recurring monthly fees or <b>One-Time / Annual</b> for single-payment fees like PTA Fund, Exam Fee, or Study Tour.</p>
+        <form id="feeConfigForm">
+          <div class="row" style="grid-template-columns:2fr 1.5fr 1fr 1fr">
+            <div class="field">
+              <label for="newFeeName">Fee Section Name</label>
+              <input id="newFeeName" placeholder="e.g. Computer Fee, Tour Fund, Uniform Fee" required>
+            </div>
+            <div class="field">
+              <label for="newFeeType">Collection Type</label>
+              <select id="newFeeType">
+                <option value="monthly">Monthly — 12-Month Register</option>
+                <option value="onetime">One-Time / Annual — Single Fee</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newFeeDefault">Default Amount (₹)</label>
+              <input id="newFeeDefault" type="number" min="1" step="0.01" value="300" required>
+            </div>
+            <div class="field">
+              <label for="newFeeIcon">Icon</label>
+              <select id="newFeeIcon">
+                <option value="💰">💰 General</option>
+                <option value="🏫">🏫 School / PTA</option>
+                <option value="🚌">🚌 Bus / Transport</option>
+                <option value="🥋">🥋 Karate / Sports</option>
+                <option value="📝">📝 Exam / Term</option>
+                <option value="💻">💻 Computer / Lab</option>
+                <option value="📚">📚 Books / Library</option>
+                <option value="🎒">🎒 Uniform / Kit</option>
+                <option value="🏕️">🏕️ Tour / Excursion</option>
+                <option value="🍱">🍱 Noon Meal / Food</option>
+              </select>
+            </div>
           </div>
-          <div class="actions"><button class="btn" type="submit">Add Fee Category</button></div>
+          <div class="actions">
+            <button class="btn green" type="submit">+ Create Fee Section</button>
+          </div>
         </form>
-        <h3>Available fee categories</h3>
-        <div id="feeTypeList" class="fee-grid"></div>
       </div>
 
       <div class="panel">
-        <h2>Assign a Fee to Selected Students</h2>
-        <p class="note">Choose a fee category, set the total due amount, and select the students to whom it applies.</p>
-        <div class="row">
-          <div class="field"><label for="assignFeeType">Fee Category</label><select id="assignFeeType"></select></div>
-          <div class="field"><label for="assignAmount">Amount per student (₹)</label><input id="assignAmount" type="number" min="0.01" step="0.01" placeholder="Enter amount"></div>
-          <div class="field"><label for="assignClass">Filter by class (optional)</label><input id="assignClass" placeholder="e.g. 5"></div>
+        <h2>Configured Fee Sections (<span id="feeConfigCount">0</span>)</h2>
+        <p class="note">Click <b>Select Students</b> on any fee section to enroll applicable students from the Master Student List.</p>
+        <div class="table-wrap" style="margin-top:12px">
+          <table>
+            <thead>
+              <tr><th>Section</th><th>Collection Type</th><th>Default Rate</th><th>Enrolled (<span id="fcYearLabel">2026-27</span>)</th><th>Total Collected</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="feeConfigRows"></tbody>
+          </table>
         </div>
-        <div class="row" style="margin-top:10px">
-          <div class="field"><label for="assignDivision">Filter by division (optional)</label><input id="assignDivision" placeholder="e.g. A"></div>
-          <div class="field" style="grid-column:span 2"><label for="assignSearch">Search students</label><input id="assignSearch" placeholder="Name or admission number"></div>
-        </div>
-        <div class="actions">
-          <button class="btn secondary sm" type="button" id="selectAllAssign">Select all shown</button>
-          <button class="btn secondary sm" type="button" id="clearAssign">Clear selection</button>
-          <span id="assignCount" class="note" style="margin:0">0 selected</span>
-        </div>
-        <div id="assignStudentList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px"></div>
-        <div class="actions"><button class="btn green" type="button" id="applyFeeAssignment">Assign Fee to Selected Students</button></div>
       </div>
     </section>
 
-    <!-- ==================== GENERAL FEE COLLECTION VIEW ==================== -->
+    <!-- ==================== RECORD PAYMENT VIEW ==================== -->
     <section id="payments" class="view hidden">
       <div class="panel">
         <h2>Record Fee Payment</h2>
@@ -1271,11 +1301,11 @@ tbody tr:hover td { background: #f8fafc; }
               <select id="payStudent" required><option value="">Select student</option></select>
             </div>
             <div class="field">
-              <label for="feeType">Fee Type</label>
-              <select id="feeType" required><option value="">Select fee type</option></select>
+              <label for="feeType">Fee Section</label>
+              <select id="feeType" required><option value="">Select fee section</option></select>
             </div>
             <div class="field hidden" id="payMonthWrap">
-              <label for="payMonthKey">Billing Month (Syncs with Register)</label>
+              <label for="payMonthKey">Billing Month (Syncs with 12-Month Register)</label>
               <select id="payMonthKey"></select>
             </div>
             <div class="field">
@@ -1308,7 +1338,7 @@ tbody tr:hover td { background: #f8fafc; }
             <button class="btn green" type="submit">Save Payment &amp; Generate Receipt</button>
           </div>
         </form>
-        <p class="note">Payments recorded here for monthly-enrolled fees automatically update the corresponding month cell in the Monthly Register.</p>
+        <p class="note">Payments recorded here automatically synchronize with the student's Monthly or One-Time Fee Register.</p>
       </div>
     </section>
 
@@ -1324,7 +1354,7 @@ tbody tr:hover td { background: #f8fafc; }
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Receipt No.</th><th>Date</th><th>Adm No.</th><th>Student</th><th>Class</th><th>Fee Type / Month</th><th>Mode</th><th>Amount</th><th>Receipt</th><th>Actions</th></tr>
+              <tr><th>Receipt No.</th><th>Date</th><th>Adm No.</th><th>Student</th><th>Class</th><th>Fee Section / Period</th><th>Mode</th><th>Amount</th><th>Receipt</th><th>Actions</th></tr>
             </thead>
             <tbody id="paymentRows"></tbody>
           </table>
@@ -1336,7 +1366,7 @@ tbody tr:hover td { background: #f8fafc; }
     <section id="pending" class="view hidden">
       <div class="panel">
         <h2>Pending Fee List</h2>
-        <p class="note">Pending amount is calculated per student and fee category: total due minus payments received.</p>
+        <p class="note">Unified pending balance across all Monthly and One-Time fee sections.</p>
         <div class="searchbar">
           <input id="pendingSearch" placeholder="Search name or admission number">
           <input id="pendingClass" placeholder="Filter class">
@@ -1345,7 +1375,7 @@ tbody tr:hover td { background: #f8fafc; }
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Adm No.</th><th>Student</th><th>Class</th><th>Mobile</th><th>Fee Category</th><th>Amount Due</th><th>Received</th><th>Pending</th><th>Actions</th></tr>
+              <tr><th>Adm No.</th><th>Student</th><th>Class</th><th>Mobile</th><th>Fee Section</th><th>Amount Due</th><th>Received</th><th>Pending</th><th>Actions</th></tr>
             </thead>
             <tbody id="pendingRows"></tbody>
           </table>
@@ -1375,11 +1405,10 @@ tbody tr:hover td { background: #f8fafc; }
           <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--navy)">Or paste CSV text directly (recommended on mobile)</summary>
           <div class="field" style="margin-top:10px">
             <label for="bulkPaste">Paste CSV rows (comma, semicolon, or tab separated)</label>
-            <textarea id="bulkPaste" rows="5" style="font:12.5px/1.4 monospace;background:#fff" placeholder="Slno,Adm no,Name,Class,Division,Mobile Number,Bus Fee,Karate Fee,PTA Fund&#10;1,1001,Aarav Nair,5,A,9876543210,500,300,200"></textarea>
+            <textarea id="bulkPaste" rows="5" style="font:12.5px/1.4 monospace;background:#fff" placeholder="Slno,Adm no,Name,Class,Division,Mobile Number,PTA Fund,Bus Fee,Karate Fee,Exam Fee&#10;1,1001,Aarav Nair,5,A,9876543210,300,500,200,100"></textarea>
           </div>
         </details>
 
-        <!-- Live Preview Table -->
         <div id="bulkPreviewBox" class="hidden" style="margin-top:14px;background:#f8fafc;border:1px solid #bfdbfe;border-radius:12px;padding:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <b id="bulkPreviewSummary" style="color:var(--navy);font-size:13px"></b>
@@ -1399,7 +1428,7 @@ tbody tr:hover td { background: #f8fafc; }
           <button class="btn green" id="importBtn" type="button">Import Students</button>
           <button class="btn secondary" id="bulkClearBtn" type="button">Clear</button>
         </div>
-        <p class="note">Columns: <b>Slno, Adm no, Name, Class, Division, Mobile Number</b> followed by fee categories (<b>Bus Fee, Karate Fee, PTA Fund, Exam Fee, Tuition Fee</b>). Non-zero Bus Fee and Karate Fee values automatically enroll students into the active year's Monthly Register.</p>
+        <p class="note">Columns: <b>Slno, Adm no, Name, Class, Division, Mobile Number</b> followed by any configured fee section names. Any non-zero fee column automatically enrolls the student into that fee section for the active academic year.</p>
       </div>
     </section>
 
@@ -1407,7 +1436,7 @@ tbody tr:hover td { background: #f8fafc; }
     <section id="backup" class="view hidden">
       <div class="panel">
         <h2>Backup &amp; Export</h2>
-        <p>Download a complete JSON backup containing student profiles, monthly register enrollments, and payment history.</p>
+        <p>Download a complete JSON backup containing the Master Student List, fee section configurations, enrollments, and payment history.</p>
         <div class="actions">
           <button class="btn" id="backupBtn" type="button">Download Full Backup</button>
           <button class="btn secondary" id="studentsCsv" type="button">Export Students CSV</button>
@@ -1466,23 +1495,133 @@ tbody tr:hover td { background: #f8fafc; }
   </main>
 </div>
 
-<!-- ==================== MODAL: RECEIPT VIEWER ==================== -->
-<div id="receiptModal" class="modal hidden">
-  <div class="dialog">
+<!-- ==================== MODAL: SELECT STUDENTS FROM MASTER LIST ==================== -->
+<div id="masterSelectModal" class="modal hidden">
+  <div class="dialog wide">
     <div class="dialog-head">
-      <h3>Payment Receipt</h3>
-      <button class="icon-close" data-close-modal="receiptModal" type="button" aria-label="Close">✕</button>
+      <div>
+        <h3 id="msTitle">Select Students from Master List</h3>
+        <p class="note" id="msSubtitle" style="margin-top:2px"></p>
+      </div>
+      <button class="icon-close" data-close-modal="masterSelectModal" type="button" aria-label="Close">✕</button>
     </div>
-    <div id="receiptContent" class="receipt"></div>
-    <div class="actions">
-      <button class="btn" id="printReceiptBtn" type="button">Print Receipt</button>
-      <button class="btn green" id="shareReceipt" type="button">Send on WhatsApp</button>
-      <button class="btn secondary" data-close-modal="receiptModal" type="button">Close</button>
+
+    <div class="row" style="grid-template-columns:1fr 1fr 1fr 1fr">
+      <div class="field">
+        <label for="msBatchRate" id="msBatchRateLabel">Batch Rate (₹)</label>
+        <div style="display:flex;gap:5px">
+          <input id="msBatchRate" type="number" min="1" step="0.01" value="300" style="flex:1">
+          <button class="btn secondary sm" id="msApplyBatchRateBtn" type="button" title="Apply this rate to all checked students">Apply</button>
+        </div>
+      </div>
+      <div class="field"><label for="msClass">Filter Class</label><input id="msClass" placeholder="e.g. 5"></div>
+      <div class="field"><label for="msDiv">Filter Division</label><input id="msDiv" placeholder="e.g. A"></div>
+      <div class="field">
+        <label for="msStatus">Enrollment Status</label>
+        <select id="msStatus">
+          <option value="all">All Master Students</option>
+          <option value="unenrolled">Not Enrolled Yet</option>
+          <option value="enrolled">Already Enrolled</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:8px">
+      <label for="msSearch">Search Master List (Name, Admission No., Mobile)</label>
+      <input id="msSearch" placeholder="Type name or admission number...">
+    </div>
+
+    <div class="actions" style="margin-top:9px">
+      <button class="btn secondary sm" id="msSelectAllBtn" type="button">Select All Shown</button>
+      <button class="btn secondary sm" id="msSelectUnenrolledBtn" type="button">Select Unenrolled Only</button>
+      <button class="btn secondary sm" id="msClearBtn" type="button">Clear Selection</button>
+      <span id="msSelectedCount" class="pill" style="margin-left:auto">0 selected</span>
+    </div>
+
+    <div id="msStudentList" class="master-select-list"></div>
+
+    <div class="actions" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn secondary" data-close-modal="masterSelectModal" type="button">Cancel</button>
+      <button class="btn green" id="msSaveBtn" type="button">Save Selected Students</button>
     </div>
   </div>
 </div>
 
-<!-- ==================== MODAL: COLLECT FEE (MONTHLY OR PTA PARTIAL) ==================== -->
+<!-- ==================== MODAL: QUICK ADD NEW STUDENT & ENROLL ==================== -->
+<div id="quickNewStuModal" class="modal hidden">
+  <div class="dialog">
+    <div class="dialog-head">
+      <h3 id="qnsTitle">Add New Student &amp; Enroll</h3>
+      <button class="icon-close" data-close-modal="quickNewStuModal" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="note" style="margin-top:0;margin-bottom:10px">Adds the student to the Master Student List and enrolls them in the active fee section.</p>
+    <form id="quickNewStuForm">
+      <div class="row" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label for="qnsSlno">Sl. No.</label><input id="qnsSlno" type="number" min="1" required></div>
+        <div class="field"><label for="qnsAdmno">Admission No.</label><input id="qnsAdmno" required placeholder="e.g. 1025"></div>
+        <div class="field"><label for="qnsName">Student Name</label><input id="qnsName" required placeholder="Full name"></div>
+        <div class="field"><label for="qnsMobile">Mobile Number</label><input id="qnsMobile" type="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile"></div>
+        <div class="field"><label for="qnsClass">Class</label><input id="qnsClass" required placeholder="e.g. 5"></div>
+        <div class="field"><label for="qnsDiv">Division</label><input id="qnsDiv" required placeholder="e.g. A"></div>
+        <div class="field" style="grid-column:span 2"><label for="qnsRate" id="qnsRateLabel">Fee Amount (₹)</label><input id="qnsRate" type="number" min="1" step="0.01" required></div>
+      </div>
+      <div class="actions" style="justify-content:flex-end">
+        <button class="btn secondary" data-close-modal="quickNewStuModal" type="button">Cancel</button>
+        <button class="btn green" type="submit">Save &amp; Enroll Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MODAL: QUICK CREATE NEW FEE SECTION ==================== -->
+<div id="quickNewFeeModal" class="modal hidden">
+  <div class="dialog" style="width:min(450px,100%)">
+    <div class="dialog-head">
+      <h3>+ Create New Fee Section</h3>
+      <button class="icon-close" data-close-modal="quickNewFeeModal" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="quickNewFeeForm">
+      <div class="field" style="margin-bottom:10px">
+        <label for="qnfName">Fee Section Name</label>
+        <input id="qnfName" required placeholder="e.g. Computer Fee, Tour Fund, Exam Fee">
+      </div>
+      <div class="field" style="margin-bottom:10px">
+        <label for="qnfType">Collection Type</label>
+        <select id="qnfType">
+          <option value="monthly">Monthly — 12-Month Register</option>
+          <option value="onetime">One-Time / Annual — Single Fee</option>
+        </select>
+      </div>
+      <div class="row" style="grid-template-columns:1fr 1fr">
+        <div class="field">
+          <label for="qnfDefault">Default Amount (₹)</label>
+          <input id="qnfDefault" type="number" min="1" step="0.01" value="300" required>
+        </div>
+        <div class="field">
+          <label for="qnfIcon">Icon</label>
+          <select id="qnfIcon">
+            <option value="💰">💰 General</option>
+            <option value="🏫">🏫 School / PTA</option>
+            <option value="🚌">🚌 Bus / Transport</option>
+            <option value="🥋">🥋 Karate / Sports</option>
+            <option value="📝">📝 Exam / Term</option>
+            <option value="💻">💻 Computer / Lab</option>
+            <option value="📚">📚 Books / Library</option>
+            <option value="🎒">🎒 Uniform / Kit</option>
+            <option value="🏕️">🏕️ Tour / Excursion</option>
+            <option value="🍱">🍱 Noon Meal / Food</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:flex-end;margin-top:14px">
+        <button class="btn secondary" data-close-modal="quickNewFeeModal" type="button">Cancel</button>
+        <button class="btn green" type="submit">Create Fee Section</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MODAL: COLLECT FEE (MONTHLY OR ONE-TIME PARTIAL) ==================== -->
 <div id="collectModal" class="modal hidden">
   <div class="dialog">
     <div class="dialog-head">
@@ -1522,87 +1661,23 @@ tbody tr:hover td { background: #f8fafc; }
   </div>
 </div>
 
-<!-- ==================== MODAL: ADD / ENROLL STUDENTS TO REGISTER ==================== -->
-<div id="addToRegModal" class="modal hidden">
-  <div class="dialog wide">
-    <div class="dialog-head">
-      <h3 id="addToRegTitle">Add / Enroll Students</h3>
-      <button class="icon-close" data-close-modal="addToRegModal" type="button" aria-label="Close">✕</button>
-    </div>
-
-    <div class="modal-tabs">
-      <button class="modal-tab active" data-mtab="tabEnrollExisting" type="button">Enroll Existing Students</button>
-      <button class="modal-tab" data-mtab="tabNewStu" type="button">+ Create &amp; Enroll New Student</button>
-    </div>
-
-    <!-- Tab A: Enroll Existing Students -->
-    <div class="mtab-pane" data-pane="tabEnrollExisting">
-      <div class="row" style="grid-template-columns:1fr 1fr 1fr">
-        <div class="field"><label for="enRate" id="enRateLabel">Monthly Rate (₹)</label><input id="enRate" type="number" min="1" step="0.01" value="500" placeholder="500"></div>
-        <div class="field"><label for="enClass">Filter Class</label><input id="enClass" placeholder="e.g. 5"></div>
-        <div class="field"><label for="enDiv">Filter Division</label><input id="enDiv" placeholder="e.g. A"></div>
-      </div>
-      <div class="field" style="margin-top:8px"><label for="enSearch">Search Existing Students</label><input id="enSearch" placeholder="Name or admission number"></div>
-      <div class="actions" style="margin-top:8px">
-        <button class="btn secondary sm" id="enSelectAll" type="button">Select All Shown</button>
-        <button class="btn secondary sm" id="enClearAll" type="button">Clear</button>
-        <span id="enCount" class="note" style="margin:0">0 selected</span>
-      </div>
-      <div id="enStudentList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px;max-height:240px;overflow-y:auto;padding:2px"></div>
-      <div class="actions">
-        <button class="btn green" id="enSubmitBtn" type="button">Enroll Selected Students</button>
-        <button class="btn secondary" data-close-modal="addToRegModal" type="button">Cancel</button>
-      </div>
-    </div>
-
-    <!-- Tab B: Create & Enroll New Student -->
-    <form id="regNewStudentForm" class="mtab-pane hidden" data-pane="tabNewStu">
-      <div class="row" style="grid-template-columns:1fr 1fr">
-        <div class="field"><label for="rnSlno">Sl. No.</label><input id="rnSlno" type="number" min="1" required></div>
-        <div class="field"><label for="rnAdmno">Admission No.</label><input id="rnAdmno" required placeholder="e.g. 1025"></div>
-        <div class="field"><label for="rnName">Student Name</label><input id="rnName" required placeholder="Full name"></div>
-        <div class="field"><label for="rnMobile">Mobile Number</label><input id="rnMobile" type="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile"></div>
-        <div class="field"><label for="rnClass">Class</label><input id="rnClass" required placeholder="e.g. 5"></div>
-        <div class="field"><label for="rnDiv">Division</label><input id="rnDiv" required placeholder="e.g. A"></div>
-        <div class="field" style="grid-column:span 2"><label for="rnRate" id="rnRateLabel">Fee Amount (₹)</label><input id="rnRate" type="number" min="1" step="0.01" required placeholder="e.g. 500"></div>
-      </div>
-      <div class="actions">
-        <button class="btn green" type="submit">Save Student &amp; Enroll</button>
-        <button class="btn secondary" data-close-modal="addToRegModal" type="button">Cancel</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- ==================== MODAL: REMOVE STUDENT FROM REGISTER ==================== -->
-<div id="removeRegModal" class="modal hidden">
+<!-- ==================== MODAL: RECEIPT VIEWER ==================== -->
+<div id="receiptModal" class="modal hidden">
   <div class="dialog">
     <div class="dialog-head">
-      <h3>Remove Student</h3>
-      <button class="icon-close" data-close-modal="removeRegModal" type="button" aria-label="Close">✕</button>
+      <h3>Payment Receipt</h3>
+      <button class="icon-close" data-close-modal="receiptModal" type="button" aria-label="Close">✕</button>
     </div>
-    <p id="removeRegDesc" style="margin:0 0 14px;font-size:13.5px;color:#334155"></p>
-    <div style="display:flex;flex-direction:column;gap:9px">
-      <button class="btn secondary" id="removeRegOnlyBtn" type="button" style="justify-content:flex-start;text-align:left;padding:12px">
-        <div>
-          <div style="font-weight:700;color:var(--navy)">Remove from this register only</div>
-          <div style="font-size:11.5px;font-weight:400;color:var(--muted)">Keeps student in main Student Register &amp; preserves all payment receipts.</div>
-        </div>
-      </button>
-      <button class="btn danger" id="removeRegDeleteSchoolBtn" type="button" style="justify-content:flex-start;text-align:left;padding:12px">
-        <div>
-          <div style="font-weight:700">Delete student completely from school</div>
-          <div style="font-size:11.5px;font-weight:400;color:#991b1b">Removes student profile from all registers. Past payment records are retained.</div>
-        </div>
-      </button>
-    </div>
-    <div class="actions" style="justify-content:flex-end">
-      <button class="btn secondary" data-close-modal="removeRegModal" type="button">Cancel</button>
+    <div id="receiptContent" class="receipt"></div>
+    <div class="actions">
+      <button class="btn" id="printReceiptBtn" type="button">Print Receipt</button>
+      <button class="btn green" id="shareReceipt" type="button">Send on WhatsApp</button>
+      <button class="btn secondary" data-close-modal="receiptModal" type="button">Close</button>
     </div>
   </div>
 </div>
 
-<!-- ==================== MODAL: CHANGE PIN (ANY LOGGED-IN USER) ==================== -->
+<!-- ==================== MODAL: CHANGE PIN ==================== -->
 <div id="changePinModal" class="modal hidden">
   <div class="dialog" style="width:min(420px,100%)">
     <div class="dialog-head">
@@ -1649,7 +1724,7 @@ tbody tr:hover td { background: #f8fafc; }
   </div>
 </div>
 
-<!-- ==================== MODAL: MOBILE PWA INSTALL GUIDE (MALAYALAM + ENGLISH) ==================== -->
+<!-- ==================== MODAL: MOBILE PWA INSTALL GUIDE ==================== -->
 <div id="installGuideModal" class="modal hidden">
   <div class="dialog wide">
     <div class="dialog-head">
@@ -1731,12 +1806,10 @@ tbody tr:hover td { background: #f8fafc; }
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Subtle inner highlight border
     ctx.lineWidth = Math.max(2, Math.round(size * 0.02));
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
     ctx.stroke();
 
-    // Bold "SF" monogram
     ctx.fillStyle = '#ffffff';
     ctx.font = `800 ${Math.round(size * 0.44)}px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
     ctx.textAlign = 'center';
@@ -1767,7 +1840,7 @@ tbody tr:hover td { background: #f8fafc; }
       const manifestObj = {
         name: 'School Fee Collection',
         short_name: 'Fee Register',
-        description: 'PSAUP School Fee Collection & Monthly Register',
+        description: 'PSAUP School Fee Collection & Unified Fee Registers',
         start_url: './',
         display: 'standalone',
         orientation: 'any',
@@ -1786,22 +1859,15 @@ tbody tr:hover td { background: #f8fafc; }
       manifestLink.href = manifestUrl;
       document.head.appendChild(manifestLink);
 
-      // Register inline offline-first Service Worker when served over HTTPS or localhost
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         const swCode = `
-          const CACHE_NAME = 'psaup-fee-register-pwa-v1';
+          const CACHE_NAME = 'psaup-fee-register-pwa-v2';
           self.addEventListener('install', event => {
-            event.waitUntil(
-              caches.open(CACHE_NAME).then(cache => cache.addAll(['./']).catch(() => {}))
-            );
+            event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./']).catch(() => {})));
             self.skipWaiting();
           });
           self.addEventListener('activate', event => {
-            event.waitUntil(
-              caches.keys().then(keys =>
-                Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-              )
-            );
+            event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))));
             self.clients.claim();
           });
           self.addEventListener('fetch', event => {
@@ -1825,7 +1891,7 @@ tbody tr:hover td { background: #f8fafc; }
         navigator.serviceWorker.register(swUrl).catch(() => {});
       }
     } catch {
-      // Non-blocking fallback if Blob URLs are restricted
+      // Non-blocking fallback
     }
   }
 
@@ -1867,7 +1933,7 @@ tbody tr:hover td { background: #f8fafc; }
   initPWA();
 
   /* ==========================================================================
-     1. Safe Storage (localStorage + In-Memory Fallback), Constants & State
+     1. Safe Storage Wrapper, Constants & Unified State
      ========================================================================== */
   const memoryStore = new Map();
   let isStorageRestricted = false;
@@ -1890,7 +1956,7 @@ tbody tr:hover td { background: #f8fafc; }
         return true;
       } catch {
         isStorageRestricted = true;
-        return true; // Succeed in-memory so restricted WebViews / content:// never block execution
+        return true;
       }
     },
     removeItem(key) {
@@ -1903,7 +1969,6 @@ tbody tr:hover td { background: #f8fafc; }
     }
   };
 
-  // Probe localStorage availability on startup
   try {
     const probeKey = '__psaup_probe__';
     window.localStorage.setItem(probeKey, '1');
@@ -1916,7 +1981,14 @@ tbody tr:hover td { background: #f8fafc; }
   const AUTH_KEY = 'school_fee_auth_v1';
   const ROLE_KEY = 'school_fee_roles_v1';
   const ROLES = ['Admin', 'HM', 'Teacher', 'Accountant', 'MDMS'];
-  const DEFAULT_FEE_TYPES = ['Bus Fee', 'Karate Fee', 'PTA Fund', 'Exam Fee', 'Tuition Fee'];
+
+  const DEFAULT_FEE_CONFIGS = [
+    { id: 'fc-pta', name: 'PTA Fund', type: 'onetime', defaultAmount: 300, icon: '🏫' },
+    { id: 'fc-bus', name: 'Bus Fee', type: 'monthly', defaultAmount: 500, icon: '🚌' },
+    { id: 'fc-karate', name: 'Karate Fee', type: 'monthly', defaultAmount: 200, icon: '🥋' },
+    { id: 'fc-exam', name: 'Exam Fee', type: 'onetime', defaultAmount: 100, icon: '📝' }
+  ];
+
   const CYCLE_MONTHS = {
     academic: [
       { m: '06', label: 'Jun', yearOffset: 0 },
@@ -1948,21 +2020,28 @@ tbody tr:hover td { background: #f8fafc; }
     ]
   };
 
-  let db = { students: [], payments: [], feeTypes: [...DEFAULT_FEE_TYPES] };
+  // Unified database state
+  let db = {
+    students: [],
+    feeConfigs: [...DEFAULT_FEE_CONFIGS],
+    enrollments: [], // { studentId, feeName, year, rate }
+    payments: [],
+    feeTypes: DEFAULT_FEE_CONFIGS.map(c => c.name)
+  };
+
   let authUsers = [];
   let activeUser = null;
   let roleEnabled = { Admin: true, HM: true, Teacher: true, Accountant: true, MDMS: true };
-  let activeTab = 'monthly';
+  let activeView = 'registers'; // 'registers' | 'students' | 'fees' | 'payments' | 'history' | 'pending' | 'bulk' | 'backup' | 'users'
+  let activeFeeId = 'fc-pta';
   let regFilterStatus = 'all';
-  let ptaFilterStatus = 'all';
   let currentReceipt = null;
-  let pendingRemoveStudentId = null;
-  let addModalContext = 'monthly';
-  let collectModalContext = 'monthly';
+  let masterSelectFeeName = '';
+  let masterSelectionDraft = new Map(); // studentId -> { checked: boolean, rate: number }
   let parsedBulkCache = null;
 
   /* ==========================================================================
-     2. DOM Helpers, Formatters & Crypto (with File:// Fallback)
+     2. DOM Helpers, Formatters & Unsigned Pure-JS SHA-256 Crypto
      ========================================================================== */
   const $ = id => document.getElementById(id);
   const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
@@ -1980,7 +2059,6 @@ tbody tr:hover td { background: #f8fafc; }
   const isAdmin = () => activeUser?.role === 'Admin';
   const isValidPin = pin => /^\d{10}$/.test(String(pin || ''));
 
-  // Enforce numeric-only input on all 10-digit PIN fields
   document.addEventListener('input', e => {
     if (e.target && e.target.classList && e.target.classList.contains('pin-only')) {
       const cleaned = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -1988,7 +2066,6 @@ tbody tr:hover td { background: #f8fafc; }
     }
   });
 
-  // Self-contained pure-JS SHA-256 (unsigned 32-bit >>> 0 math) for file://, content://, http://, https://
   function sha256Pure(ascii) {
     const rightRotate = (value, amount) => ((value >>> amount) | (value << (32 - amount))) >>> 0;
     const words = [];
@@ -2071,10 +2148,6 @@ tbody tr:hover td { background: #f8fafc; }
       return [...new Uint8Array(bits)].map(x => x.toString(16).padStart(2, '0')).join('');
     }
     return null;
-  }
-
-  async function hashPassword(password, salt) {
-    return hashPinPureJs(password, salt);
   }
 
   /* ==========================================================================
@@ -2167,7 +2240,6 @@ tbody tr:hover td { background: #f8fafc; }
     });
   }
 
-  // Global modal close & Show/Hide PIN toggle delegation
   document.addEventListener('click', e => {
     const closeId = e.target.closest('[data-close-modal]')?.dataset.closeModal;
     if (closeId && $(closeId)) $(closeId).classList.add('hidden');
@@ -2212,7 +2284,6 @@ tbody tr:hover td { background: #f8fafc; }
       if (user.hashAlgo === 'sha256-pure') {
         return hashPinPureJs(pin, user.salt) === user.passwordHash;
       }
-      // Support verifying existing PBKDF2 accounts created in previous builds
       try {
         const legacyHash = await hashPasswordLegacyPbkdf2(pin, user.salt);
         if (legacyHash && legacyHash === user.passwordHash) {
@@ -2221,7 +2292,7 @@ tbody tr:hover td { background: #f8fafc; }
           return true;
         }
       } catch {
-        // Ignore if crypto.subtle is unavailable
+        // Ignore if subtle unavailable
       }
       return hashPinPureJs(pin, user.salt) === user.passwordHash;
     }
@@ -2270,11 +2341,6 @@ tbody tr:hover td { background: #f8fafc; }
 
   function applyRolePermissions() {
     const admin = isAdmin();
-    $('usersTab').classList.toggle('hidden', !admin);
-    const adminTabs = ['fees', 'bulk', 'backup', 'users'];
-    document.querySelectorAll('.tabs .tab').forEach(t => {
-      if (adminTabs.includes(t.dataset.tab)) t.classList.toggle('hidden', !admin);
-    });
     document.querySelectorAll('.admin-only-btn').forEach(b => b.classList.toggle('hidden', !admin));
     if ($('studentFormPanel')) $('studentFormPanel').classList.toggle('hidden', !admin);
   }
@@ -2286,10 +2352,10 @@ tbody tr:hover td { background: #f8fafc; }
     $('loginScreen').classList.add('hidden');
     $('appShell').classList.remove('hidden');
     $('signedInAs').textContent = `Signed in: ${user.name} (${user.role})`;
-    applyRolePermissions();
     load();
+    applyRolePermissions();
     render();
-    switchTab('monthly');
+    switchToFeeSection(db.feeConfigs[0]?.id || 'fc-pta');
   }
 
   on('setupBtn', 'click', async () => {
@@ -2335,7 +2401,7 @@ tbody tr:hover td { background: #f8fafc; }
   on('forgotPinBtn', 'click', async () => {
     const ok = await openConfirm({
       title: 'Reset Login Accounts',
-      message: 'Reset all login accounts so you can create a new Administrator 10-digit PIN? Your student register, monthly fees, and payment receipts will NOT be deleted.',
+      message: 'Reset all login accounts so you can create a new Administrator 10-digit PIN? Your master student list, fee sections, and payment receipts will NOT be deleted.',
       okText: 'Reset Login Only',
       danger: true
     });
@@ -2384,10 +2450,32 @@ tbody tr:hover td { background: #f8fafc; }
   });
 
   /* ==========================================================================
-     5. Unified Data Model, Migration & Synchronization
+     5. Unified Fee Configuration, Enrollments & Backward-Compatible Migration
      ========================================================================== */
-  function enrollKey(feeType, year) {
-    return `${feeType}::${year}`;
+  function getFeeConfigByName(feeName) {
+    return db.feeConfigs.find(c => c.name.toLowerCase() === String(feeName || '').toLowerCase()) || null;
+  }
+
+  function getActiveFeeConfig() {
+    return db.feeConfigs.find(c => c.id === activeFeeId) || db.feeConfigs[0] || DEFAULT_FEE_CONFIGS[0];
+  }
+
+  function getEnrollment(studentId, feeName, year) {
+    return db.enrollments.find(e => e.studentId === studentId && e.feeName === feeName && e.year === year) || null;
+  }
+
+  function upsertEnrollment(studentId, feeName, year, rate) {
+    const existing = getEnrollment(studentId, feeName, year);
+    const cleanRate = Math.max(0, Number(rate || 0));
+    if (existing) {
+      existing.rate = cleanRate;
+    } else {
+      db.enrollments.push({ studentId, feeName, year, rate: cleanRate });
+    }
+  }
+
+  function removeEnrollment(studentId, feeName, year) {
+    db.enrollments = db.enrollments.filter(e => !(e.studentId === studentId && e.feeName === feeName && e.year === year));
   }
 
   function getMonthsForYear(year, cycle = 'academic') {
@@ -2404,15 +2492,30 @@ tbody tr:hover td { background: #f8fafc; }
     });
   }
 
-  function paidForMonthKey(studentId, feeType, monthKey) {
+  function paidForMonthKey(studentId, feeName, monthKey) {
     return db.payments
-      .filter(p => p.studentId === studentId && p.feeType === feeType && p.monthKey === monthKey)
+      .filter(p => p.studentId === studentId && p.feeType === feeName && p.monthKey === monthKey)
       .reduce((sum, p) => sum + Number(p.amount || 0), 0);
   }
 
-  function paidForType(studentId, feeType) {
+  function paidForYear(studentId, feeName, year) {
+    const cfg = getFeeConfigByName(feeName);
+    if (cfg && cfg.type === 'monthly') {
+      const mSet = new Set(getMonthsForYear(year, $('regCycle')?.value || 'academic').map(m => m.key));
+      return db.payments
+        .filter(p => p.studentId === studentId && p.feeType === feeName && (mSet.has(p.monthKey) || p.academicYear === year))
+        .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    }
+    const activeYr = $('regYear')?.value || '2026-27';
     return db.payments
-      .filter(p => p.studentId === studentId && p.feeType === feeType)
+      .filter(p => p.studentId === studentId && p.feeType === feeName &&
+        (p.academicYear === year || (!p.academicYear && year === activeYr)))
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  }
+
+  function paidForTypeAllYears(studentId, feeName) {
+    return db.payments
+      .filter(p => p.studentId === studentId && p.feeType === feeName)
       .reduce((sum, p) => sum + Number(p.amount || 0), 0);
   }
 
@@ -2422,21 +2525,29 @@ tbody tr:hover td { background: #f8fafc; }
       .reduce((sum, p) => sum + Number(p.amount || 0), 0);
   }
 
-  // Synchronizes student.feeDues[feeType] with active monthlyEnrollments
-  function syncStudentFeeDue(student, feeType) {
-    if (!student.feeDues || typeof student.feeDues !== 'object') student.feeDues = {};
-    if (!student.monthlyEnrollments || typeof student.monthlyEnrollments !== 'object') student.monthlyEnrollments = {};
+  function dueForTypeAllYears(studentId, feeName) {
+    const cfg = getFeeConfigByName(feeName);
+    const mult = cfg && cfg.type === 'monthly' ? 12 : 1;
+    const enrolledTotal = db.enrollments
+      .filter(e => e.studentId === studentId && e.feeName === feeName)
+      .reduce((sum, e) => sum + Number(e.rate || 0) * mult, 0);
+    const paidTotal = paidForTypeAllYears(studentId, feeName);
+    return Math.max(enrolledTotal, paidTotal);
+  }
 
-    const matchingKeys = Object.keys(student.monthlyEnrollments).filter(k => k.startsWith(`${feeType}::`));
-    if (!matchingKeys.length) return;
+  function totalDueForStudent(studentId) {
+    const names = new Set([...db.feeConfigs.map(c => c.name), ...db.enrollments.filter(e => e.studentId === studentId).map(e => e.feeName)]);
+    let sum = 0;
+    names.forEach(fn => { sum += dueForTypeAllYears(studentId, fn); });
+    return sum;
+  }
 
-    let totalAnnualRate = 0;
-    matchingKeys.forEach(k => {
-      const enr = student.monthlyEnrollments[k];
-      if (enr && enr.active) totalAnnualRate += Number(enr.rate || 0) * 12;
-    });
-    const alreadyPaid = paidForType(student.id, feeType);
-    student.feeDues[feeType] = Math.max(totalAnnualRate, alreadyPaid);
+  function pendingForTypeAllYears(studentId, feeName) {
+    return Math.max(0, dueForTypeAllYears(studentId, feeName) - paidForTypeAllYears(studentId, feeName));
+  }
+
+  function pendingForStudent(studentId) {
+    return Math.max(0, totalDueForStudent(studentId) - paidForStudent(studentId));
   }
 
   function load() {
@@ -2444,55 +2555,122 @@ tbody tr:hover td { background: #f8fafc; }
       const raw = JSON.parse(safeStorage.getItem(KEY) || '{}');
       db.students = Array.isArray(raw.students) ? raw.students : [];
       db.payments = Array.isArray(raw.payments) ? raw.payments : [];
-      db.feeTypes = Array.isArray(raw.feeTypes) && raw.feeTypes.length ? [...raw.feeTypes] : [...DEFAULT_FEE_TYPES];
+      const defaultYr = $('regYear')?.value || '2026-27';
 
-      // Always ensure core fee categories exist
-      ['Bus Fee', 'Karate Fee', 'PTA Fund'].forEach(core => {
-        if (!db.feeTypes.includes(core)) db.feeTypes.unshift(core);
-      });
-
-      if (db.students.some(s => Number(s.totalFee || 0) > 0) && !db.feeTypes.includes('General Fee')) {
-        db.feeTypes.push('General Fee');
+      // 1. Load or initialize db.feeConfigs
+      if (Array.isArray(raw.feeConfigs) && raw.feeConfigs.length) {
+        db.feeConfigs = raw.feeConfigs.map(c => ({
+          id: c.id || makeId(),
+          name: String(c.name || '').trim(),
+          type: c.type === 'monthly' ? 'monthly' : 'onetime',
+          defaultAmount: Number(c.defaultAmount || 0) || 100,
+          icon: c.icon || (c.type === 'monthly' ? '📅' : '💰')
+        })).filter(c => c.name);
+      } else {
+        db.feeConfigs = DEFAULT_FEE_CONFIGS.map(c => ({ ...c }));
       }
 
-      // Normalize students and migrate any legacy monthlyRegisters format
+      // Ensure legacy custom feeTypes are also present in db.feeConfigs
+      if (Array.isArray(raw.feeTypes)) {
+        raw.feeTypes.forEach(ft => {
+          const clean = String(ft || '').trim();
+          if (clean && !getFeeConfigByName(clean)) {
+            const isMonthly = /bus|karate|tuition|van|hostel/i.test(clean);
+            db.feeConfigs.push({
+              id: makeId(),
+              name: clean,
+              type: isMonthly ? 'monthly' : 'onetime',
+              defaultAmount: clean === 'PTA Fund' ? 300 : (isMonthly ? 500 : 100),
+              icon: isMonthly ? '📅' : '💰'
+            });
+          }
+        });
+      }
+
+      // 2. Load or migrate db.enrollments
+      db.enrollments = Array.isArray(raw.enrollments)
+        ? raw.enrollments.map(e => ({
+            studentId: e.studentId,
+            feeName: e.feeName,
+            year: e.year || defaultYr,
+            rate: Number(e.rate || 0)
+          }))
+        : [];
+
       const legacyReg = raw.monthlyRegisters && typeof raw.monthlyRegisters === 'object' ? raw.monthlyRegisters : {};
 
       db.students = db.students.map(s => {
-        const feeDues = s.feeDues && typeof s.feeDues === 'object' ? { ...s.feeDues } : {};
-        if (!Object.keys(feeDues).length && Number(s.totalFee || 0) > 0) {
-          feeDues['General Fee'] = Number(s.totalFee || 0);
+        // Migrate legacy monthlyEnrollments
+        if (s.monthlyEnrollments && typeof s.monthlyEnrollments === 'object') {
+          Object.entries(s.monthlyEnrollments).forEach(([k, val]) => {
+            if (val && val.active) {
+              const [ft, yr] = k.split('::');
+              if (ft && !getEnrollment(s.id, ft, yr || defaultYr)) {
+                upsertEnrollment(s.id, ft, yr || defaultYr, Number(val.rate || 0));
+              }
+            }
+          });
         }
-        const monthlyEnrollments = s.monthlyEnrollments && typeof s.monthlyEnrollments === 'object'
-          ? { ...s.monthlyEnrollments }
-          : {};
 
-        // Migrate legacy monthlyRegisters[year][feeType][studentId] if present
+        // Migrate legacy ptaEnrollments
+        if (s.ptaEnrollments && typeof s.ptaEnrollments === 'object') {
+          Object.entries(s.ptaEnrollments).forEach(([yr, val]) => {
+            if (val && val.active && !getEnrollment(s.id, 'PTA Fund', yr || defaultYr)) {
+              upsertEnrollment(s.id, 'PTA Fund', yr || defaultYr, Number(val.amount || 300));
+            }
+          });
+        }
+
+        // Migrate legacy monthlyRegisters[yr][ft][sid]
         Object.entries(legacyReg).forEach(([yr, byFee]) => {
           Object.entries(byFee || {}).forEach(([ft, byStu]) => {
-            if (byStu && byStu[s.id]) {
-              const ek = enrollKey(ft, yr);
-              if (!monthlyEnrollments[ek]) {
-                monthlyEnrollments[ek] = { active: true, rate: Number(byStu[s.id].rate || 0), cycle: 'academic' };
-              }
+            if (byStu && byStu[s.id] && !getEnrollment(s.id, ft, yr || defaultYr)) {
+              upsertEnrollment(s.id, ft, yr || defaultYr, Number(byStu[s.id].rate || 0));
             }
           });
         });
 
-        const normalized = { ...s, feeDues, monthlyEnrollments };
-        db.feeTypes.forEach(ft => syncStudentFeeDue(normalized, ft));
-        return normalized;
+        // Migrate legacy feeDues[ft]
+        if (s.feeDues && typeof s.feeDues === 'object') {
+          Object.entries(s.feeDues).forEach(([ft, amt]) => {
+            const num = Number(amt || 0);
+            if (num > 0 && !getEnrollment(s.id, ft, defaultYr)) {
+              const cfg = getFeeConfigByName(ft);
+              const rate = cfg && cfg.type === 'monthly' ? Math.round((num / 12) * 100) / 100 : num;
+              upsertEnrollment(s.id, ft, defaultYr, rate);
+            }
+          });
+        }
+
+        return {
+          id: s.id,
+          slno: s.slno,
+          admno: s.admno,
+          name: s.name,
+          className: s.className,
+          division: s.division,
+          mobile: s.mobile || ''
+        };
       });
 
-      // Migrate legacy payment month format ('Jun' + '2026-27') to '2026-06'
+      // Normalize payments
       db.payments = db.payments.map(p => {
+        const cfg = getFeeConfigByName(p.feeType);
+        if (cfg && cfg.type === 'onetime') {
+          return { ...p, monthKey: '', academicYear: p.academicYear || defaultYr };
+        }
         if (!p.monthKey && p.month && p.academicYear) {
           const months = getMonthsForYear(p.academicYear, 'academic');
           const found = months.find(x => x.label.toLowerCase() === String(p.month).toLowerCase());
           if (found) return { ...p, monthKey: found.key };
         }
-        return { ...p, monthKey: p.monthKey || '' };
+        return { ...p, monthKey: p.monthKey || '', academicYear: p.academicYear || defaultYr };
       });
+
+      db.feeTypes = db.feeConfigs.map(c => c.name);
+      if (!db.feeConfigs.some(c => c.id === activeFeeId)) {
+        activeFeeId = db.feeConfigs[0]?.id || 'fc-pta';
+      }
     } catch {
       showToast('Stored data could not be read.', 'error');
     }
@@ -2500,6 +2678,7 @@ tbody tr:hover td { background: #f8fafc; }
 
   function save() {
     try {
+      db.feeTypes = db.feeConfigs.map(c => c.name);
       const prev = safeStorage.getItem(KEY);
       if (prev) safeStorage.setItem(KEY + '_previous', prev);
       safeStorage.setItem(KEY, JSON.stringify(db));
@@ -2510,11 +2689,6 @@ tbody tr:hover td { background: #f8fafc; }
       return false;
     }
   }
-
-  const dueFor = (student, type) => Number(student.feeDues?.[type] || 0);
-  const totalDue = student => db.feeTypes.reduce((sum, t) => sum + dueFor(student, t), 0);
-  const pendingType = (student, type) => Math.max(0, dueFor(student, type) - paidForType(student.id, type));
-  const pendingFor = student => db.feeTypes.reduce((sum, t) => sum + pendingType(student, t), 0);
 
   function formatMonthKeyLabel(monthKey) {
     if (!monthKey) return '';
@@ -2531,43 +2705,68 @@ tbody tr:hover td { background: #f8fafc; }
   }
 
   /* ==========================================================================
-     6. Tab Navigation (Event Delegation)
+     6. Dynamic Navigation Bar & View Switching
      ========================================================================== */
-  function switchTab(tabId) {
-    if (!tabId) return;
-    activeTab = tabId;
+  function renderNavigation() {
+    const nav = $('mainNavTabs');
+    if (!nav) return;
+    const admin = isAdmin();
 
-    document.querySelectorAll('.tabs .tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabId);
-    });
+    const feeTabsHtml = db.feeConfigs.map(cfg => {
+      const isActive = activeView === 'registers' && activeFeeId === cfg.id;
+      const badgeClass = cfg.type === 'monthly' ? 'monthly' : 'onetime';
+      const badgeLabel = cfg.type === 'monthly' ? 'Monthly' : 'One-Time';
+      return `<button class="tab ${isActive ? 'active' : ''}" data-fee-nav="${cfg.id}" type="button">
+        <span>${esc(cfg.icon)} ${esc(cfg.name)}</span>
+        <span class="type-badge ${badgeClass}">${badgeLabel}</span>
+      </button>`;
+    }).join('');
 
-    if (tabId === 'monthly' || tabId === 'bus' || tabId === 'karate') {
-      if (tabId === 'bus') $('regFeeType').value = 'Bus Fee';
-      if (tabId === 'karate') $('regFeeType').value = 'Karate Fee';
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'registerView'));
-      renderMonthlyRegister();
-      return;
-    }
+    const coreTabs = [
+      { id: 'students', label: 'Master Students', adminOnly: false },
+      { id: 'fees', label: 'Manage Fees', adminOnly: true },
+      { id: 'payments', label: 'Record Payment', adminOnly: false },
+      { id: 'history', label: 'Payment History', adminOnly: false },
+      { id: 'pending', label: 'Pending Fees', adminOnly: false },
+      { id: 'bulk', label: 'Bulk Import', adminOnly: true },
+      { id: 'backup', label: 'Backup & Export', adminOnly: true },
+      { id: 'users', label: 'User Management', adminOnly: true }
+    ];
 
-    if (tabId === 'pta') {
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'ptaView'));
-      renderPtaFund();
-      return;
-    }
+    const coreTabsHtml = coreTabs
+      .filter(t => !t.adminOnly || admin)
+      .map(t => `<button class="tab ${activeView === t.id ? 'active' : ''}" data-view-nav="${t.id}" type="button">${t.label}</button>`)
+      .join('');
 
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== tabId));
-
-    if (tabId === 'students') renderStudents();
-    else if (tabId === 'fees') renderFeeTypeList();
-    else if (tabId === 'payments') renderStudentOptions();
-    else if (tabId === 'history') renderPayments();
-    else if (tabId === 'pending') renderPending();
-    else if (tabId === 'users') renderUsers();
+    nav.innerHTML = `${feeTabsHtml}<span class="tab-divider"></span>${coreTabsHtml}`;
   }
 
-  document.querySelector('.tabs')?.addEventListener('click', e => {
-    const btn = e.target.closest('.tab[data-tab]');
-    if (btn && !btn.classList.contains('hidden')) switchTab(btn.dataset.tab);
+  function switchToFeeSection(feeId) {
+    activeView = 'registers';
+    activeFeeId = feeId;
+    regFilterStatus = 'all';
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'registersView'));
+    renderNavigation();
+    renderActiveRegister();
+  }
+
+  function switchToView(viewId) {
+    activeView = viewId;
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== viewId));
+    renderNavigation();
+    if (viewId === 'students') renderStudents();
+    else if (viewId === 'fees') renderFeeConfigs();
+    else if (viewId === 'payments') renderStudentOptions();
+    else if (viewId === 'history') renderPayments();
+    else if (viewId === 'pending') renderPending();
+    else if (viewId === 'users') renderUsers();
+  }
+
+  on('mainNavTabs', 'click', e => {
+    const feeBtn = e.target.closest('[data-fee-nav]');
+    if (feeBtn) return switchToFeeSection(feeBtn.dataset.feeNav);
+    const viewBtn = e.target.closest('[data-view-nav]');
+    if (viewBtn) return switchToView(viewBtn.dataset.viewNav);
   });
 
   /* ==========================================================================
@@ -2575,102 +2774,161 @@ tbody tr:hover td { background: #f8fafc; }
      ========================================================================== */
   function render() {
     applyRolePermissions();
+    renderNavigation();
     renderUsers();
 
     $('totalStudents').textContent = db.students.length;
     $('totalCollected').textContent = money(db.payments.reduce((a, p) => a + Number(p.amount || 0), 0));
     $('totalTransactions').textContent = db.payments.length;
-    $('totalPending').textContent = money(db.students.reduce((n, s) => n + pendingFor(s), 0));
-    $('pendingStudents').textContent = db.students.filter(s => pendingFor(s) > 0).length;
+    $('totalPending').textContent = money(db.students.reduce((n, s) => n + pendingForStudent(s.id), 0));
+    $('pendingStudents').textContent = db.students.filter(s => pendingForStudent(s.id) > 0).length;
     $('todayCollected').textContent = money(db.payments.filter(p => p.date === today()).reduce((n, p) => n + Number(p.amount || 0), 0));
 
-    renderFeeTypeOptions();
-    renderFeeTypeList();
-    renderMonthlyRegister();
-    renderPtaFund();
+    renderActiveRegister();
     renderStudents();
+    renderFeeConfigs();
     renderStudentOptions();
     renderPayments();
     renderPending();
   }
 
   /* ==========================================================================
-     8. Shared 12-Month School Register (Monthly / Bus Fee / Karate / PTA Monthly)
+     8. Unified Register View (Renders Monthly 12-Month Grid OR One-Time Table)
      ========================================================================== */
-  function getActiveRegisterFeeType() {
-    if (activeTab === 'bus') return 'Bus Fee';
-    if (activeTab === 'karate') return 'Karate Fee';
-    if (activeTab === 'pta') return 'PTA Fund';
-    return $('regFeeType').value || db.feeTypes[0] || 'Tuition Fee';
+  function renderFeeSectionPills() {
+    const bar = $('feeSectionPills');
+    if (!bar) return;
+    const year = $('regYear')?.value || '2026-27';
+    const admin = isAdmin();
+
+    const pills = db.feeConfigs.map(cfg => {
+      const isActive = cfg.id === activeFeeId;
+      const count = db.enrollments.filter(e => e.feeName === cfg.name && e.year === year).length;
+      const badgeClass = cfg.type === 'monthly' ? 'monthly' : 'onetime';
+      const badgeText = cfg.type === 'monthly' ? 'Monthly' : 'One-Time';
+      return `
+        <button type="button" class="fee-pill-btn ${isActive ? 'active' : ''}" data-pill-fee="${cfg.id}">
+          <span>${esc(cfg.icon)} ${esc(cfg.name)}</span>
+          <span class="type-badge ${badgeClass}">${badgeText}</span>
+          <span class="fee-pill-count">${count}</span>
+        </button>`;
+    }).join('');
+
+    const addBtn = admin
+      ? `<button type="button" class="btn secondary sm" id="pillNewFeeSectionBtn" style="margin-left:auto">+ New Fee Section</button>`
+      : '';
+
+    bar.innerHTML = pills + addBtn;
+    on('pillNewFeeSectionBtn', 'click', () => {
+      $('quickNewFeeForm').reset();
+      $('qnfDefault').value = '300';
+      $('quickNewFeeModal').classList.remove('hidden');
+      setTimeout(() => $('qnfName')?.focus(), 50);
+    });
   }
 
-  function renderMonthlyRegister() {
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    if ($('regFeeType').value !== feeType && db.feeTypes.includes(feeType)) {
-      $('regFeeType').value = feeType;
+  on('feeSectionPills', 'click', e => {
+    const pill = e.target.closest('[data-pill-fee]');
+    if (pill) switchToFeeSection(pill.dataset.pillFee);
+  });
+
+  on('quickNewFeeForm', 'submit', e => {
+    e.preventDefault();
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const name = $('qnfName').value.trim();
+    const type = $('qnfType').value === 'monthly' ? 'monthly' : 'onetime';
+    const defaultAmount = Number($('qnfDefault').value || 0);
+    const icon = $('qnfIcon').value || '💰';
+
+    if (!name) return showToast('Enter a fee section name.', 'error');
+    if (getFeeConfigByName(name)) return showToast('A fee section with this name already exists.', 'error');
+    if (!Number.isFinite(defaultAmount) || defaultAmount <= 0) return showToast('Enter a valid default amount.', 'error');
+
+    const newCfg = { id: makeId(), name, type, defaultAmount, icon };
+    db.feeConfigs.push(newCfg);
+    if (save()) {
+      $('quickNewFeeModal').classList.add('hidden');
+      switchToFeeSection(newCfg.id);
+      showToast(`Created "${name}" (${type === 'monthly' ? 'Monthly' : 'One-Time'}). Click "Select Students from Master List" to enroll students.`, 'success');
     }
+  });
+
+  function renderActiveRegister() {
+    renderFeeSectionPills();
+    const cfg = getActiveFeeConfig();
+    if (!cfg) return;
+
+    const year = $('regYear').value;
+    const isMonthly = cfg.type === 'monthly';
+
+    $('activeFeeTitle').textContent = `${cfg.icon} ${cfg.name} (${year})`;
+    $('activeFeeTypeBadge').textContent = isMonthly ? 'Monthly (12-Month Register)' : 'One-Time / Annual';
+    $('activeFeeTypeBadge').className = `type-badge ${isMonthly ? 'monthly' : 'onetime'}`;
+
+    $('regCycleWrap').classList.toggle('hidden', !isMonthly);
+    $('monthlyQuickWrap').classList.toggle('hidden', !isMonthly);
+    $('onetimeQuickWrap').classList.toggle('hidden', isMonthly);
+
+    if (isMonthly) {
+      renderMonthlyRegisterGrid(cfg, year);
+    } else {
+      renderOnetimeRegisterTable(cfg, year);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     8A. Monthly Fee Section (12-Month School Register)
+     -------------------------------------------------------------------------- */
+  function renderMonthlyRegisterGrid(cfg, year) {
     const cycle = $('regCycle').value;
     const months = getMonthsForYear(year, cycle);
     const curM = currentMonthNum();
     const curMonthObj = months.find(x => x.m === curM) || months[0];
-    $('unpaidMonthChip').textContent = `Unpaid (${curMonthObj.label})`;
 
-    const isLockedCategory = activeTab === 'bus' || activeTab === 'karate' || activeTab === 'pta';
-    $('regFeeTypeWrap').classList.toggle('hidden', isLockedCategory);
-    $('regPtaModeSwitch').classList.toggle('hidden', activeTab !== 'pta');
+    $('activeFeeSubtitle').textContent = `Default Rate: ${money(cfg.defaultAmount)}/mo · Cycle: ${months[0].label}–${months[11].label}. Click any month cell to collect or view receipt.`;
 
-    const titleMap = {
-      bus: `🚌 Bus Fee Register (${year})`,
-      karate: `🥋 Karate Fee Register (${year})`,
-      pta: `🏫 PTA Fund — Monthly Register (${year})`,
-      monthly: `Monthly Fee Register — ${feeType} (${year})`
-    };
-    $('regHeading').textContent = titleMap[activeTab] || titleMap.monthly;
-    $('regSubMeta').textContent = `Academic Year: ${year} · Category: ${feeType} · Cycle: ${months[0].label}–${months[11].label}`;
+    $('regStatusChips').innerHTML = `
+      <button class="filter-chip ${regFilterStatus === 'all' ? 'active' : ''}" data-reg-filter="all" type="button">All Enrolled</button>
+      <button class="filter-chip ${regFilterStatus === 'unpaid_month' ? 'active' : ''}" data-reg-filter="unpaid_month" type="button">Unpaid (${curMonthObj.label})</button>
+      <button class="filter-chip ${regFilterStatus === 'fully_paid' ? 'active' : ''}" data-reg-filter="fully_paid" type="button">Fully Paid (12/12)</button>`;
 
-    const ek = enrollKey(feeType, year);
-    const enrolledStudents = db.students
-      .filter(s => s.monthlyEnrollments?.[ek]?.active)
-      .sort((a, b) => Number(a.slno) - Number(b.slno));
+    const enrolledPairs = db.enrollments
+      .filter(e => e.feeName === cfg.name && e.year === year)
+      .map(e => ({ enrollment: e, student: db.students.find(s => s.id === e.studentId) }))
+      .filter(x => x.student)
+      .sort((a, b) => Number(a.student.slno) - Number(b.student.slno));
 
-    // Calculate KPI Strip
     const curIdx = months.findIndex(x => x.m === curM);
     const elapsedMonths = curIdx >= 0 ? months.slice(0, curIdx + 1) : months;
-    let kCollected = 0, kPending = 0;
 
-    enrolledStudents.forEach(s => {
-      const rate = Number(s.monthlyEnrollments[ek]?.rate || 0);
-      months.forEach(mo => { kCollected += paidForMonthKey(s.id, feeType, mo.key); });
-      elapsedMonths.forEach(mo => { kPending += Math.max(0, rate - paidForMonthKey(s.id, feeType, mo.key)); });
+    let sumCollected = 0, sumPending = 0, sumMonthlyRate = 0;
+    enrolledPairs.forEach(({ student, enrollment }) => {
+      const rate = Number(enrollment.rate || 0);
+      sumMonthlyRate += rate;
+      months.forEach(mo => { sumCollected += paidForMonthKey(student.id, cfg.name, mo.key); });
+      elapsedMonths.forEach(mo => { sumPending += Math.max(0, rate - paidForMonthKey(student.id, cfg.name, mo.key)); });
     });
 
-    const monthKeySet = new Set(months.map(x => x.key));
-    const kToday = db.payments
-      .filter(p => p.feeType === feeType && p.date === today() && (monthKeySet.has(p.monthKey) || p.academicYear === year))
+    const mKeySet = new Set(months.map(x => x.key));
+    const todaySum = db.payments
+      .filter(p => p.feeType === cfg.name && p.date === today() && (mKeySet.has(p.monthKey) || p.academicYear === year))
       .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
-    $('rkEnrolled').textContent = enrolledStudents.length;
-    $('rkCollected').textContent = money(kCollected);
-    $('rkPending').textContent = money(kPending);
-    $('rkToday').textContent = money(kToday);
+    $('kpi1Label').textContent = 'Enrolled Students';
+    $('kpi1Val').textContent = enrolledPairs.length;
+    $('kpi2Label').textContent = 'Monthly Target';
+    $('kpi2Val').textContent = `${money(sumMonthlyRate)}/mo`;
+    $('kpi3Label').textContent = 'Collected (Year)';
+    $('kpi3Val').textContent = money(sumCollected);
+    $('kpi4Label').textContent = 'Pending (Elapsed)';
+    $('kpi4Val').textContent = money(sumPending);
+    $('kpi5Label').textContent = 'Collected Today';
+    $('kpi5Val').textContent = money(todaySum);
 
-    const container = $('regGridContainer');
-    if (!enrolledStudents.length) {
-      container.innerHTML = `
-        <div class="reg-empty-box">
-          <h3>No students enrolled in ${esc(feeType)} (${esc(year)}) yet</h3>
-          <p>Enroll existing students by class/division or create a new student profile to start tracking monthly payments.</p>
-          ${isAdmin() ? `
-          <div class="actions">
-            <button class="btn green" type="button" id="emptyEnrollBtn">Enroll Existing Students</button>
-            <button class="btn" type="button" id="emptyAddNewBtn">+ Create &amp; Enroll Student</button>
-            ${db.students.length === 0 ? '<button class="btn secondary" type="button" id="loadSampleBtn">Load Sample Demo Data</button>' : ''}
-          </div>` : '<p class="note">Ask an Administrator to enroll students into this register.</p>'}
-        </div>`;
-      on('emptyEnrollBtn', 'click', () => openAddToRegModal('tabEnrollExisting', 'monthly'));
-      on('emptyAddNewBtn', 'click', () => openAddToRegModal('tabNewStu', 'monthly'));
-      on('loadSampleBtn', 'click', loadSampleDemoData);
+    const container = $('activeRegisterContainer');
+    if (!enrolledPairs.length) {
+      container.innerHTML = renderEmptyRegisterBox(cfg, year);
+      bindEmptyBoxButtons();
       return;
     }
 
@@ -2678,7 +2936,7 @@ tbody tr:hover td { background: #f8fafc; }
     const cl = $('regClass').value.trim().toLowerCase();
     const dv = $('regDiv').value.trim().toLowerCase();
 
-    let rows = enrolledStudents.filter(s => {
+    let rows = enrolledPairs.filter(({ student: s }) => {
       const matchQ = !q || [s.slno, s.admno, s.name, s.mobile].join(' ').toLowerCase().includes(q);
       const matchCl = !cl || String(s.className).toLowerCase().includes(cl);
       const matchDv = !dv || String(s.division).toLowerCase().includes(dv);
@@ -2686,19 +2944,13 @@ tbody tr:hover td { background: #f8fafc; }
     });
 
     if (regFilterStatus === 'unpaid_month') {
-      rows = rows.filter(s => {
-        const rate = Number(s.monthlyEnrollments[ek]?.rate || 0);
-        return paidForMonthKey(s.id, feeType, curMonthObj.key) < rate;
-      });
+      rows = rows.filter(({ student: s, enrollment: enr }) => paidForMonthKey(s.id, cfg.name, curMonthObj.key) < Number(enr.rate || 0));
     } else if (regFilterStatus === 'fully_paid') {
-      rows = rows.filter(s => {
-        const rate = Number(s.monthlyEnrollments[ek]?.rate || 0);
-        return months.every(mo => paidForMonthKey(s.id, feeType, mo.key) >= rate);
-      });
+      rows = rows.filter(({ student: s, enrollment: enr }) => months.every(mo => paidForMonthKey(s.id, cfg.name, mo.key) >= Number(enr.rate || 0)));
     }
 
     if (!rows.length) {
-      container.innerHTML = `<div class="reg-empty-box"><h3>No matching students</h3><p>Clear your search, class/division filter, or status chip to view all enrolled students.</p></div>`;
+      container.innerHTML = `<div class="reg-empty-box"><h3>No matching students</h3><p>Clear your search, class/division filter, or status filter chip.</p></div>`;
       return;
     }
 
@@ -2706,14 +2958,14 @@ tbody tr:hover td { background: #f8fafc; }
     let grandPaid = 0, grandExpected = 0;
     const admin = isAdmin();
 
-    const bodyHtml = rows.map(s => {
-      const rate = Number(s.monthlyEnrollments[ek]?.rate || 0);
+    const bodyHtml = rows.map(({ student: s, enrollment: enr }) => {
+      const rate = Number(enr.rate || 0);
       let stuPaid = 0, stuPaidMonths = 0;
       const annualDue = rate * 12;
       grandExpected += annualDue;
 
       const monthCells = months.map(mo => {
-        const pList = db.payments.filter(p => p.studentId === s.id && p.feeType === feeType && p.monthKey === mo.key);
+        const pList = db.payments.filter(p => p.studentId === s.id && p.feeType === cfg.name && p.monthKey === mo.key);
         const paid = pList.reduce((sum, p) => sum + Number(p.amount || 0), 0);
         stuPaid += paid;
         monthTotals[mo.key].collected += paid;
@@ -2750,7 +3002,10 @@ tbody tr:hover td { background: #f8fafc; }
             <div style="font-weight:700;color:var(--green-ink)">${stuPaidMonths}/12 mo</div>
             <div style="font-size:11px;color:var(--muted)">${money(stuPaid)} · Due ${money(stuPending)}</div>
           </td>
-          ${admin ? `<td class="no-print" style="text-align:center"><button type="button" class="btn danger sm" data-reg-remove="${s.id}">Remove</button></td>` : ''}
+          <td class="no-print" style="text-align:center;white-space:nowrap">
+            ${stuPending > 0 ? `<button type="button" class="btn secondary sm" data-reg-wa="${s.id}" title="Send WhatsApp due reminder">WA</button> ` : ''}
+            ${admin ? `<button type="button" class="btn danger sm" data-reg-remove="${s.id}" title="Remove from ${esc(cfg.name)} only">Remove</button>` : ''}
+          </td>
         </tr>`;
     }).join('');
 
@@ -2774,7 +3029,7 @@ tbody tr:hover td { background: #f8fafc; }
               <th class="col-rate">Rate/Mo</th>
               ${headMonths}
               <th style="text-align:right">Paid / Due</th>
-              ${admin ? '<th class="no-print">Action</th>' : ''}
+              <th class="no-print">Actions</th>
             </tr>
           </thead>
           <tbody>${bodyHtml}</tbody>
@@ -2782,42 +3037,179 @@ tbody tr:hover td { background: #f8fafc; }
             <tr>
               <td class="sticky-col col-sl">Σ</td>
               <td class="sticky-col col-stu">Total (${rows.length} students)</td>
-              <td class="col-rate">—</td>
+              <td class="col-rate">${money(rows.reduce((a, r) => a + Number(r.enrollment.rate || 0), 0))}</td>
               ${footMonths}
               <td style="text-align:right">${money(grandPaid)} / ${money(Math.max(0, grandExpected - grandPaid))}</td>
-              ${admin ? '<td class="no-print"></td>' : ''}
+              <td class="no-print"></td>
             </tr>
           </tfoot>
         </table>
       </div>`;
   }
 
-  on('regGridContainer', 'click', async e => {
-    const cellBtn = e.target.closest('[data-reg-cell]');
-    const rateBtn = e.target.closest('[data-edit-rate]');
-    const removeBtn = e.target.closest('[data-reg-remove]');
+  /* --------------------------------------------------------------------------
+     8B. One-Time / Annual Fee Section (e.g., PTA Fund ₹300, Exam Fee ₹100)
+     -------------------------------------------------------------------------- */
+  function renderOnetimeRegisterTable(cfg, year) {
+    $('activeFeeSubtitle').textContent = `One-Time / Annual Fee · Default Rate: ${money(cfg.defaultAmount)}/student. Click any student's Fee Due badge to customize.`;
 
+    $('regStatusChips').innerHTML = `
+      <button class="filter-chip ${regFilterStatus === 'all' ? 'active' : ''}" data-reg-filter="all" type="button">All Enrolled</button>
+      <button class="filter-chip ${regFilterStatus === 'pending' ? 'active' : ''}" data-reg-filter="pending" type="button">Pending / Partial</button>
+      <button class="filter-chip ${regFilterStatus === 'paid' ? 'active' : ''}" data-reg-filter="paid" type="button">Fully Paid</button>`;
+
+    const enrolledPairs = db.enrollments
+      .filter(e => e.feeName === cfg.name && e.year === year)
+      .map(e => ({ enrollment: e, student: db.students.find(s => s.id === e.studentId) }))
+      .filter(x => x.student)
+      .sort((a, b) => Number(a.student.slno) - Number(b.student.slno));
+
+    let sumDue = 0, sumPaid = 0, sumPending = 0, fullyPaidCount = 0;
+    enrolledPairs.forEach(({ student, enrollment }) => {
+      const due = Number(enrollment.rate || 0);
+      const paid = paidForYear(student.id, cfg.name, year);
+      const bal = Math.max(0, due - paid);
+      sumDue += due;
+      sumPaid += paid;
+      sumPending += bal;
+      if (bal <= 0 && due > 0) fullyPaidCount++;
+    });
+
+    $('kpi1Label').textContent = 'Enrolled Students';
+    $('kpi1Val').textContent = enrolledPairs.length;
+    $('kpi2Label').textContent = 'Total Expected';
+    $('kpi2Val').textContent = money(sumDue);
+    $('kpi3Label').textContent = 'Collected';
+    $('kpi3Val').textContent = money(sumPaid);
+    $('kpi4Label').textContent = 'Pending Balance';
+    $('kpi4Val').textContent = money(sumPending);
+    $('kpi5Label').textContent = 'Fully Paid';
+    $('kpi5Val').textContent = `${fullyPaidCount} / ${enrolledPairs.length} Paid`;
+
+    const container = $('activeRegisterContainer');
+    if (!enrolledPairs.length) {
+      container.innerHTML = renderEmptyRegisterBox(cfg, year);
+      bindEmptyBoxButtons();
+      return;
+    }
+
+    const q = $('regSearch').value.trim().toLowerCase();
+    const cl = $('regClass').value.trim().toLowerCase();
+    const dv = $('regDiv').value.trim().toLowerCase();
+
+    const rows = enrolledPairs
+      .map(({ student: s, enrollment: enr }) => {
+        const due = Number(enr.rate || 0);
+        const paid = paidForYear(s.id, cfg.name, year);
+        const pending = Math.max(0, due - paid);
+        const status = pending <= 0 ? 'paid' : (paid > 0 ? 'partial' : 'unpaid');
+        return { s, due, paid, pending, status };
+      })
+      .filter(({ s, status }) => {
+        const matchQ = !q || [s.slno, s.admno, s.name, s.mobile].join(' ').toLowerCase().includes(q);
+        const matchCl = !cl || String(s.className).toLowerCase().includes(cl);
+        const matchDv = !dv || String(s.division).toLowerCase().includes(dv);
+        const matchSt = regFilterStatus === 'all'
+          || (regFilterStatus === 'paid' && status === 'paid')
+          || (regFilterStatus === 'pending' && status !== 'paid');
+        return matchQ && matchCl && matchDv && matchSt;
+      });
+
+    if (!rows.length) {
+      container.innerHTML = `<div class="reg-empty-box"><h3>No matching students</h3><p>Clear your search, class/division filter, or status filter chip.</p></div>`;
+      return;
+    }
+
+    const admin = isAdmin();
+    container.innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sl. No.</th><th>Adm No.</th><th>Student Name</th><th>Class-Div</th><th>Mobile</th><th>${esc(cfg.name)} Due</th><th>Paid</th><th>Pending</th><th>Status</th><th class="no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(({ s, due, paid, pending, status }) => {
+              const badgeText = status === 'paid' ? '✓ Paid' : (status === 'partial' ? 'Partial' : 'Unpaid');
+              const lastPay = db.payments
+                .filter(p => p.studentId === s.id && p.feeType === cfg.name && (p.academicYear === year || !p.academicYear))
+                .slice(-1)[0];
+              const collectBtnText = paid > 0 ? `Collect ${money(pending)}` : `Collect ${money(due)}`;
+
+              return `
+                <tr>
+                  <td data-label="Sl. No.">${esc(s.slno)}</td>
+                  <td data-label="Adm No.">${esc(s.admno)}</td>
+                  <td data-label="Student Name"><b>${esc(s.name)}</b></td>
+                  <td data-label="Class-Div">${esc(s.className)}-${esc(s.division)}</td>
+                  <td data-label="Mobile">${esc(s.mobile || '—')}</td>
+                  <td data-label="Fee Due">${admin ? `<button type="button" class="rate-btn" data-edit-rate="${s.id}" title="Edit fee amount">${money(due)}</button>` : `<b>${money(due)}</b>`}</td>
+                  <td data-label="Paid">${money(paid)}</td>
+                  <td data-label="Pending"><b>${money(pending)}</b></td>
+                  <td data-label="Status"><span class="status-badge ${status}">${badgeText}</span></td>
+                  <td data-label="Actions" class="no-print" style="white-space:nowrap">
+                    ${pending > 0 ? `<button type="button" class="btn green sm" data-ot-full="${s.id}">${collectBtnText}</button> <button type="button" class="btn secondary sm" data-ot-partial="${s.id}">Part Pay</button>` : ''}
+                    ${lastPay ? `<button type="button" class="btn secondary sm" data-ot-receipt="${lastPay.id}">Receipt</button>` : ''}
+                    <button type="button" class="btn secondary sm" data-ot-wa="${s.id}">${pending > 0 ? 'Remind' : 'Send Receipt'}</button>
+                    ${admin ? `<button type="button" class="btn danger sm" data-reg-remove="${s.id}">Remove</button>` : ''}
+                  </td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+
+  function renderEmptyRegisterBox(cfg, year) {
+    const admin = isAdmin();
+    return `
+      <div class="reg-empty-box">
+        <h3>No students enrolled in ${esc(cfg.icon)} ${esc(cfg.name)} (${esc(year)}) yet</h3>
+        <p>Select applicable students from the Master Student List (${db.students.length} total students) or add a new student profile to begin collecting ${esc(cfg.name)}.</p>
+        ${admin ? `
+        <div class="actions">
+          <button class="btn green" type="button" id="emptyMasterSelectBtn">👥 Select Students from Master List</button>
+          <button class="btn secondary" type="button" id="emptyQuickNewBtn">+ Add New Student</button>
+          ${db.students.length === 0 ? '<button class="btn secondary" type="button" id="loadSampleBtn">Load Sample Demo Data</button>' : ''}
+        </div>` : '<p class="note">Ask an Administrator to enroll students into this fee section.</p>'}
+      </div>`;
+  }
+
+  function bindEmptyBoxButtons() {
+    on('emptyMasterSelectBtn', 'click', () => openMasterSelectModal(getActiveFeeConfig().name));
+    on('emptyQuickNewBtn', 'click', openQuickNewStudentModal);
+    on('loadSampleBtn', 'click', loadSampleDemoData);
+  }
+
+  /* --------------------------------------------------------------------------
+     8C. Register Grid & One-Time Table Event Delegation
+     -------------------------------------------------------------------------- */
+  on('activeRegisterContainer', 'click', async e => {
+    const cfg = getActiveFeeConfig();
+    if (!cfg) return;
     const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const ek = enrollKey(feeType, year);
 
+    // 1. Monthly cell click
+    const cellBtn = e.target.closest('[data-reg-cell]');
     if (cellBtn) {
       const sid = cellBtn.dataset.sid;
       const monthKey = cellBtn.dataset.mkey;
       const state = cellBtn.dataset.regCell;
       const student = db.students.find(s => s.id === sid);
-      if (!student) return;
-      const rate = Number(student.monthlyEnrollments?.[ek]?.rate || 0);
+      const enr = getEnrollment(sid, cfg.name, year);
+      if (!student || !enr) return;
+      const rate = Number(enr.rate || 0);
 
       if (state === 'paid') {
-        openPaidDetailsModal(student, feeType, year, monthKey);
+        openPaidDetailsModal(student, cfg.name, year, monthKey);
       } else {
-        const alreadyPaid = paidForMonthKey(sid, feeType, monthKey);
+        const alreadyPaid = paidForMonthKey(sid, cfg.name, monthKey);
         const remaining = Math.max(0, rate - alreadyPaid);
 
         if ($('quickModeToggle').checked && remaining > 0) {
-          const p = recordMonthlyPayment({
-            student, feeType, year, monthKey,
+          const p = recordFeePayment({
+            student, feeName: cfg.name, year, monthKey,
             amount: remaining, mode: 'Cash', date: today(), reference: 'Quick 1-Click'
           });
           if (p) {
@@ -2828,84 +3220,474 @@ tbody tr:hover td { background: #f8fafc; }
           }
           return;
         }
-        openCollectModal(student, feeType, year, monthKey, remaining || rate);
+        openCollectModal(student, cfg, year, monthKey, remaining || rate);
       }
       return;
     }
 
+    // 2. One-Time Collect Full (1-click)
+    const otFull = e.target.dataset.otFull;
+    if (otFull) {
+      const student = db.students.find(s => s.id === otFull);
+      const enr = getEnrollment(otFull, cfg.name, year);
+      if (!student || !enr) return;
+      const pend = Math.max(0, Number(enr.rate || 0) - paidForYear(student.id, cfg.name, year));
+      if (pend <= 0) return;
+      const mode = $('onetimeQuickMode').value;
+      const p = recordFeePayment({
+        student, feeName: cfg.name, year, monthKey: '',
+        amount: pend, mode, date: today(), reference: `${cfg.name} (${year})`
+      });
+      if (p) {
+        showToast(`Collected ${money(pend)} ${cfg.name} from ${student.name} (${mode})`, 'success', [
+          { label: 'Receipt', onClick: () => showReceipt(p) },
+          { label: 'Undo', onClick: () => { db.payments = db.payments.filter(x => x.id !== p.id); save(); showToast('Payment undone.', 'info'); } }
+        ]);
+      }
+      return;
+    }
+
+    // 3. One-Time Part Pay
+    const otPartial = e.target.dataset.otPartial;
+    if (otPartial) {
+      const student = db.students.find(s => s.id === otPartial);
+      const enr = getEnrollment(otPartial, cfg.name, year);
+      if (!student || !enr) return;
+      const pend = Math.max(0, Number(enr.rate || 0) - paidForYear(student.id, cfg.name, year));
+      openCollectModal(student, cfg, year, '', pend);
+      return;
+    }
+
+    // 4. One-Time Receipt
+    const otReceipt = e.target.dataset.otReceipt;
+    if (otReceipt) {
+      const p = db.payments.find(x => x.id === otReceipt);
+      if (p) showReceipt(p);
+      return;
+    }
+
+    // 5. WhatsApp Reminder / Receipt
+    const otWa = e.target.dataset.otWa;
+    if (otWa) {
+      const student = db.students.find(s => s.id === otWa);
+      const enr = getEnrollment(otWa, cfg.name, year);
+      if (!student || !enr) return;
+      const pend = Math.max(0, Number(enr.rate || 0) - paidForYear(student.id, cfg.name, year));
+      if (pend > 0) {
+        wa(student.mobile, `Dear parent, this is a reminder that the ${cfg.name} (${year}) pending for ${student.name} (Adm. No. ${student.admno}, Class ${student.className}-${student.division}) is ${money(pend)}. Kindly make the payment. Thank you.`);
+      } else {
+        const lastPay = db.payments.filter(p => p.studentId === student.id && p.feeType === cfg.name).slice(-1)[0];
+        if (lastPay) wa(student.mobile, buildReceiptWhatsAppText(lastPay));
+      }
+      return;
+    }
+
+    // 6. Monthly WhatsApp Due Reminder
+    const regWa = e.target.dataset.regWa;
+    if (regWa) {
+      const student = db.students.find(s => s.id === regWa);
+      const enr = getEnrollment(regWa, cfg.name, year);
+      if (!student || !enr) return;
+      const pend = Math.max(0, Number(enr.rate || 0) * 12 - paidForYear(student.id, cfg.name, year));
+      wa(student.mobile, `Dear parent, this is a reminder that the ${cfg.name} (${year}) pending balance for ${student.name} (Adm. No. ${student.admno}, Class ${student.className}-${student.division}) is ${money(pend)}. Kindly make the payment. Thank you.`);
+      return;
+    }
+
+    // 7. Inline Rate Edit
+    const rateBtn = e.target.closest('[data-edit-rate]');
     if (rateBtn) {
-      if (!isAdmin()) return showToast('Admin access required to edit fee rates.', 'error');
+      if (!isAdmin()) return showToast('Admin access required to edit rates.', 'error');
       const sid = rateBtn.dataset.editRate;
       const student = db.students.find(s => s.id === sid);
-      if (!student || !student.monthlyEnrollments?.[ek]) return;
+      const enr = getEnrollment(sid, cfg.name, year);
+      if (!student || !enr) return;
+      const label = cfg.type === 'monthly' ? 'Monthly Rate (₹)' : `Annual / One-Time ${cfg.name} (₹)`;
       const val = await openPrompt({
-        title: 'Edit Monthly Rate',
-        message: `Update monthly ${feeType} rate for ${student.name} (${year}):`,
-        label: 'Monthly Rate (₹)',
-        value: student.monthlyEnrollments[ek].rate,
+        title: `Edit ${cfg.name} Rate (${year})`,
+        message: `Update ${cfg.name} amount for ${student.name}:`,
+        label,
+        value: enr.rate,
         type: 'number'
       });
       if (val === null) return;
       const num = Number(val);
       if (!Number.isFinite(num) || num <= 0) return showToast('Enter a valid amount greater than 0.', 'error');
-      student.monthlyEnrollments[ek].rate = num;
-      syncStudentFeeDue(student, feeType);
+      enr.rate = num;
       save();
-      showToast(`Updated monthly rate for ${student.name} to ${money(num)}.`, 'success');
+      showToast(`Updated ${cfg.name} rate for ${student.name} to ${money(num)}.`, 'success');
       return;
     }
 
-    if (removeBtn) {
-      if (!isAdmin()) return showToast('Admin access required to remove students.', 'error');
-      const sid = removeBtn.dataset.regRemove;
+    // 8. Remove Student from THIS Fee Section Only
+    const remBtn = e.target.closest('[data-reg-remove]');
+    if (remBtn) {
+      if (!isAdmin()) return showToast('Admin access required.', 'error');
+      const sid = remBtn.dataset.regRemove;
       const student = db.students.find(s => s.id === sid);
       if (!student) return;
-      pendingRemoveStudentId = sid;
-      $('removeRegDesc').textContent = `Choose how to remove ${student.name} (Adm No. ${student.admno}) from ${feeType} (${year}):`;
-      $('removeRegModal').classList.remove('hidden');
+      const ok = await openConfirm({
+        title: `Remove from ${cfg.name}`,
+        message: `Remove ${student.name} (Adm No. ${student.admno}) from ${cfg.name} (${year})? The student remains in the Master Student List and all past receipts are preserved.`,
+        okText: 'Remove from Section',
+        danger: true
+      });
+      if (!ok) return;
+      removeEnrollment(sid, cfg.name, year);
+      save();
+      showToast(`Removed ${student.name} from ${cfg.name} (${year}).`, 'info');
     }
   });
 
-  ['regYear', 'regFeeType', 'regCycle'].forEach(id => on(id, 'change', renderMonthlyRegister));
-  ['regClass', 'regDiv', 'regSearch'].forEach(id => on(id, 'input', renderMonthlyRegister));
+  ['regYear', 'regCycle'].forEach(id => on(id, 'change', renderActiveRegister));
+  ['regClass', 'regDiv', 'regSearch'].forEach(id => on(id, 'input', renderActiveRegister));
 
   on('regStatusChips', 'click', e => {
     const chip = e.target.closest('[data-reg-filter]');
     if (!chip) return;
     regFilterStatus = chip.dataset.regFilter;
-    document.querySelectorAll('#regStatusChips .filter-chip').forEach(c => c.classList.toggle('active', c === chip));
-    renderMonthlyRegister();
+    renderActiveRegister();
   });
 
-  on('quickAddFeeTypeBtn', 'click', async () => {
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const name = await openPrompt({
-      title: 'Add New Fee Category',
-      message: 'Create a new fee category:',
-      label: 'Fee Category Name',
-      placeholder: 'e.g. Computer Fee'
-    });
-    if (!name || !name.trim()) return;
-    const clean = name.trim();
-    if (db.feeTypes.some(t => t.toLowerCase() === clean.toLowerCase())) {
-      return showToast('This fee category already exists.', 'error');
+  on('exportActiveRegCsvBtn', 'click', () => {
+    const cfg = getActiveFeeConfig();
+    if (!cfg) return;
+    const year = $('regYear').value;
+    const enrolledPairs = db.enrollments
+      .filter(e => e.feeName === cfg.name && e.year === year)
+      .map(e => ({ enrollment: e, student: db.students.find(s => s.id === e.studentId) }))
+      .filter(x => x.student)
+      .sort((a, b) => Number(a.student.slno) - Number(b.student.slno));
+
+    if (!enrolledPairs.length) return showToast('No students enrolled in this section to export.', 'error');
+
+    if (cfg.type === 'monthly') {
+      const cycle = $('regCycle').value;
+      const months = getMonthsForYear(year, cycle);
+      const rows = enrolledPairs.map(({ student: s, enrollment: enr }) => {
+        const rate = Number(enr.rate || 0);
+        const rec = { SlNo: s.slno, AdmNo: s.admno, Name: s.name, Class: s.className, Division: s.division, Mobile: s.mobile || '', MonthlyRate: rate };
+        let totalPaid = 0;
+        months.forEach(mo => {
+          const p = paidForMonthKey(s.id, cfg.name, mo.key);
+          rec[`${mo.label}_${mo.year}`] = p;
+          totalPaid += p;
+        });
+        rec.TotalPaid = totalPaid;
+        rec.AnnualPending = Math.max(0, rate * 12 - totalPaid);
+        return rec;
+      });
+      csv(rows, `${cfg.name.replace(/\s+/g, '-')}-Monthly-${year}.csv`);
+    } else {
+      const rows = enrolledPairs.map(({ student: s, enrollment: enr }) => {
+        const due = Number(enr.rate || 0);
+        const paid = paidForYear(s.id, cfg.name, year);
+        return {
+          AcademicYear: year, SlNo: s.slno, AdmNo: s.admno, Name: s.name,
+          Class: s.className, Division: s.division, Mobile: s.mobile || '',
+          FeeDue: due, Paid: paid, Pending: Math.max(0, due - paid)
+        };
+      });
+      csv(rows, `${cfg.name.replace(/\s+/g, '-')}-Annual-${year}.csv`);
     }
-    db.feeTypes.push(clean);
-    save();
-    $('regFeeType').value = clean;
-    renderMonthlyRegister();
-    showToast(`Added fee category "${clean}".`, 'success');
+    showToast('Register CSV downloaded.', 'success');
   });
 
-  function openCollectModal(student, feeType, year, monthKey, defaultAmount) {
-    collectModalContext = 'monthly';
+  on('printActiveRegBtn', 'click', () => {
+    document.body.classList.add('printing-register');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-register'), 500);
+  });
+
+  /* ==========================================================================
+     9. "Select Students from Master List" Modal & Quick New Student Modal
+     ========================================================================== */
+  function openMasterSelectModal(feeName) {
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const cfg = getFeeConfigByName(feeName) || getActiveFeeConfig();
+    if (!cfg) return;
+    const year = $('regYear').value;
+
+    masterSelectFeeName = cfg.name;
+    masterSelectionDraft = new Map();
+
+    // Initialize draft map from current enrollments for this fee section & year
+    db.students.forEach(s => {
+      const existing = getEnrollment(s.id, cfg.name, year);
+      masterSelectionDraft.set(s.id, {
+        checked: !!existing,
+        rate: existing ? Number(existing.rate || cfg.defaultAmount) : Number(cfg.defaultAmount || 0)
+      });
+    });
+
+    $('msTitle').textContent = `Select Students for ${cfg.icon} ${cfg.name} (${year})`;
+    $('msSubtitle').textContent = cfg.type === 'monthly'
+      ? `Monthly 12-Month Register · Default rate: ${money(cfg.defaultAmount)}/month. Check applicable students and customize individual rates if needed.`
+      : `One-Time / Annual Fee · Default rate: ${money(cfg.defaultAmount)}. Check applicable students and customize individual rates if needed.`;
+    $('msBatchRateLabel').textContent = cfg.type === 'monthly' ? 'Batch Monthly Rate (₹)' : 'Batch Fee Amount (₹)';
+    $('msBatchRate').value = cfg.defaultAmount;
+    $('msClass').value = $('regClass')?.value || '';
+    $('msDiv').value = $('regDiv')?.value || '';
+    $('msStatus').value = 'all';
+    $('msSearch').value = '';
+
+    renderMasterSelectList();
+    $('masterSelectModal').classList.remove('hidden');
+  }
+
+  function renderMasterSelectList() {
+    const container = $('msStudentList');
+    if (!container) return;
+    const year = $('regYear').value;
+    const q = $('msSearch').value.trim().toLowerCase();
+    const cl = $('msClass').value.trim().toLowerCase();
+    const dv = $('msDiv').value.trim().toLowerCase();
+    const statusFilter = $('msStatus').value;
+
+    if (!db.students.length) {
+      container.innerHTML = `<p class="note" style="padding:14px;text-align:center">No students in Master Student List yet. Add students first or use "+ Add New Student".</p>`;
+      updateMasterSelectCount();
+      return;
+    }
+
+    const filtered = db.students
+      .filter(s => {
+        const alreadyEnrolled = !!getEnrollment(s.id, masterSelectFeeName, year);
+        const matchQ = !q || [s.slno, s.admno, s.name, s.mobile].join(' ').toLowerCase().includes(q);
+        const matchCl = !cl || String(s.className).toLowerCase().includes(cl);
+        const matchDv = !dv || String(s.division).toLowerCase().includes(dv);
+        const matchSt = statusFilter === 'all'
+          || (statusFilter === 'enrolled' && alreadyEnrolled)
+          || (statusFilter === 'unenrolled' && !alreadyEnrolled);
+        return matchQ && matchCl && matchDv && matchSt;
+      })
+      .sort((a, b) => Number(a.slno) - Number(b.slno));
+
+    container.innerHTML = filtered.length
+      ? filtered.map(s => {
+          const entry = masterSelectionDraft.get(s.id) || { checked: false, rate: 0 };
+          const alreadyEnrolled = !!getEnrollment(s.id, masterSelectFeeName, year);
+          return `
+            <div class="master-stu-row ${entry.checked ? 'checked' : ''}" data-ms-row="${s.id}">
+              <label class="master-stu-left">
+                <input type="checkbox" data-ms-cb="${s.id}" ${entry.checked ? 'checked' : ''}>
+                <div>
+                  <b>${esc(s.name)}</b> ${alreadyEnrolled ? '<span class="pill" style="background:var(--green-soft);color:var(--green-ink)">Enrolled</span>' : ''}
+                  <div class="stu-meta">Sl. ${esc(s.slno)} · Adm ${esc(s.admno)} · Class ${esc(s.className)}-${esc(s.division)}</div>
+                </div>
+              </label>
+              <div style="display:flex;align-items:center;gap:4px">
+                <span class="muted" style="font-size:12px">₹</span>
+                <input type="number" class="master-stu-rate" data-ms-rate="${s.id}" min="0" step="0.01" value="${entry.rate}" aria-label="Rate for ${esc(s.name)}">
+              </div>
+            </div>`;
+        }).join('')
+      : `<p class="note" style="padding:14px;text-align:center">No master students match the current filters.</p>`;
+
+    updateMasterSelectCount();
+  }
+
+  function updateMasterSelectCount() {
+    let count = 0;
+    masterSelectionDraft.forEach(v => { if (v.checked) count++; });
+    $('msSelectedCount').textContent = `${count} of ${db.students.length} selected`;
+  }
+
+  on('masterSelectModal', 'change', e => {
+    const cb = e.target.closest('[data-ms-cb]');
+    if (cb) {
+      const sid = cb.dataset.msCb;
+      const cur = masterSelectionDraft.get(sid) || { checked: false, rate: Number($('msBatchRate').value || 0) };
+      cur.checked = cb.checked;
+      masterSelectionDraft.set(sid, cur);
+      const row = cb.closest('[data-ms-row]');
+      if (row) row.classList.toggle('checked', cb.checked);
+      updateMasterSelectCount();
+    }
+  });
+
+  on('masterSelectModal', 'input', e => {
+    const rateInp = e.target.closest('[data-ms-rate]');
+    if (rateInp) {
+      const sid = rateInp.dataset.msRate;
+      const cur = masterSelectionDraft.get(sid) || { checked: false, rate: 0 };
+      cur.rate = Number(rateInp.value || 0);
+      masterSelectionDraft.set(sid, cur);
+      return;
+    }
+    if (['msSearch', 'msClass', 'msDiv'].includes(e.target.id)) renderMasterSelectList();
+  });
+
+  on('msStatus', 'change', renderMasterSelectList);
+
+  on('msApplyBatchRateBtn', 'click', () => {
+    const batchVal = Number($('msBatchRate').value);
+    if (!Number.isFinite(batchVal) || batchVal <= 0) return showToast('Enter a valid batch rate greater than 0.', 'error');
+    let updated = 0;
+    masterSelectionDraft.forEach((val, sid) => {
+      if (val.checked) {
+        val.rate = batchVal;
+        updated++;
+      }
+    });
+    renderMasterSelectList();
+    showToast(`Applied ${money(batchVal)} to ${updated} checked student(s).`, 'info');
+  });
+
+  on('msSelectAllBtn', 'click', () => {
+    document.querySelectorAll('#msStudentList [data-ms-cb]').forEach(cb => {
+      const sid = cb.dataset.msCb;
+      const cur = masterSelectionDraft.get(sid) || { checked: false, rate: Number($('msBatchRate').value || 0) };
+      cur.checked = true;
+      masterSelectionDraft.set(sid, cur);
+    });
+    renderMasterSelectList();
+  });
+
+  on('msSelectUnenrolledBtn', 'click', () => {
+    const year = $('regYear').value;
+    document.querySelectorAll('#msStudentList [data-ms-cb]').forEach(cb => {
+      const sid = cb.dataset.msCb;
+      if (!getEnrollment(sid, masterSelectFeeName, year)) {
+        const cur = masterSelectionDraft.get(sid) || { checked: false, rate: Number($('msBatchRate').value || 0) };
+        cur.checked = true;
+        masterSelectionDraft.set(sid, cur);
+      }
+    });
+    renderMasterSelectList();
+  });
+
+  on('msClearBtn', 'click', () => {
+    document.querySelectorAll('#msStudentList [data-ms-cb]').forEach(cb => {
+      const sid = cb.dataset.msCb;
+      const cur = masterSelectionDraft.get(sid) || { checked: false, rate: 0 };
+      cur.checked = false;
+      masterSelectionDraft.set(sid, cur);
+    });
+    renderMasterSelectList();
+  });
+
+  on('msSaveBtn', () => {
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const year = $('regYear').value;
+    let enrolledCount = 0;
+
+    masterSelectionDraft.forEach((val, sid) => {
+      if (val.checked) {
+        const rate = Number(val.rate || 0);
+        if (rate > 0) {
+          upsertEnrollment(sid, masterSelectFeeName, year, rate);
+          enrolledCount++;
+        }
+      } else {
+        // Only remove enrollment if student was unchecked and has no payments under this fee/year
+        const paid = paidForYear(sid, masterSelectFeeName, year);
+        if (paid <= 0) {
+          removeEnrollment(sid, masterSelectFeeName, year);
+        }
+      }
+    });
+
+    if (save()) {
+      $('masterSelectModal').classList.add('hidden');
+      showToast(`Saved ${enrolledCount} enrolled student(s) in ${masterSelectFeeName} (${year}).`, 'success');
+    }
+  });
+
+  on('openMasterSelectBtn', 'click', () => openMasterSelectModal(getActiveFeeConfig().name));
+
+  function openQuickNewStudentModal() {
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const cfg = getActiveFeeConfig();
+    const year = $('regYear').value;
+    const maxSl = db.students.reduce((m, s) => Math.max(m, Number(s.slno) || 0), 0);
+
+    $('qnsTitle').textContent = `Add New Student & Enroll in ${cfg.icon} ${cfg.name}`;
+    $('qnsRateLabel').textContent = cfg.type === 'monthly'
+      ? `Monthly ${cfg.name} Rate for ${year} (₹)`
+      : `Annual / One-Time ${cfg.name} for ${year} (₹)`;
+    $('qnsSlno').value = maxSl + 1;
+    $('qnsAdmno').value = '';
+    $('qnsName').value = '';
+    $('qnsMobile').value = '';
+    $('qnsClass').value = $('regClass').value || '';
+    $('qnsDiv').value = $('regDiv').value || '';
+    $('qnsRate').value = cfg.defaultAmount;
+    $('quickNewStuModal').classList.remove('hidden');
+    setTimeout(() => $('qnsAdmno')?.focus(), 50);
+  }
+
+  on('openQuickNewStudentBtn', 'click', openQuickNewStudentModal);
+
+  on('quickNewStuForm', 'submit', e => {
+    e.preventDefault();
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const cfg = getActiveFeeConfig();
+    const year = $('regYear').value;
+    const admno = $('qnsAdmno').value.trim();
+    const name = $('qnsName').value.trim();
+    const rate = Number($('qnsRate').value);
+
+    if (db.students.some(s => String(s.admno).toLowerCase() === admno.toLowerCase())) {
+      return showToast('This Admission Number already exists. Use "Select Students from Master List".', 'error');
+    }
+    if (!Number.isFinite(rate) || rate <= 0) return showToast('Enter a valid amount greater than 0.', 'error');
+
+    const newStu = {
+      id: makeId(),
+      slno: $('qnsSlno').value.trim(),
+      admno,
+      name,
+      className: $('qnsClass').value.trim(),
+      division: $('qnsDiv').value.trim(),
+      mobile: $('qnsMobile').value.trim()
+    };
+    db.students.push(newStu);
+    upsertEnrollment(newStu.id, cfg.name, year, rate);
+
+    if (save()) {
+      $('quickNewStuModal').classList.add('hidden');
+      showToast(`Added ${name} to Master List & enrolled in ${cfg.name} (${year}).`, 'success');
+    }
+  });
+
+  function loadSampleDemoData() {
+    if (!isAdmin()) return;
+    const year = $('regYear').value;
+    const samples = [
+      { slno: '1', admno: '1001', name: 'Aarav Nair', className: '5', division: 'A', mobile: '9876543210' },
+      { slno: '2', admno: '1002', name: 'Diya Menon', className: '5', division: 'A', mobile: '9876543211' },
+      { slno: '3', admno: '1003', name: 'Rohan Varma', className: '5', division: 'B', mobile: '9876543212' },
+      { slno: '4', admno: '1004', name: 'Meera Krishnan', className: '6', division: 'A', mobile: '9876543213' }
+    ];
+    samples.forEach((st, idx) => {
+      const stu = { id: makeId(), ...st };
+      db.students.push(stu);
+      // Enroll all in PTA Fund (₹300) and Exam Fee (₹100); enroll first 3 in Bus Fee and first 2 in Karate Fee
+      if (getFeeConfigByName('PTA Fund')) upsertEnrollment(stu.id, 'PTA Fund', year, 300);
+      if (getFeeConfigByName('Exam Fee')) upsertEnrollment(stu.id, 'Exam Fee', year, 100);
+      if (idx < 3 && getFeeConfigByName('Bus Fee')) upsertEnrollment(stu.id, 'Bus Fee', year, 500);
+      if (idx < 2 && getFeeConfigByName('Karate Fee')) upsertEnrollment(stu.id, 'Karate Fee', year, 200);
+    });
+    save();
+    showToast('Loaded 4 sample students and enrolled them across PTA Fund, Bus Fee, Karate Fee & Exam Fee!', 'success');
+  }
+
+  /* ==========================================================================
+     10. Fee Collection Modal, Payment Recording & Receipts
+     ========================================================================== */
+  function openCollectModal(student, cfg, year, monthKey, defaultAmount) {
     $('cmStudentId').value = student.id;
-    $('cmMonthKey').value = monthKey;
-    const mLabel = formatMonthKeyLabel(monthKey);
-    $('collectModalTitle').textContent = `Collect ${feeType} — ${mLabel}`;
+    $('cmMonthKey').value = monthKey || '';
+    const isMonthly = cfg.type === 'monthly' && monthKey;
+    const periodLabel = isMonthly ? formatMonthKeyLabel(monthKey) : `Annual / One-Time (${year})`;
+
+    $('collectModalTitle').textContent = isMonthly
+      ? `Collect ${cfg.name} — ${periodLabel}`
+      : `Collect ${cfg.name} (${year})`;
+
     $('collectStudentSummary').innerHTML = `
       <b>${esc(student.name)}</b> · Adm No. ${esc(student.admno)} · Class ${esc(student.className)}-${esc(student.division)}<br>
-      <span class="muted">Category: <b>${esc(feeType)}</b> · Month: <b>${esc(mLabel)}</b></span>`;
+      <span class="muted">Fee Section: <b>${esc(cfg.icon)} ${esc(cfg.name)}</b> · Period: <b>${esc(periodLabel)}</b></span>`;
     $('cmAmount').value = defaultAmount;
     $('cmDate').value = today();
     $('cmRef').value = '';
@@ -2913,22 +3695,7 @@ tbody tr:hover td { background: #f8fafc; }
     setTimeout(() => $('cmAmount')?.focus(), 50);
   }
 
-  function openPtaCollectModal(student, defaultAmount) {
-    collectModalContext = 'pta';
-    $('cmStudentId').value = student.id;
-    $('cmMonthKey').value = '';
-    $('collectModalTitle').textContent = 'Collect PTA Fund';
-    $('collectStudentSummary').innerHTML = `
-      <b>${esc(student.name)}</b> · Adm No. ${esc(student.admno)} · Class ${esc(student.className)}-${esc(student.division)}<br>
-      <span class="muted">Category: <b>PTA Fund</b> (Annual / One-Time) · Pending: <b>${money(defaultAmount)}</b></span>`;
-    $('cmAmount').value = defaultAmount;
-    $('cmDate').value = today();
-    $('cmRef').value = '';
-    $('collectModal').classList.remove('hidden');
-    setTimeout(() => $('cmAmount')?.focus(), 50);
-  }
-
-  function recordMonthlyPayment({ student, feeType, year, monthKey, amount, mode, date, reference }) {
+  function recordFeePayment({ student, feeName, year, monthKey, amount, mode, date, reference }) {
     if (!Number.isFinite(amount) || amount <= 0) {
       showToast('Enter a valid payment amount.', 'error');
       return null;
@@ -2943,8 +3710,8 @@ tbody tr:hover td { background: #f8fafc; }
       className: student.className,
       division: student.division,
       amount,
-      feeType,
-      monthKey,
+      feeType: feeName,
+      monthKey: monthKey || '',
       academicYear: year,
       mode,
       date,
@@ -2952,47 +3719,41 @@ tbody tr:hover td { background: #f8fafc; }
       createdAt: new Date().toISOString()
     };
     db.payments.push(p);
-    syncStudentFeeDue(student, feeType);
     if (!save()) { db.payments.pop(); return null; }
     return p;
   }
 
   function handleCollectSubmit(showReceiptAfter) {
+    const cfg = getActiveFeeConfig();
+    const year = $('regYear').value;
     const sid = $('cmStudentId').value;
     const student = db.students.find(s => s.id === sid);
-    if (!student) return;
+    if (!student || !cfg) return;
+
+    const monthKey = $('cmMonthKey').value;
     const amount = Number($('cmAmount').value);
     const mode = $('cmMode').value;
     const date = $('cmDate').value || today();
     const reference = $('cmRef').value.trim();
 
-    if (collectModalContext === 'pta') {
-      if (!Number.isFinite(amount) || amount <= 0) return showToast('Enter a valid payment amount.', 'error');
-      const pend = pendingType(student, 'PTA Fund');
-      if (amount > pend + 0.001) return showToast(`Amount cannot exceed pending PTA balance (${money(pend)}).`, 'error');
-      const p = recordPtaPayment({ student, amount, mode, date, reference });
-      if (!p) return;
-      $('collectModal').classList.add('hidden');
-      if (showReceiptAfter) showReceipt(p);
-      else showToast(`Saved ${money(amount)} PTA Fund for ${student.name}.`, 'success', [{ label: 'View Receipt', onClick: () => showReceipt(p) }]);
-      return;
+    if (cfg.type === 'onetime') {
+      const enr = getEnrollment(student.id, cfg.name, year);
+      const pend = Math.max(0, Number(enr?.rate || 0) - paidForYear(student.id, cfg.name, year));
+      if (amount > pend + 0.001) return showToast(`Amount cannot exceed pending balance (${money(pend)}).`, 'error');
     }
 
-    const monthKey = $('cmMonthKey').value;
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const p = recordMonthlyPayment({ student, feeType, year, monthKey, amount, mode, date, reference });
+    const p = recordFeePayment({ student, feeName: cfg.name, year, monthKey, amount, mode, date, reference });
     if (!p) return;
     $('collectModal').classList.add('hidden');
     if (showReceiptAfter) showReceipt(p);
-    else showToast(`Saved ${money(amount)} for ${student.name} (${formatMonthKeyLabel(monthKey)}).`, 'success', [{ label: 'View Receipt', onClick: () => showReceipt(p) }]);
+    else showToast(`Saved ${money(amount)} ${cfg.name} for ${student.name}.`, 'success', [{ label: 'View Receipt', onClick: () => showReceipt(p) }]);
   }
 
   on('collectFeeForm', 'submit', e => { e.preventDefault(); handleCollectSubmit(true); });
   on('cmQuickSaveBtn', 'click', () => handleCollectSubmit(false));
 
-  function openPaidDetailsModal(student, feeType, year, monthKey) {
-    const pList = db.payments.filter(p => p.studentId === student.id && p.feeType === feeType && p.monthKey === monthKey);
+  function openPaidDetailsModal(student, feeName, year, monthKey) {
+    const pList = db.payments.filter(p => p.studentId === student.id && p.feeType === feeName && p.monthKey === monthKey);
     $('paidDetailsTitle').textContent = `${student.name} — ${formatMonthKeyLabel(monthKey)}`;
     const admin = isAdmin();
     $('paidDetailsBody').innerHTML = pList.map(p => `
@@ -3033,488 +3794,92 @@ tbody tr:hover td { background: #f8fafc; }
         danger: true
       });
       if (!ok) return;
-      const target = db.payments.find(x => x.id === undoId);
       db.payments = db.payments.filter(x => x.id !== undoId);
-      if (target) {
-        const st = db.students.find(s => s.id === target.studentId);
-        if (st) syncStudentFeeDue(st, target.feeType);
-      }
       save();
       $('paidDetailsModal').classList.add('hidden');
       showToast('Payment voided.', 'info');
     }
   });
 
-  function openAddToRegModal(defaultTab = 'tabEnrollExisting', context = 'monthly') {
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    addModalContext = context;
-    const year = $('regYear').value;
-    const feeType = context === 'pta' ? 'PTA Fund' : getActiveRegisterFeeType();
-
-    $('addToRegTitle').textContent = context === 'pta'
-      ? 'Enroll / Add Students in PTA Fund (Annual)'
-      : `Enroll / Add Students to ${feeType} (${year})`;
-    $('enRateLabel').textContent = context === 'pta' ? 'PTA Fund Due (₹)' : 'Monthly Rate (₹)';
-    $('rnRateLabel').textContent = context === 'pta' ? 'PTA Fund Annual Due (₹)' : `Monthly ${feeType} Rate (₹)`;
-
-    const maxSl = db.students.reduce((m, s) => Math.max(m, Number(s.slno) || 0), 0);
-    $('rnSlno').value = maxSl + 1;
-    $('rnAdmno').value = '';
-    $('rnName').value = '';
-    $('rnMobile').value = '';
-    $('rnClass').value = (context === 'pta' ? $('ptaClass').value : $('regClass').value) || '';
-    $('rnDiv').value = (context === 'pta' ? $('ptaDiv').value : $('regDiv').value) || '';
-    $('rnRate').value = $('enRate').value || '500';
-
-    switchModalTab(defaultTab);
-    renderEnrollExistingList();
-    $('addToRegModal').classList.remove('hidden');
+  function buildReceiptWhatsAppText(p) {
+    const cfg = getFeeConfigByName(p.feeType);
+    const periodLabel = (cfg && cfg.type === 'onetime')
+      ? `Annual / One-Time (${p.academicYear || '2026-27'})`
+      : formatMonthKeyLabel(p.monthKey);
+    const periodLine = periodLabel ? `\nPeriod: ${periodLabel}` : '';
+    return `Payment Receipt ${p.receipt}\nStudent: ${p.studentName}\nAdmission No: ${p.admno}\nClass: ${p.className}-${p.division}\nFee Section: ${p.feeType}${periodLine}\nAmount Received: ${moneyExact(p.amount)}\nMode: ${p.mode}\nDate: ${p.date}\nThank you.`;
   }
 
-  function switchModalTab(tabName) {
-    document.querySelectorAll('#addToRegModal .modal-tab').forEach(b => b.classList.toggle('active', b.dataset.mtab === tabName));
-    document.querySelectorAll('#addToRegModal .mtab-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== tabName));
+  function showReceipt(p) {
+    currentReceipt = p;
+    const cfg = getFeeConfigByName(p.feeType);
+    const periodLabel = (cfg && cfg.type === 'onetime')
+      ? `Annual / One-Time (${p.academicYear || '2026-27'})`
+      : formatMonthKeyLabel(p.monthKey);
+    const periodRow = periodLabel ? `<p><b>${cfg && cfg.type === 'onetime' ? 'Academic Year' : 'Billing Month'}:</b> ${esc(periodLabel)}</p>` : '';
+    $('receiptContent').innerHTML = `
+      <h3>SCHOOL FEE PAYMENT RECEIPT</h3>
+      <p><b>Receipt No:</b> ${esc(p.receipt)}</p>
+      <p><b>Date:</b> ${esc(p.date)}</p>
+      <hr>
+      <p><b>Student:</b> ${esc(p.studentName)}</p>
+      <p><b>Admission No:</b> ${esc(p.admno)}</p>
+      <p><b>Class &amp; Division:</b> ${esc(p.className)} - ${esc(p.division)}</p>
+      <hr>
+      <p><b>Fee Section:</b> ${esc(p.feeType)}</p>
+      ${periodRow}
+      <p><b>Payment Mode:</b> ${esc(p.mode)}</p>
+      <p><b>Amount Received:</b> ${moneyExact(p.amount)}</p>
+      <p><b>Reference / Remarks:</b> ${esc(p.reference || '—')}</p>
+      <hr>
+      <p class="right">Authorized signature: __________________</p>
+      <p class="note">This is a computer-generated receipt.</p>`;
+    $('receiptModal').classList.remove('hidden');
   }
 
-  document.querySelectorAll('#addToRegModal .modal-tab').forEach(b => {
-    b.onclick = () => switchModalTab(b.dataset.mtab);
-  });
-
-  on('openAddToRegBtn', 'click', () => openAddToRegModal('tabEnrollExisting', 'monthly'));
-
-  on('regNewStudentForm', 'submit', e => {
-    e.preventDefault();
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const year = $('regYear').value;
-    const cycle = $('regCycle').value;
-    const feeType = addModalContext === 'pta' ? 'PTA Fund' : getActiveRegisterFeeType();
-    const admno = $('rnAdmno').value.trim();
-    const name = $('rnName').value.trim();
-    const rate = Number($('rnRate').value);
-
-    if (db.students.some(s => String(s.admno).toLowerCase() === admno.toLowerCase())) {
-      return showToast('This Admission Number already exists. Use "Enroll Existing Students".', 'error');
-    }
-    if (!Number.isFinite(rate) || rate <= 0) return showToast('Enter a valid amount greater than 0.', 'error');
-
-    const newStu = {
-      id: makeId(),
-      slno: $('rnSlno').value.trim(),
-      admno,
-      name,
-      className: $('rnClass').value.trim(),
-      division: $('rnDiv').value.trim(),
-      mobile: $('rnMobile').value.trim(),
-      feeDues: addModalContext === 'pta' ? { 'PTA Fund': rate } : {},
-      monthlyEnrollments: {}
-    };
-
-    if (addModalContext !== 'pta') {
-      newStu.monthlyEnrollments[enrollKey(feeType, year)] = { active: true, rate, cycle };
-      syncStudentFeeDue(newStu, feeType);
-    }
-
-    db.students.push(newStu);
-    if (save()) {
-      $('addToRegModal').classList.add('hidden');
-      showToast(`Added & enrolled ${name} in ${addModalContext === 'pta' ? 'PTA Fund' : feeType}.`, 'success');
-    }
-  });
-
-  function renderEnrollExistingList() {
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const ek = enrollKey(feeType, year);
-    const q = $('enSearch').value.trim().toLowerCase();
-    const cl = $('enClass').value.trim().toLowerCase();
-    const dv = $('enDiv').value.trim().toLowerCase();
-
-    const available = db.students.filter(s =>
-      (addModalContext === 'pta' ? dueFor(s, 'PTA Fund') <= 0 : !s.monthlyEnrollments?.[ek]?.active) &&
-      (!q || [s.name, s.admno].join(' ').toLowerCase().includes(q)) &&
-      (!cl || String(s.className).toLowerCase().includes(cl)) &&
-      (!dv || String(s.division).toLowerCase().includes(dv))
-    ).sort((a, b) => Number(a.slno) - Number(b.slno));
-
-    $('enStudentList').innerHTML = available.length
-      ? available.map(s => `
-          <label style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#f8fafc;cursor:pointer">
-            <input type="checkbox" class="en-stu-cb" value="${s.id}">
-            <span><b>${esc(s.name)}</b><br><small class="muted">${esc(s.admno)} · ${esc(s.className)}-${esc(s.division)}</small></span>
-          </label>`).join('')
-      : '<p class="note" style="grid-column:1/-1">All matching students are already enrolled in this register (or create a new student in the next tab).</p>';
-    updateEnrollCount();
-  }
-
-  function updateEnrollCount() {
-    $('enCount').textContent = document.querySelectorAll('.en-stu-cb:checked').length + ' selected';
-  }
-
-  ['enSearch', 'enClass', 'enDiv'].forEach(id => on(id, 'input', renderEnrollExistingList));
-  on('enStudentList', 'change', updateEnrollCount);
-  on('enSelectAll', 'click', () => { document.querySelectorAll('.en-stu-cb').forEach(cb => cb.checked = true); updateEnrollCount(); });
-  on('enClearAll', 'click', () => { document.querySelectorAll('.en-stu-cb').forEach(cb => cb.checked = false); updateEnrollCount(); });
-
-  on('enSubmitBtn', 'click', () => {
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const ids = [...document.querySelectorAll('.en-stu-cb:checked')].map(cb => cb.value);
-    const rate = Number($('enRate').value);
-    if (!ids.length) return showToast('Select at least one student to enroll.', 'error');
-    if (!Number.isFinite(rate) || rate <= 0) return showToast('Enter a valid amount greater than 0.', 'error');
-
-    if (addModalContext === 'pta') {
-      db.students.forEach(s => {
-        if (ids.includes(s.id)) {
-          s.feeDues = s.feeDues || {};
-          s.feeDues['PTA Fund'] = Math.max(rate, paidForType(s.id, 'PTA Fund'));
-        }
-      });
-      if (save()) {
-        $('addToRegModal').classList.add('hidden');
-        showToast(`Enrolled ${ids.length} student(s) in PTA Fund (${money(rate)}).`, 'success');
-      }
-      return;
-    }
-
-    const year = $('regYear').value;
-    const cycle = $('regCycle').value;
-    const feeType = getActiveRegisterFeeType();
-    const ek = enrollKey(feeType, year);
-
-    db.students.forEach(s => {
-      if (ids.includes(s.id)) {
-        if (!s.monthlyEnrollments) s.monthlyEnrollments = {};
-        s.monthlyEnrollments[ek] = { active: true, rate, cycle };
-        syncStudentFeeDue(s, feeType);
-      }
-    });
-
-    if (save()) {
-      $('addToRegModal').classList.add('hidden');
-      showToast(`Enrolled ${ids.length} student(s) in ${feeType} (${year}).`, 'success');
-    }
-  });
-
-  on('removeRegOnlyBtn', 'click', () => {
-    if (!pendingRemoveStudentId || !isAdmin()) return;
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const ek = enrollKey(feeType, year);
-    const student = db.students.find(s => s.id === pendingRemoveStudentId);
-    if (student && student.monthlyEnrollments) {
-      delete student.monthlyEnrollments[ek];
-      // Adjust due to match only remaining active enrollments or paid amount
-      const remainingKeys = Object.keys(student.monthlyEnrollments).filter(k => k.startsWith(`${feeType}::`) && student.monthlyEnrollments[k]?.active);
-      if (remainingKeys.length) {
-        syncStudentFeeDue(student, feeType);
-      } else {
-        student.feeDues[feeType] = paidForType(student.id, feeType);
-      }
-    }
-    pendingRemoveStudentId = null;
-    $('removeRegModal').classList.add('hidden');
-    save();
-    showToast('Student removed from this register.', 'info');
-  });
-
-  on('removeRegDeleteSchoolBtn', 'click', () => {
-    if (!pendingRemoveStudentId || !isAdmin()) return;
-    const sid = pendingRemoveStudentId;
-    db.students = db.students.filter(s => s.id !== sid);
-    pendingRemoveStudentId = null;
-    $('removeRegModal').classList.add('hidden');
-    save();
-    showToast('Student deleted from school records. Past payments retained.', 'info');
-  });
-
-  on('exportRegCsvBtn', 'click', () => {
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const cycle = $('regCycle').value;
-    const months = getMonthsForYear(year, cycle);
-    const ek = enrollKey(feeType, year);
-
-    const rows = db.students
-      .filter(s => s.monthlyEnrollments?.[ek]?.active)
-      .sort((a, b) => Number(a.slno) - Number(b.slno))
-      .map(s => {
-        const rate = Number(s.monthlyEnrollments[ek]?.rate || 0);
-        const rec = { SlNo: s.slno, AdmNo: s.admno, Name: s.name, Class: s.className, Division: s.division, Mobile: s.mobile || '', MonthlyRate: rate };
-        let totalPaid = 0;
-        months.forEach(mo => {
-          const p = paidForMonthKey(s.id, feeType, mo.key);
-          rec[`${mo.label}_${mo.year}`] = p;
-          totalPaid += p;
-        });
-        rec.TotalPaid = totalPaid;
-        rec.AnnualPending = Math.max(0, rate * 12 - totalPaid);
-        return rec;
-      });
-
-    if (!rows.length) return showToast('No students in this register to export.', 'error');
-    csv(rows, `register-${feeType.replace(/\s+/g, '-')}-${year}.csv`);
-    showToast('Register CSV downloaded.', 'success');
-  });
-
-  on('printRegBtn', 'click', () => {
-    document.body.classList.add('printing-register');
+  on('printReceiptBtn', 'click', () => {
+    document.body.classList.add('printing-receipt');
     window.print();
-    setTimeout(() => document.body.classList.remove('printing-register'), 500);
+    setTimeout(() => document.body.classList.remove('printing-receipt'), 500);
   });
 
-  function loadSampleDemoData() {
-    if (!isAdmin()) return;
-    const year = $('regYear').value;
-    const feeType = getActiveRegisterFeeType();
-    const samples = [
-      { slno: '1', admno: '1001', name: 'Aarav Nair', className: '5', division: 'A', mobile: '9876543210' },
-      { slno: '2', admno: '1002', name: 'Diya Menon', className: '5', division: 'A', mobile: '9876543211' },
-      { slno: '3', admno: '1003', name: 'Rohan Varma', className: '5', division: 'B', mobile: '9876543212' },
-      { slno: '4', admno: '1004', name: 'Meera Krishnan', className: '6', division: 'A', mobile: '9876543213' }
-    ];
-    samples.forEach(st => {
-      const stu = {
-        id: makeId(),
-        ...st,
-        feeDues: { 'PTA Fund': 200 },
-        monthlyEnrollments: {
-          [enrollKey(feeType, year)]: { active: true, rate: 500, cycle: 'academic' }
-        }
-      };
-      syncStudentFeeDue(stu, feeType);
-      db.students.push(stu);
-    });
-    save();
-    showToast('Sample students loaded into the register!', 'success');
-  }
+  on('shareReceipt', 'click', () => {
+    if (!currentReceipt) return;
+    const st = db.students.find(x => x.id === currentReceipt.studentId);
+    wa(st?.mobile, buildReceiptWhatsAppText(currentReceipt));
+  });
 
   /* ==========================================================================
-     9. Dedicated PTA Fund Annual Register
+     11. Master Student Register & Manage Fees Tab
      ========================================================================== */
-  function recordPtaPayment({ student, amount, mode, date, reference }) {
-    const p = {
-      id: makeId(),
-      receipt: 'FEE-' + Date.now().toString().slice(-9),
-      studentId: student.id,
-      slno: student.slno,
-      admno: student.admno,
-      studentName: student.name,
-      className: student.className,
-      division: student.division,
-      amount,
-      feeType: 'PTA Fund',
-      monthKey: '',
-      academicYear: $('regYear')?.value || '2026-27',
-      mode,
-      date,
-      reference,
-      createdAt: new Date().toISOString()
-    };
-    db.payments.push(p);
-    if (!save()) { db.payments.pop(); return null; }
-    return p;
-  }
+  function renderStudentEnrollCheckboxes(studentId = '') {
+    const container = $('studentEnrollCheckboxes');
+    if (!container) return;
+    const year = $('regYear')?.value || '2026-27';
+    if ($('stuFormYearLabel')) $('stuFormYearLabel').textContent = year;
 
-  function renderPtaFund() {
-    const enrolled = db.students.filter(s => dueFor(s, 'PTA Fund') > 0 || paidForType(s.id, 'PTA Fund') > 0);
-    let sumDue = 0, sumPaid = 0, sumPend = 0;
-    enrolled.forEach(s => {
-      const d = dueFor(s, 'PTA Fund');
-      const p = paidForType(s.id, 'PTA Fund');
-      sumDue += d;
-      sumPaid += p;
-      sumPend += Math.max(0, d - p);
-    });
-    $('ptaEnrolled').textContent = enrolled.length;
-    $('ptaDue').textContent = money(sumDue);
-    $('ptaCollected').textContent = money(sumPaid);
-    $('ptaPending').textContent = money(sumPend);
-
-    const container = $('ptaTableContainer');
-    const admin = isAdmin();
-
-    if (!enrolled.length) {
-      container.innerHTML = `
-        <div class="reg-empty-box">
-          <h3>No students enrolled in PTA Fund yet</h3>
-          <p>Enroll existing students with a set PTA Fund amount or create a new student profile.</p>
-          ${admin ? `
-          <div class="actions">
-            <button class="btn green" type="button" id="ptaEmptyEnrollBtn">Enroll Existing Students</button>
-            <button class="btn" type="button" id="ptaEmptyAddBtn">+ Create &amp; Enroll Student</button>
-          </div>` : ''}
+    container.innerHTML = db.feeConfigs.map(cfg => {
+      const existing = studentId ? getEnrollment(studentId, cfg.name, year) : null;
+      const checked = !!existing;
+      const rate = existing ? existing.rate : cfg.defaultAmount;
+      const unit = cfg.type === 'monthly' ? '/mo' : ' (One-Time)';
+      return `
+        <div class="fee-chip">
+          <label style="display:flex;align-items:center;gap:7px;cursor:pointer;flex:1;min-width:0">
+            <input type="checkbox" class="stu-enr-cb" data-fee-name="${esc(cfg.name)}" ${checked ? 'checked' : ''} style="width:17px;height:17px">
+            <span><b>${esc(cfg.icon)} ${esc(cfg.name)}</b><small class="muted" style="display:block">${unit}</small></span>
+          </label>
+          <input type="number" class="stu-enr-rate" data-fee-rate="${esc(cfg.name)}" min="1" step="0.01" value="${rate}" style="width:92px;min-height:32px;padding:4px 7px;text-align:right;background:#fff">
         </div>`;
-      on('ptaEmptyEnrollBtn', 'click', () => openAddToRegModal('tabEnrollExisting', 'pta'));
-      on('ptaEmptyAddBtn', 'click', () => openAddToRegModal('tabNewStu', 'pta'));
-      return;
-    }
-
-    const q = $('ptaSearch').value.trim().toLowerCase();
-    const cl = $('ptaClass').value.trim().toLowerCase();
-    const dv = $('ptaDiv').value.trim().toLowerCase();
-
-    const rows = enrolled
-      .map(s => {
-        const due = dueFor(s, 'PTA Fund');
-        const paid = paidForType(s.id, 'PTA Fund');
-        const pending = Math.max(0, due - paid);
-        const status = pending <= 0 ? 'paid' : (paid > 0 ? 'partial' : 'unpaid');
-        return { s, due, paid, pending, status };
-      })
-      .filter(({ s, status }) => {
-        const matchQ = !q || [s.slno, s.admno, s.name, s.mobile].join(' ').toLowerCase().includes(q);
-        const matchCl = !cl || String(s.className).toLowerCase().includes(cl);
-        const matchDv = !dv || String(s.division).toLowerCase().includes(dv);
-        const matchSt = ptaFilterStatus === 'all' || status === ptaFilterStatus;
-        return matchQ && matchCl && matchDv && matchSt;
-      })
-      .sort((a, b) => Number(a.s.slno) - Number(b.s.slno));
-
-    if (!rows.length) {
-      container.innerHTML = `<div class="reg-empty-box"><h3>No matching students</h3><p>Try clearing your search or status filter.</p></div>`;
-      return;
-    }
-
-    container.innerHTML = `
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Sl.</th><th>Adm No.</th><th>Student</th><th>Class</th><th>PTA Due</th><th>Paid</th><th>Pending</th><th>Status</th><th class="no-print">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(({ s, due, paid, pending, status }) => {
-              const badgeText = status === 'paid' ? '✓ Paid' : (status === 'partial' ? 'Partial' : 'Unpaid');
-              const lastPay = db.payments.filter(p => p.studentId === s.id && p.feeType === 'PTA Fund').slice(-1)[0];
-              return `
-                <tr>
-                  <td data-label="Sl.">${esc(s.slno)}</td>
-                  <td data-label="Adm No.">${esc(s.admno)}</td>
-                  <td data-label="Student"><b>${esc(s.name)}</b></td>
-                  <td data-label="Class">${esc(s.className)}-${esc(s.division)}</td>
-                  <td data-label="PTA Due">${admin ? `<button type="button" class="rate-btn" data-pta-edit-due="${s.id}" title="Edit PTA Due">${money(due)}</button>` : `<b>${money(due)}</b>`}</td>
-                  <td data-label="Paid">${money(paid)}</td>
-                  <td data-label="Pending"><b>${money(pending)}</b></td>
-                  <td data-label="Status"><span class="status-badge ${status}">${badgeText}</span></td>
-                  <td data-label="Actions" class="no-print" style="white-space:nowrap">
-                    ${pending > 0 ? `<button type="button" class="btn green sm" data-pta-full="${s.id}">Collect Full</button> <button type="button" class="btn secondary sm" data-pta-partial="${s.id}">Partial</button>` : ''}
-                    ${lastPay ? `<button type="button" class="btn secondary sm" data-pta-receipt="${lastPay.id}">Receipt</button>` : ''}
-                    ${pending > 0 ? `<button type="button" class="btn secondary sm" data-pta-wa="${s.id}">WhatsApp</button>` : ''}
-                    ${admin ? `<button type="button" class="btn danger sm" data-pta-remove="${s.id}">Remove</button>` : ''}
-                  </td>
-                </tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>`;
+    }).join('');
   }
 
-  on('openAddToPtaBtn', 'click', () => openAddToRegModal('tabEnrollExisting', 'pta'));
-  ['ptaSearch', 'ptaClass', 'ptaDiv'].forEach(id => on(id, 'input', renderPtaFund));
-
-  on('ptaStatusChips', 'click', e => {
-    const chip = e.target.closest('[data-pta-filter]');
-    if (!chip) return;
-    ptaFilterStatus = chip.dataset.ptaFilter;
-    document.querySelectorAll('#ptaStatusChips .filter-chip').forEach(c => c.classList.toggle('active', c === chip));
-    renderPtaFund();
-  });
-
-  on('ptaTableContainer', 'click', async e => {
-    const editDue = e.target.dataset.ptaEditDue;
-    const fullId = e.target.dataset.ptaFull;
-    const partialId = e.target.dataset.ptaPartial;
-    const receiptId = e.target.dataset.ptaReceipt;
-    const waId = e.target.dataset.ptaWa;
-    const removeId = e.target.dataset.ptaRemove;
-
-    if (editDue) {
-      if (!isAdmin()) return showToast('Admin access required.', 'error');
-      const s = db.students.find(x => x.id === editDue);
-      if (!s) return;
-      const val = await openPrompt({ title: 'Edit PTA Fund Due', message: `Update PTA Fund due amount for ${s.name}:`, label: 'PTA Due (₹)', value: dueFor(s, 'PTA Fund'), type: 'number' });
-      if (val === null) return;
-      const num = Number(val);
-      if (!Number.isFinite(num) || num < 0) return showToast('Enter a valid amount.', 'error');
-      s.feeDues = s.feeDues || {};
-      s.feeDues['PTA Fund'] = Math.max(num, paidForType(s.id, 'PTA Fund'));
-      save();
-      showToast(`Updated PTA Due for ${s.name} to ${money(s.feeDues['PTA Fund'])}.`, 'success');
-    } else if (fullId) {
-      const s = db.students.find(x => x.id === fullId);
-      if (!s) return;
-      const pend = pendingType(s, 'PTA Fund');
-      if (pend <= 0) return;
-      const mode = $('ptaQuickMode').value;
-      const p = recordPtaPayment({ student: s, amount: pend, mode, date: today(), reference: 'PTA Full Collection' });
-      if (p) {
-        showToast(`Collected ${money(pend)} PTA Fund from ${s.name} (${mode})`, 'success', [
-          { label: 'Receipt', onClick: () => showReceipt(p) },
-          { label: 'Undo', onClick: () => { db.payments = db.payments.filter(x => x.id !== p.id); save(); showToast('Payment undone.', 'info'); } }
-        ]);
-      }
-    } else if (partialId) {
-      const s = db.students.find(x => x.id === partialId);
-      if (s) openPtaCollectModal(s, pendingType(s, 'PTA Fund'));
-    } else if (receiptId) {
-      const p = db.payments.find(x => x.id === receiptId);
-      if (p) showReceipt(p);
-    } else if (waId) {
-      const s = db.students.find(x => x.id === waId);
-      if (s) wa(s.mobile, `Dear parent, this is a reminder that the PTA Fund pending for ${s.name} (Adm. No. ${s.admno}, Class ${s.className}-${s.division}) is ${money(pendingType(s, 'PTA Fund'))}. Kindly make the payment. Thank you.`);
-    } else if (removeId) {
-      if (!isAdmin()) return showToast('Admin access required.', 'error');
-      const s = db.students.find(x => x.id === removeId);
-      if (!s) return;
-      const ok = await openConfirm({ title: 'Remove from PTA Fund', message: `Remove ${s.name} from the PTA Fund register? Past payment receipts are retained.`, okText: 'Remove', danger: true });
-      if (!ok) return;
-      if (s.feeDues) s.feeDues['PTA Fund'] = paidForType(s.id, 'PTA Fund');
-      save();
-      showToast(`Removed ${s.name} from PTA Fund register.`, 'info');
-    }
-  });
-
-  on('btnSwitchPtaMonthly', 'click', () => {
-    activeTab = 'pta';
-    $('regFeeType').value = 'PTA Fund';
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'registerView'));
-    renderMonthlyRegister();
-  });
-
-  on('btnSwitchPtaAnnual', 'click', () => {
-    activeTab = 'pta';
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== 'ptaView'));
-    renderPtaFund();
-  });
-
-  on('exportPtaCsvBtn', 'click', () => {
-    const rows = db.students
-      .filter(s => dueFor(s, 'PTA Fund') > 0 || paidForType(s.id, 'PTA Fund') > 0)
-      .sort((a, b) => Number(a.slno) - Number(b.slno))
-      .map(s => ({
-        SlNo: s.slno, AdmNo: s.admno, Name: s.name, Class: s.className, Division: s.division, Mobile: s.mobile || '',
-        PTADue: dueFor(s, 'PTA Fund'), Paid: paidForType(s.id, 'PTA Fund'), Pending: pendingType(s, 'PTA Fund')
-      }));
-    if (!rows.length) return showToast('No PTA Fund records to export.', 'error');
-    csv(rows, `pta-fund-register-${today()}.csv`);
-    showToast('PTA Fund CSV downloaded.', 'success');
-  });
-
-  on('printPtaBtn', 'click', () => {
-    document.body.classList.add('printing-pta');
-    window.print();
-    setTimeout(() => document.body.classList.remove('printing-pta'), 500);
-  });
-
-  /* ==========================================================================
-     10. Student Register, Fee Types, General Fee Collection, History & Pending
-     ========================================================================== */
   function renderStudents() {
     const q = $('studentSearch').value.toLowerCase();
     const cl = $('classFilter').value.toLowerCase();
     const dv = $('divisionFilter').value.toLowerCase();
     const admin = isAdmin();
+    const year = $('regYear')?.value || '2026-27';
 
     const list = db.students
       .filter(s => ([s.slno, s.admno, s.name, s.mobile].join(' ').toLowerCase().includes(q)) &&
@@ -3523,85 +3888,230 @@ tbody tr:hover td { background: #f8fafc; }
       .sort((a, b) => Number(a.slno) - Number(b.slno));
 
     $('studentRows').innerHTML = list.length
-      ? list.map(s => `
+      ? list.map(s => {
+          const enrBadges = db.enrollments
+            .filter(e => e.studentId === s.id && e.year === year)
+            .map(e => {
+              const cfg = getFeeConfigByName(e.feeName);
+              return `<span class="pill" style="margin:1px">${esc(cfg?.icon || '')} ${esc(e.feeName)}</span>`;
+            }).join(' ') || '<span class="muted">None</span>';
+
+          return `
+            <tr>
+              <td data-label="Sl. No.">${esc(s.slno)}</td>
+              <td data-label="Adm No.">${esc(s.admno)}</td>
+              <td data-label="Name"><b>${esc(s.name)}</b></td>
+              <td data-label="Class">${esc(s.className)}</td>
+              <td data-label="Division">${esc(s.division)}</td>
+              <td data-label="Mobile">${esc(s.mobile || '')}</td>
+              <td data-label="Enrolled Fees">${enrBadges}</td>
+              <td data-label="Total Due">${money(totalDueForStudent(s.id))}</td>
+              <td data-label="Paid">${money(paidForStudent(s.id))}</td>
+              <td data-label="Pending">${money(pendingForStudent(s.id))}</td>
+              <td data-label="Actions" style="white-space:nowrap">
+                ${admin
+                  ? `<button class="btn secondary sm" data-edit="${s.id}" type="button">Edit</button>
+                     <button class="btn danger sm" data-delete="${s.id}" type="button">Delete</button>`
+                  : '<span class="muted">View only</span>'}
+              </td>
+            </tr>`;
+        }).join('')
+      : '<tr><td colspan="11" class="empty">No students in Master Student List yet.</td></tr>';
+  }
+
+  function clearForm() {
+    $('studentForm').reset();
+    $('editId').value = '';
+    renderStudentEnrollCheckboxes('');
+    $('studentFormTitle').textContent = 'Add Student to Master List';
+    $('saveStudent').textContent = 'Save Student';
+  }
+
+  on('studentForm', 'submit', e => {
+    e.preventDefault();
+    if (!isAdmin()) return showToast('Only an administrator can edit master student records.', 'error');
+    const id = $('editId').value;
+    const year = $('regYear')?.value || '2026-27';
+
+    const s = {
+      id: id || makeId(),
+      slno: $('slno').value.trim(),
+      admno: $('admno').value.trim(),
+      name: $('studentName').value.trim(),
+      className: $('className').value.trim(),
+      division: $('division').value.trim(),
+      mobile: $('mobile').value.trim()
+    };
+
+    if (db.students.some(x => String(x.admno || '').toLowerCase() === s.admno.toLowerCase() && x.id !== id)) {
+      return showToast('This Admission Number already exists.', 'error');
+    }
+
+    if (id) db.students = db.students.map(x => x.id === id ? s : x);
+    else db.students.push(s);
+
+    // Sync checkboxes for active year
+    document.querySelectorAll('.stu-enr-cb').forEach(cb => {
+      const feeName = cb.dataset.feeName;
+      const rateInp = document.querySelector(`.stu-enr-rate[data-fee-rate="${CSS.escape(feeName)}"]`);
+      const rate = Number(rateInp?.value || 0);
+      if (cb.checked && rate > 0) {
+        upsertEnrollment(s.id, feeName, year, rate);
+      } else if (!cb.checked && paidForYear(s.id, feeName, year) <= 0) {
+        removeEnrollment(s.id, feeName, year);
+      }
+    });
+
+    if (save()) {
+      clearForm();
+      showToast(id ? 'Student updated.' : 'Student added to Master List.', 'success');
+    }
+  });
+
+  on('cancelEdit', 'click', clearForm);
+
+  on('studentRows', 'click', async e => {
+    const edit = e.target.dataset.edit;
+    const del = e.target.dataset.delete;
+    if ((edit || del) && !isAdmin()) return showToast('Admin access required.', 'error');
+
+    if (edit) {
+      const s = db.students.find(x => x.id === edit);
+      if (!s) return;
+      $('editId').value = s.id;
+      $('slno').value = s.slno;
+      $('admno').value = s.admno;
+      $('studentName').value = s.name;
+      $('className').value = s.className;
+      $('division').value = s.division;
+      $('mobile').value = s.mobile;
+      renderStudentEnrollCheckboxes(s.id);
+      $('studentFormTitle').textContent = 'Edit Student';
+      $('saveStudent').textContent = 'Update Student';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (del) {
+      const s = db.students.find(x => x.id === del);
+      if (!s) return;
+      const ok = await openConfirm({
+        title: 'Delete Student from Master List',
+        message: `Delete ${s.name} (Adm No. ${s.admno}) from Master Student List and all fee sections? Past payment receipts are retained.`,
+        okText: 'Delete Student',
+        danger: true
+      });
+      if (!ok) return;
+      db.students = db.students.filter(x => x.id !== del);
+      db.enrollments = db.enrollments.filter(x => x.studentId !== del);
+      save();
+      showToast('Student deleted.', 'info');
+    }
+  });
+
+  ['studentSearch', 'classFilter', 'divisionFilter'].forEach(id => on(id, 'input', renderStudents));
+
+  /* Manage Fees Tab */
+  function renderFeeConfigs() {
+    const tbody = $('feeConfigRows');
+    if (!tbody) return;
+    const year = $('regYear')?.value || '2026-27';
+    if ($('feeConfigCount')) $('feeConfigCount').textContent = db.feeConfigs.length;
+    if ($('fcYearLabel')) $('fcYearLabel').textContent = year;
+
+    tbody.innerHTML = db.feeConfigs.map(cfg => {
+      const enrolledCount = db.enrollments.filter(e => e.feeName === cfg.name && e.year === year).length;
+      const collectedTotal = db.payments.filter(p => p.feeType === cfg.name).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      const badgeClass = cfg.type === 'monthly' ? 'monthly' : 'onetime';
+      const badgeText = cfg.type === 'monthly' ? 'Monthly (12-Mo)' : 'One-Time / Annual';
+      const rateSuffix = cfg.type === 'monthly' ? '/mo' : ' (One-Time)';
+
+      return `
         <tr>
-          <td data-label="Sl. No.">${esc(s.slno)}</td>
-          <td data-label="Adm No.">${esc(s.admno)}</td>
-          <td data-label="Name"><b>${esc(s.name)}</b></td>
-          <td data-label="Class">${esc(s.className)}</td>
-          <td data-label="Division">${esc(s.division)}</td>
-          <td data-label="Mobile">${esc(s.mobile || '')}</td>
-          <td data-label="Total Due">${money(totalDue(s))}</td>
-          <td data-label="Paid">${money(paidForStudent(s.id))}</td>
-          <td data-label="Pending">${money(pendingFor(s))}</td>
-          <td data-label="Actions">
-            ${admin
-              ? `<button class="btn secondary sm" data-edit="${s.id}" type="button">Edit</button>
-                 <button class="btn danger sm" data-delete="${s.id}" type="button">Delete</button>`
-              : '<span class="muted">View only</span>'}
+          <td data-label="Section"><b>${esc(cfg.icon)} ${esc(cfg.name)}</b></td>
+          <td data-label="Collection Type"><span class="type-badge ${badgeClass}">${badgeText}</span></td>
+          <td data-label="Default Rate">${money(cfg.defaultAmount)}${rateSuffix}</td>
+          <td data-label="Enrolled">${enrolledCount} students</td>
+          <td data-label="Total Collected">${money(collectedTotal)}</td>
+          <td data-label="Actions" style="white-space:nowrap">
+            <button type="button" class="btn green sm" data-fc-select="${esc(cfg.name)}">👥 Select Students</button>
+            <button type="button" class="btn secondary sm" data-fc-open="${cfg.id}">Open Register</button>
+            <button type="button" class="btn secondary sm" data-fc-edit="${cfg.id}">Edit Rate</button>
+            <button type="button" class="btn danger sm" data-fc-delete="${cfg.id}">Delete</button>
           </td>
-        </tr>`).join('')
-      : '<tr><td colspan="10" class="empty">No students found.</td></tr>';
+        </tr>`;
+    }).join('');
   }
 
-  function renderFeeFields(values = {}) {
-    $('studentFeeFields').innerHTML = db.feeTypes.map((t, i) => `
-      <div class="field">
-        <label for="due_${i}">${esc(t)} (₹)</label>
-        <input class="fee-due-input" id="due_${i}" data-fee-type="${esc(t)}" type="number" min="0" step="0.01" value="${Number(values[t] || 0)}" placeholder="0.00">
-      </div>`).join('');
-  }
+  on('feeConfigForm', 'submit', e => {
+    e.preventDefault();
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const name = $('newFeeName').value.trim();
+    const type = $('newFeeType').value === 'monthly' ? 'monthly' : 'onetime';
+    const defaultAmount = Number($('newFeeDefault').value || 0);
+    const icon = $('newFeeIcon').value || '💰';
 
-  function renderFeeTypeOptions() {
-    const oldReg = $('regFeeType').value;
-    $('regFeeType').innerHTML = db.feeTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
-    if (db.feeTypes.includes(oldReg)) $('regFeeType').value = oldReg;
-    else if (db.feeTypes.length) $('regFeeType').value = db.feeTypes[0];
-  }
+    if (!name) return showToast('Enter a fee section name.', 'error');
+    if (getFeeConfigByName(name)) return showToast('This fee section already exists.', 'error');
+    if (!Number.isFinite(defaultAmount) || defaultAmount <= 0) return showToast('Enter a valid default amount.', 'error');
 
-  function renderFeeTypeList() {
-    $('feeTypeList').innerHTML = db.feeTypes.map((t, i) => `
-      <div class="fee-chip">
-        <span>${esc(t)}</span>
-        <button type="button" class="btn danger sm" data-remove-fee="${i}">Remove</button>
-      </div>`).join('');
-    renderAssignmentControls();
-  }
+    db.feeConfigs.push({ id: makeId(), name, type, defaultAmount, icon });
+    $('feeConfigForm').reset();
+    $('newFeeDefault').value = '300';
+    if (save()) showToast(`Created fee section "${name}".`, 'success');
+  });
 
-  function renderAssignmentControls() {
-    if (!$('assignFeeType')) return;
-    const old = $('assignFeeType').value || '';
-    $('assignFeeType').innerHTML = db.feeTypes.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
-    if (db.feeTypes.includes(old)) $('assignFeeType').value = old;
-    renderAssignmentStudents();
-  }
+  on('feeConfigRows', 'click', async e => {
+    if (!isAdmin()) return showToast('Admin access required.', 'error');
+    const selName = e.target.dataset.fcSelect;
+    const openId = e.target.dataset.fcOpen;
+    const editId = e.target.dataset.fcEdit;
+    const delId = e.target.dataset.fcDelete;
 
-  function renderAssignmentStudents() {
-    if (!$('assignStudentList')) return;
-    const q = $('assignSearch').value.toLowerCase();
-    const cl = $('assignClass').value.toLowerCase();
-    const dv = $('assignDivision').value.toLowerCase();
-    const chosen = new Set([...document.querySelectorAll('.assign-student:checked')].map(x => x.value));
-    const list = db.students.filter(st =>
-      ([st.name, st.admno].join(' ').toLowerCase().includes(q)) &&
-      String(st.className).toLowerCase().includes(cl) &&
-      String(st.division).toLowerCase().includes(dv)
-    ).sort((a, b) => Number(a.slno) - Number(b.slno));
+    if (selName) return openMasterSelectModal(selName);
+    if (openId) return switchToFeeSection(openId);
 
-    $('assignStudentList').innerHTML = list.length
-      ? list.map(st => `
-          <label style="display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px;background:#f8fafc">
-            <input class="assign-student" type="checkbox" value="${st.id}" ${chosen.has(st.id) ? 'checked' : ''}>
-            <span><b>${esc(st.name)}</b><br><small class="muted">${esc(st.admno)} · ${esc(st.className)}-${esc(st.division)}</small></span>
-          </label>`).join('')
-      : '<p class="note">No matching students.</p>';
-    updateAssignCount();
-  }
+    if (editId) {
+      const cfg = db.feeConfigs.find(c => c.id === editId);
+      if (!cfg) return;
+      const val = await openPrompt({
+        title: `Edit Default Rate — ${cfg.name}`,
+        message: `Update default ${cfg.type === 'monthly' ? 'monthly' : 'one-time'} amount for ${cfg.name}:`,
+        label: 'Default Amount (₹)',
+        value: cfg.defaultAmount,
+        type: 'number'
+      });
+      if (val === null) return;
+      const num = Number(val);
+      if (!Number.isFinite(num) || num <= 0) return showToast('Enter a valid amount greater than 0.', 'error');
+      cfg.defaultAmount = num;
+      save();
+      showToast(`Updated default rate for ${cfg.name} to ${money(num)}.`, 'success');
+    }
 
-  function updateAssignCount() {
-    $('assignCount').textContent = document.querySelectorAll('.assign-student:checked').length + ' selected';
-  }
+    if (delId) {
+      const cfg = db.feeConfigs.find(c => c.id === delId);
+      if (!cfg) return;
+      if (db.payments.some(p => p.feeType === cfg.name)) {
+        return showToast(`"${cfg.name}" has recorded payment history and cannot be deleted.`, 'error');
+      }
+      const ok = await openConfirm({
+        title: `Delete Fee Section`,
+        message: `Delete "${cfg.name}" and remove all student enrollments for this section?`,
+        okText: 'Delete Section',
+        danger: true
+      });
+      if (!ok) return;
+      db.feeConfigs = db.feeConfigs.filter(c => c.id !== delId);
+      db.enrollments = db.enrollments.filter(en => en.feeName !== cfg.name);
+      if (activeFeeId === delId) activeFeeId = db.feeConfigs[0]?.id || '';
+      save();
+      showToast(`Deleted "${cfg.name}".`, 'info');
+    }
+  });
 
+  /* ==========================================================================
+     12. General Record Payment, Payment History & Unified Pending Fees
+     ========================================================================== */
   function renderStudentOptions() {
     const old = $('payStudent').value;
     $('payStudent').innerHTML = '<option value="">Select student</option>' +
@@ -3612,22 +4122,22 @@ tbody tr:hover td { background: #f8fafc; }
 
   function updatePaymentMonthDropdown() {
     const s = db.students.find(x => x.id === $('payStudent').value);
-    const feeType = $('feeType').value;
+    const feeName = $('feeType').value;
+    const cfg = getFeeConfigByName(feeName);
     const year = $('regYear').value;
-    const ek = enrollKey(feeType, year);
-    const enr = s?.monthlyEnrollments?.[ek];
+    const enr = s ? getEnrollment(s.id, feeName, year) : null;
 
-    if (s && enr && enr.active) {
-      const months = getMonthsForYear(year, enr.cycle || 'academic');
+    if (s && cfg && cfg.type === 'monthly' && enr) {
+      const cycle = $('regCycle')?.value || 'academic';
+      const months = getMonthsForYear(year, cycle);
       const rate = Number(enr.rate || 0);
       $('payMonthKey').innerHTML = months.map(mo => {
-        const paid = paidForMonthKey(s.id, feeType, mo.key);
+        const paid = paidForMonthKey(s.id, feeName, mo.key);
         const rem = Math.max(0, rate - paid);
         const tag = rem <= 0 ? 'Paid' : `Due ${money(rem)}`;
         return `<option value="${mo.key}">${mo.label} ${mo.year} (${tag})</option>`;
       }).join('');
-      // Auto-select earliest unpaid month
-      const firstUnpaid = months.find(mo => paidForMonthKey(s.id, feeType, mo.key) < rate);
+      const firstUnpaid = months.find(mo => paidForMonthKey(s.id, feeName, mo.key) < rate);
       if (firstUnpaid) $('payMonthKey').value = firstUnpaid.key;
       $('payMonthWrap').classList.remove('hidden');
     } else {
@@ -3638,8 +4148,11 @@ tbody tr:hover td { background: #f8fafc; }
 
   on('payStudent', 'change', () => {
     const s = db.students.find(x => x.id === $('payStudent').value);
-    $('feeType').innerHTML = '<option value="">Select fee type</option>' +
-      (s ? db.feeTypes.filter(t => dueFor(s, t) > 0).map(t => `<option value="${esc(t)}">${esc(t)} · Pending ${money(pendingType(s, t))}</option>`).join('') : '');
+    const assignedConfigs = s
+      ? db.feeConfigs.filter(cfg => dueForTypeAllYears(s.id, cfg.name) > 0)
+      : [];
+    $('feeType').innerHTML = '<option value="">Select fee section</option>' +
+      assignedConfigs.map(cfg => `<option value="${esc(cfg.name)}">${esc(cfg.icon)} ${esc(cfg.name)} · Pending ${money(pendingForTypeAllYears(s.id, cfg.name))}</option>`).join('');
     updatePaymentMonthDropdown();
   });
 
@@ -3647,16 +4160,19 @@ tbody tr:hover td { background: #f8fafc; }
 
   on('fillBalanceBtn', 'click', () => {
     const s = db.students.find(x => x.id === $('payStudent').value);
-    const feeType = $('feeType').value;
-    if (!s || !feeType) return showToast('Select a student and fee type first.', 'info');
-    if (!$('payMonthWrap').classList.contains('hidden')) {
-      const year = $('regYear').value;
-      const rate = Number(s.monthlyEnrollments?.[enrollKey(feeType, year)]?.rate || 0);
+    const feeName = $('feeType').value;
+    if (!s || !feeName) return showToast('Select a student and fee section first.', 'info');
+    const cfg = getFeeConfigByName(feeName);
+    const year = $('regYear').value;
+
+    if (cfg && cfg.type === 'monthly' && !$('payMonthWrap').classList.contains('hidden')) {
+      const enr = getEnrollment(s.id, feeName, year);
+      const rate = Number(enr?.rate || 0);
       const mKey = $('payMonthKey').value;
-      const rem = Math.max(0, rate - paidForMonthKey(s.id, feeType, mKey));
-      $('amount').value = rem || pendingType(s, feeType);
+      const rem = Math.max(0, rate - paidForMonthKey(s.id, feeName, mKey));
+      $('amount').value = rem || pendingForTypeAllYears(s.id, feeName);
     } else {
-      $('amount').value = pendingType(s, feeType);
+      $('amount').value = pendingForTypeAllYears(s.id, feeName);
     }
   });
 
@@ -3664,34 +4180,28 @@ tbody tr:hover td { background: #f8fafc; }
     e.preventDefault();
     const s = db.students.find(x => x.id === $('payStudent').value);
     if (!s) return showToast('Please select a student.', 'error');
-    const feeType = $('feeType').value.trim();
-    if (!feeType || dueFor(s, feeType) <= 0) return showToast('This fee is not assigned to the selected student.', 'error');
+    const feeName = $('feeType').value.trim();
+    if (!feeName || dueForTypeAllYears(s.id, feeName) <= 0) {
+      return showToast('This student is not enrolled in the selected fee section.', 'error');
+    }
     const amount = Number($('amount').value);
-    const pend = pendingType(s, feeType);
+    const pend = pendingForTypeAllYears(s.id, feeName);
     if (!Number.isFinite(amount) || amount <= 0) return showToast('Enter a valid payment amount.', 'error');
     if (amount > pend + 0.001) return showToast(`Amount cannot exceed pending balance (${money(pend)}).`, 'error');
 
-    const monthKey = !$('payMonthWrap').classList.contains('hidden') ? $('payMonthKey').value : '';
-    const p = {
-      id: makeId(),
-      receipt: 'FEE-' + Date.now().toString().slice(-9),
-      studentId: s.id,
-      slno: s.slno,
-      admno: s.admno,
-      studentName: s.name,
-      className: s.className,
-      division: s.division,
-      amount,
-      feeType,
+    const cfg = getFeeConfigByName(feeName);
+    const monthKey = (cfg && cfg.type === 'monthly' && !$('payMonthWrap').classList.contains('hidden')) ? $('payMonthKey').value : '';
+    const p = recordFeePayment({
+      student: s,
+      feeName,
+      year: $('regYear').value,
       monthKey,
-      academicYear: $('regYear').value,
+      amount,
       mode: $('payMode').value,
       date: $('payDate').value,
-      reference: $('reference').value.trim(),
-      createdAt: new Date().toISOString()
-    };
-    db.payments.push(p);
-    if (save()) {
+      reference: $('reference').value.trim()
+    });
+    if (p) {
       $('paymentForm').reset();
       $('payDate').value = today();
       $('payMonthWrap').classList.add('hidden');
@@ -3712,14 +4222,19 @@ tbody tr:hover td { background: #f8fafc; }
 
     const list = db.payments.filter(p => {
       const s = db.students.find(x => x.id === p.studentId);
-      const hay = [p.receipt, p.admno, p.studentName, s?.name, p.feeType, formatMonthKeyLabel(p.monthKey)].join(' ').toLowerCase();
+      const cfg = getFeeConfigByName(p.feeType);
+      const periodText = (cfg && cfg.type === 'onetime') ? `One-Time ${p.academicYear || ''}` : formatMonthKeyLabel(p.monthKey);
+      const hay = [p.receipt, p.admno, p.studentName, s?.name, p.feeType, periodText].join(' ').toLowerCase();
       return hay.includes(q) && (!from || p.date >= from) && (!to || p.date <= to);
     }).slice().reverse();
 
     $('paymentRows').innerHTML = list.length
       ? list.map(p => {
           const s = db.students.find(x => x.id === p.studentId);
-          const mLabel = formatMonthKeyLabel(p.monthKey);
+          const cfg = getFeeConfigByName(p.feeType);
+          const mLabel = (cfg && cfg.type === 'onetime')
+            ? `One-Time ${p.academicYear || '2026-27'}`
+            : formatMonthKeyLabel(p.monthKey);
           const feeLabel = mLabel ? `${esc(p.feeType)} <span class="pill">${esc(mLabel)}</span>` : esc(p.feeType);
           return `
             <tr>
@@ -3728,7 +4243,7 @@ tbody tr:hover td { background: #f8fafc; }
               <td data-label="Adm No.">${esc(p.admno)}</td>
               <td data-label="Student">${esc(p.studentName || s?.name || 'Student record unavailable')}</td>
               <td data-label="Class">${esc(p.className || '')}-${esc(p.division || '')}</td>
-              <td data-label="Fee Type">${feeLabel}</td>
+              <td data-label="Fee Section">${feeLabel}</td>
               <td data-label="Mode">${esc(p.mode)}</td>
               <td data-label="Amount"><b>${moneyExact(p.amount)}</b></td>
               <td data-label="Receipt"><button class="btn secondary sm" data-receipt="${p.id}" type="button">View</button></td>
@@ -3762,12 +4277,7 @@ tbody tr:hover td { background: #f8fafc; }
         danger: true
       });
       if (!ok) return;
-      const target = db.payments.find(x => x.id === voidId);
       db.payments = db.payments.filter(x => x.id !== voidId);
-      if (target) {
-        const st = db.students.find(s => s.id === target.studentId);
-        if (st) syncStudentFeeDue(st, target.feeType);
-      }
       save();
       showToast('Payment voided.', 'info');
     }
@@ -3784,28 +4294,28 @@ tbody tr:hover td { background: #f8fafc; }
         String(s.className).toLowerCase().includes(cl) &&
         String(s.division).toLowerCase().includes(dv))
       .forEach(s => {
-        db.feeTypes.forEach(t => {
-          const due = dueFor(s, t);
-          const paid = paidForType(s.id, t);
-          const pending = pendingType(s, t);
-          if (pending > 0) rows.push({ s, t, due, paid, pending });
+        db.feeConfigs.forEach(cfg => {
+          const due = dueForTypeAllYears(s.id, cfg.name);
+          const paid = paidForTypeAllYears(s.id, cfg.name);
+          const pending = pendingForTypeAllYears(s.id, cfg.name);
+          if (pending > 0) rows.push({ s, cfg, due, paid, pending });
         });
       });
 
     $('pendingRows').innerHTML = rows.length
-      ? rows.map(({ s, t, due, paid, pending }) => `
+      ? rows.map(({ s, cfg, due, paid, pending }) => `
           <tr>
             <td data-label="Adm No.">${esc(s.admno)}</td>
             <td data-label="Student"><b>${esc(s.name)}</b></td>
             <td data-label="Class">${esc(s.className)}-${esc(s.division)}</td>
             <td data-label="Mobile">${esc(s.mobile || '—')}</td>
-            <td data-label="Fee Category">${esc(t)}</td>
+            <td data-label="Fee Section">${esc(cfg.icon)} ${esc(cfg.name)} <span class="type-badge ${cfg.type}">${cfg.type === 'monthly' ? 'Monthly' : 'One-Time'}</span></td>
             <td data-label="Amount Due">${money(due)}</td>
             <td data-label="Received">${money(paid)}</td>
             <td data-label="Pending"><b>${money(pending)}</b></td>
             <td data-label="Actions" style="white-space:nowrap">
-              <button class="btn green sm" data-remind="${s.id}" data-remind-type="${esc(t)}" type="button">Reminder</button>
-              <button class="btn secondary sm" data-quick-collect="${s.id}" data-quick-type="${esc(t)}" type="button">Collect</button>
+              <button class="btn green sm" data-remind="${s.id}" data-remind-type="${esc(cfg.name)}" type="button">Reminder</button>
+              <button class="btn secondary sm" data-quick-collect="${s.id}" data-quick-type="${esc(cfg.name)}" type="button">Collect</button>
             </td>
           </tr>`).join('')
       : '<tr><td colspan="9" class="empty">No pending fee balances.</td></tr>';
@@ -3819,11 +4329,11 @@ tbody tr:hover td { background: #f8fafc; }
       const type = e.target.dataset.remindType;
       const st = db.students.find(x => x.id === remId);
       if (st) {
-        wa(st.mobile, `Dear parent, this is a reminder that the ${type} pending for ${st.name} (Adm. No. ${st.admno}, Class ${st.className}-${st.division}) is ${money(pendingType(st, type))}. Kindly make the payment. Thank you.`);
+        wa(st.mobile, `Dear parent, this is a reminder that the ${type} pending for ${st.name} (Adm. No. ${st.admno}, Class ${st.className}-${st.division}) is ${money(pendingForTypeAllYears(st.id, type))}. Kindly make the payment. Thank you.`);
       }
     } else if (colId) {
       const type = e.target.dataset.quickType;
-      switchTab('payments');
+      switchToView('payments');
       $('payStudent').value = colId;
       $('payStudent').dispatchEvent(new Event('change'));
       $('feeType').value = type;
@@ -3836,197 +4346,7 @@ tbody tr:hover td { background: #f8fafc; }
   ['pendingSearch', 'pendingClass', 'pendingDivision'].forEach(id => on(id, 'input', renderPending));
 
   /* ==========================================================================
-     11. Receipts & Student CRUD Form Handlers
-     ========================================================================== */
-  function buildReceiptWhatsAppText(p) {
-    const mLabel = formatMonthKeyLabel(p.monthKey);
-    const monthLine = mLabel ? `\nBilling Month: ${mLabel}` : '';
-    return `Payment Receipt ${p.receipt}\nStudent: ${p.studentName}\nAdmission No: ${p.admno}\nClass: ${p.className}-${p.division}\nFee: ${p.feeType}${monthLine}\nAmount Received: ${moneyExact(p.amount)}\nMode: ${p.mode}\nDate: ${p.date}\nThank you.`;
-  }
-
-  function showReceipt(p) {
-    currentReceipt = p;
-    const mLabel = formatMonthKeyLabel(p.monthKey);
-    const monthRow = mLabel ? `<p><b>Billing Month:</b> ${esc(mLabel)}</p>` : '';
-    $('receiptContent').innerHTML = `
-      <h3>SCHOOL FEE PAYMENT RECEIPT</h3>
-      <p><b>Receipt No:</b> ${esc(p.receipt)}</p>
-      <p><b>Date:</b> ${esc(p.date)}</p>
-      <hr>
-      <p><b>Student:</b> ${esc(p.studentName)}</p>
-      <p><b>Admission No:</b> ${esc(p.admno)}</p>
-      <p><b>Class &amp; Division:</b> ${esc(p.className)} - ${esc(p.division)}</p>
-      <hr>
-      <p><b>Fee Type:</b> ${esc(p.feeType)}</p>
-      ${monthRow}
-      <p><b>Payment Mode:</b> ${esc(p.mode)}</p>
-      <p><b>Amount Received:</b> ${moneyExact(p.amount)}</p>
-      <p><b>Reference / Remarks:</b> ${esc(p.reference || '—')}</p>
-      <hr>
-      <p class="right">Authorized signature: __________________</p>
-      <p class="note">This is a computer-generated receipt.</p>`;
-    $('receiptModal').classList.remove('hidden');
-  }
-
-  on('printReceiptBtn', 'click', () => {
-    document.body.classList.add('printing-receipt');
-    window.print();
-    setTimeout(() => document.body.classList.remove('printing-receipt'), 500);
-  });
-
-  on('shareReceipt', 'click', () => {
-    if (!currentReceipt) return;
-    const st = db.students.find(x => x.id === currentReceipt.studentId);
-    wa(st?.mobile, buildReceiptWhatsAppText(currentReceipt));
-  });
-
-  function clearForm() {
-    $('studentForm').reset();
-    $('editId').value = '';
-    renderFeeFields();
-    $('studentFormTitle').textContent = 'Add Student';
-    $('saveStudent').textContent = 'Save Student';
-  }
-
-  on('studentForm', 'submit', e => {
-    e.preventDefault();
-    if (!isAdmin()) return showToast('Only an administrator can edit student records.', 'error');
-    const id = $('editId').value;
-    const existing = id ? db.students.find(x => x.id === id) : null;
-    const feeDues = {};
-    document.querySelectorAll('.fee-due-input').forEach(el => feeDues[el.dataset.feeType] = Number(el.value || 0));
-
-    const s = {
-      id: id || makeId(),
-      slno: $('slno').value.trim(),
-      admno: $('admno').value.trim(),
-      name: $('studentName').value.trim(),
-      className: $('className').value.trim(),
-      division: $('division').value.trim(),
-      mobile: $('mobile').value.trim(),
-      feeDues,
-      monthlyEnrollments: existing?.monthlyEnrollments ? { ...existing.monthlyEnrollments } : {}
-    };
-
-    if (db.students.some(x => String(x.admno || '').toLowerCase() === s.admno.toLowerCase() && x.id !== id)) {
-      return showToast('This Admission Number already exists.', 'error');
-    }
-
-    if (id) db.students = db.students.map(x => x.id === id ? s : x);
-    else db.students.push(s);
-
-    if (save()) {
-      clearForm();
-      showToast(id ? 'Student updated.' : 'Student added.', 'success');
-    }
-  });
-
-  on('cancelEdit', 'click', clearForm);
-
-  on('studentRows', 'click', async e => {
-    const edit = e.target.dataset.edit;
-    const del = e.target.dataset.delete;
-    if ((edit || del) && !isAdmin()) return showToast('Admin access required.', 'error');
-
-    if (edit) {
-      const s = db.students.find(x => x.id === edit);
-      if (!s) return;
-      $('editId').value = s.id;
-      $('slno').value = s.slno;
-      $('admno').value = s.admno;
-      $('studentName').value = s.name;
-      $('className').value = s.className;
-      $('division').value = s.division;
-      $('mobile').value = s.mobile;
-      renderFeeFields(s.feeDues || {});
-      $('studentFormTitle').textContent = 'Edit Student';
-      $('saveStudent').textContent = 'Update Student';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    if (del) {
-      const s = db.students.find(x => x.id === del);
-      if (!s) return;
-      const ok = await openConfirm({
-        title: 'Delete Student',
-        message: `Delete ${s.name} (Adm No. ${s.admno})? Past payment receipts will be retained.`,
-        okText: 'Delete',
-        danger: true
-      });
-      if (!ok) return;
-      db.students = db.students.filter(x => x.id !== del);
-      save();
-      showToast('Student deleted.', 'info');
-    }
-  });
-
-  ['studentSearch', 'classFilter', 'divisionFilter'].forEach(id => on(id, 'input', renderStudents));
-
-  on('feeTypeForm', 'submit', e => {
-    e.preventDefault();
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const name = $('newFeeType').value.trim();
-    if (!name) return;
-    if (db.feeTypes.some(t => t.toLowerCase() === name.toLowerCase())) {
-      return showToast('This fee category already exists.', 'error');
-    }
-    db.feeTypes.push(name);
-    $('newFeeType').value = '';
-    save();
-    showToast(`Added fee category "${name}".`, 'success');
-  });
-
-  on('feeTypeList', 'click', async e => {
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const idx = e.target.dataset.removeFee;
-    if (idx === undefined) return;
-    const type = db.feeTypes[Number(idx)];
-    if (['Bus Fee', 'Karate Fee', 'PTA Fund'].includes(type)) {
-      return showToast(`${type} is a core fee category and cannot be removed.`, 'error');
-    }
-    if (db.payments.some(p => p.feeType === type) || db.students.some(st => Number(st.feeDues?.[type] || 0) > 0)) {
-      return showToast('This fee category is already in use and cannot be removed.', 'error');
-    }
-    const ok = await openConfirm({ title: 'Remove Fee Category', message: `Remove "${type}"?`, okText: 'Remove', danger: true });
-    if (!ok) return;
-    db.feeTypes.splice(Number(idx), 1);
-    save();
-    showToast(`Removed "${type}".`, 'info');
-  });
-
-  ['assignSearch', 'assignClass', 'assignDivision'].forEach(id => on(id, 'input', renderAssignmentStudents));
-  on('assignStudentList', 'change', updateAssignCount);
-  on('selectAllAssign', 'click', () => { document.querySelectorAll('.assign-student').forEach(x => x.checked = true); updateAssignCount(); });
-  on('clearAssign', 'click', () => { document.querySelectorAll('.assign-student').forEach(x => x.checked = false); updateAssignCount(); });
-
-  on('applyFeeAssignment', 'click', async () => {
-    if (!isAdmin()) return showToast('Admin access required.', 'error');
-    const type = $('assignFeeType').value;
-    const amount = Number($('assignAmount').value);
-    const ids = [...document.querySelectorAll('.assign-student:checked')].map(x => x.value);
-    if (!type) return showToast('Choose a fee category.', 'error');
-    if (!Number.isFinite(amount) || amount <= 0) return showToast('Enter a fee amount greater than zero.', 'error');
-    if (!ids.length) return showToast('Select at least one student.', 'error');
-    const ok = await openConfirm({ title: 'Assign Fee', message: `Assign ${type} of ${money(amount)} to ${ids.length} selected student(s)?` });
-    if (!ok) return;
-
-    db.students.forEach(st => {
-      if (ids.includes(st.id)) {
-        st.feeDues = st.feeDues || {};
-        st.feeDues[type] = Math.max(amount, paidForType(st.id, type));
-      }
-    });
-
-    if (save()) {
-      $('assignAmount').value = '';
-      document.querySelectorAll('.assign-student').forEach(x => x.checked = false);
-      updateAssignCount();
-      showToast(`${type} assigned to ${ids.length} student(s).`, 'success');
-    }
-  });
-
-  /* ==========================================================================
-     12. User Management (Admin Only)
+     13. User Management (Admin Only)
      ========================================================================== */
   function renderRoleControls() {
     if (!$('roleControls')) return;
@@ -4142,7 +4462,7 @@ tbody tr:hover td { background: #f8fafc; }
   });
 
   /* ==========================================================================
-     13. Bulk CSV Import & JSON Backup / Restore
+     14. Bulk CSV Import & JSON Backup / Restore
      ========================================================================== */
   function download(name, content, type) {
     const blob = new Blob([content], { type });
@@ -4162,9 +4482,10 @@ tbody tr:hover td { background: #f8fafc; }
   }
 
   on('templateBtn', 'click', () => {
-    const heads = ['Slno', 'Adm no', 'Name', 'Class', 'Division', 'Mobile Number', ...db.feeTypes];
-    const row1 = ['1', '1001', 'Aarav Nair', '5', 'A', '9876543210', ...db.feeTypes.map(t => t === 'Bus Fee' ? '500' : (t === 'Karate Fee' ? '300' : (t === 'PTA Fund' ? '200' : '0')))];
-    const row2 = ['2', '1002', 'Diya Menon', '5', 'A', '9876543211', ...db.feeTypes.map(t => t === 'Bus Fee' ? '500' : (t === 'PTA Fund' ? '200' : '0'))];
+    const feeNames = db.feeConfigs.map(c => c.name);
+    const heads = ['Slno', 'Adm no', 'Name', 'Class', 'Division', 'Mobile Number', ...feeNames];
+    const row1 = ['1', '1001', 'Aarav Nair', '5', 'A', '9876543210', ...db.feeConfigs.map(c => String(c.defaultAmount))];
+    const row2 = ['2', '1002', 'Diya Menon', '5', 'A', '9876543211', ...db.feeConfigs.map(c => c.name === 'PTA Fund' ? '300' : '0')];
     download('student-import-template.csv', '\ufeff' + [heads, row1, row2].map(r => r.join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
     showToast('CSV template downloaded.', 'success');
   });
@@ -4238,8 +4559,7 @@ tbody tr:hover td { background: #f8fafc; }
       'Bus Fee': ['busfee', 'bus'],
       'Karate Fee': ['karatefee', 'karate'],
       'PTA Fund': ['ptafund', 'pta', 'prafund'],
-      'Exam Fee': ['examfee', 'exam'],
-      'Tuition Fee': ['tuitionfee', 'tuition']
+      'Exam Fee': ['examfee', 'exam']
     };
 
     const records = [];
@@ -4257,17 +4577,17 @@ tbody tr:hover td { background: #f8fafc; }
       const mobile = String(colMob >= 0 ? (r[colMob] ?? '') : '').trim();
 
       const feeMap = {};
-      db.feeTypes.forEach((ft, idx) => {
+      db.feeConfigs.forEach((cfg, idx) => {
         let colIdx = -1;
         if (header) {
-          const targets = [norm(ft), ...(feeAliases[ft] || [])];
+          const targets = [norm(cfg.name), ...(feeAliases[cfg.name] || [])];
           colIdx = header.findIndex(h => targets.includes(h));
         } else {
           colIdx = 6 + idx;
         }
         if (colIdx >= 0 && r[colIdx] !== undefined && String(r[colIdx]).trim() !== '') {
           const num = Number(String(r[colIdx]).replace(/[^0-9.]/g, ''));
-          if (Number.isFinite(num) && num >= 0) feeMap[ft] = num;
+          if (Number.isFinite(num) && num >= 0) feeMap[cfg.name] = num;
         }
       });
 
@@ -4300,7 +4620,7 @@ tbody tr:hover td { background: #f8fafc; }
 
     box.classList.remove('hidden');
     $('bulkPreviewSummary').textContent = `${parsed.records.length} student(s) ready to import${parsed.skipped ? ` · ${parsed.skipped} row(s) skipped` : ''}`;
-    $('bulkPreviewHead').innerHTML = `<tr><th>Sl.</th><th>Adm No.</th><th>Name</th><th>Class</th><th>Mobile</th><th>Fees Detected</th></tr>`;
+    $('bulkPreviewHead').innerHTML = `<tr><th>Sl.</th><th>Adm No.</th><th>Name</th><th>Class</th><th>Mobile</th><th>Fee Enrollments Detected</th></tr>`;
     $('bulkPreviewBody').innerHTML = parsed.records.slice(0, 5).map(rec => {
       const fees = Object.entries(rec.feeMap).filter(([, v]) => v > 0).map(([k, v]) => `${k}: ${money(v)}`).join(', ') || '—';
       return `<tr><td>${esc(rec.slno)}</td><td>${esc(rec.admno)}</td><td><b>${esc(rec.name)}</b></td><td>${esc(rec.className)}-${esc(rec.division)}</td><td>${esc(rec.mobile || '—')}</td><td>${esc(fees)}</td></tr>`;
@@ -4346,13 +4666,6 @@ tbody tr:hover td { background: #f8fafc; }
 
       records.forEach(rec => {
         const existing = db.students.find(x => String(x.admno).toLowerCase() === rec.admno.toLowerCase());
-        const feeDues = { ...(existing?.feeDues || {}) };
-        const monthlyEnrollments = { ...(existing?.monthlyEnrollments || {}) };
-
-        Object.entries(rec.feeMap).forEach(([ft, amt]) => {
-          feeDues[ft] = amt;
-        });
-
         const studentObj = {
           id: existing?.id || makeId(),
           slno: rec.slno,
@@ -4360,25 +4673,15 @@ tbody tr:hover td { background: #f8fafc; }
           name: rec.name,
           className: rec.className,
           division: rec.division,
-          mobile: rec.mobile,
-          feeDues,
-          monthlyEnrollments
+          mobile: rec.mobile
         };
-
-        // Auto-enroll non-zero Bus Fee and Karate Fee into active year's Monthly Register
-        ['Bus Fee', 'Karate Fee'].forEach(regFee => {
-          if (rec.feeMap[regFee] > 0) {
-            studentObj.monthlyEnrollments[enrollKey(regFee, activeYear)] = {
-              active: true,
-              rate: rec.feeMap[regFee],
-              cycle: 'academic'
-            };
-            syncStudentFeeDue(studentObj, regFee);
-          }
-        });
 
         if (existing) { Object.assign(existing, studentObj); updated++; }
         else { db.students.push(studentObj); added++; }
+
+        Object.entries(rec.feeMap).forEach(([feeName, amt]) => {
+          if (amt > 0) upsertEnrollment(studentObj.id, feeName, activeYear, amt);
+        });
       });
 
       if (!save()) return;
@@ -4412,9 +4715,9 @@ tbody tr:hover td { background: #f8fafc; }
     if (!isAdmin()) return showToast('Admin access required.', 'error');
     csv(db.students.map(s => ({
       slno: s.slno, admno: s.admno, name: s.name, class: s.className, division: s.division, mobile: s.mobile,
-      ...Object.fromEntries(db.feeTypes.map(t => [t, dueFor(s, t)])),
-      totalFeeDue: totalDue(s), totalPaid: paidForStudent(s.id), pending: pendingFor(s)
-    })), 'student-register.csv');
+      ...Object.fromEntries(db.feeConfigs.map(c => [c.name, dueForTypeAllYears(s.id, c.name)])),
+      totalFeeDue: totalDueForStudent(s.id), totalPaid: paidForStudent(s.id), pending: pendingForStudent(s.id)
+    })), 'master-student-register.csv');
   });
 
   on('paymentsCsv', 'click', () => {
@@ -4428,7 +4731,7 @@ tbody tr:hover td { background: #f8fafc; }
     if (!f) return showToast('Choose a backup JSON file first.', 'error');
     const ok = await openConfirm({
       title: 'Restore Backup',
-      message: 'This will replace all current student, register, and payment records. Continue?',
+      message: 'This will replace all current master students, fee sections, enrollments, and payment records. Continue?',
       okText: 'Restore',
       danger: true
     });
@@ -4447,14 +4750,14 @@ tbody tr:hover td { background: #f8fafc; }
   });
 
   /* ==========================================================================
-     14. Boot Application
+     15. Boot Application
      ========================================================================== */
   on('loginInstallBtn', 'click', triggerAppInstall);
   on('headerInstallBtn', 'click', triggerAppInstall);
   on('modalTriggerNativeInstallBtn', 'click', triggerAppInstall);
 
   if ($('payDate')) $('payDate').value = today();
-  renderFeeFields();
+  renderStudentEnrollCheckboxes('');
   authInit();
 })();
 </script>
