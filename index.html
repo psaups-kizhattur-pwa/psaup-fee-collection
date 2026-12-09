@@ -241,6 +241,13 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           <button type="button" class="btn secondary sm toggle-pin" data-target="setupPin2">Show</button>
         </div>
       </div>
+      <div class="field">
+        <label for="setupRecoveryKey">Secret Admin Recovery Key * <span style="font-weight:400;color:#64748b">(Required to reset PIN later)</span></label>
+        <div class="pin-wrap">
+          <input id="setupRecoveryKey" type="password" autocomplete="off" placeholder="Min 6 chars (e.g. secret word/code)">
+          <button type="button" class="btn secondary sm toggle-pin" data-target="setupRecoveryKey">Show</button>
+        </div>
+      </div>
       <div id="setupError" class="err-box hidden"></div>
       <button type="button" class="btn" id="setupBtn" style="width:100%;margin-top:6px">Create Administrator Account</button>
     </div>
@@ -262,7 +269,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#475569;cursor:pointer">
           <input type="checkbox" id="rememberSessionChk" checked style="width:15px;height:15px"> Keep me signed in
         </label>
-        <button type="button" id="forgotPinBtn" style="background:none;border:0;color:#2f5ee5;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline">Forgot PIN? Reset Login</button>
+        <button type="button" id="forgotPinBtn" style="background:none;border:0;color:#2f5ee5;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline">Forgot PIN? (Admin Recovery)</button>
       </div>
       <div id="loginError" class="err-box hidden"></div>
       <button type="button" class="btn" id="loginBtn" style="width:100%;margin-top:8px">Login</button>
@@ -291,6 +298,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   </header>
 
   <main class="wrap">
+    <div id="recoveryWarnBanner" class="warn-box hidden" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <span>🛡️ <b>Security Notice:</b> Set your <b>Secret Admin Recovery Key</b> so only you can reset a forgotten PIN.</span>
+      <button type="button" class="btn amber sm" id="btnJumpRecoverySetup">Set Recovery Key Now</button>
+    </div>
+
     <div class="userbar">
       <span id="signedInAs">Signed in</span>
       <div class="userbar-btns">
@@ -620,6 +632,21 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     <!-- VIEW 9: USER MANAGEMENT (ADMIN ONLY) -->
     <section id="view-users" class="view hidden">
       <div class="panel">
+        <h2>🛡️ Admin Recovery Key (PIN Reset Protection)</h2>
+        <p class="note">Only someone who knows this Secret Recovery Key (or has Google Console access to your Firebase project) can reset a forgotten Admin PIN.</p>
+        <form id="recoveryKeyForm">
+          <div class="row">
+            <div class="field"><label for="rkCurrentPin">Confirm Current 10-Digit Admin PIN *</label><input id="rkCurrentPin" type="password" inputmode="numeric" maxlength="10" required placeholder="Current 10-digit PIN"></div>
+            <div class="field"><label for="rkNewKey">New Secret Recovery Key * (Min 6 chars)</label><input id="rkNewKey" type="password" autocomplete="off" required placeholder="e.g. secret word or phrase"></div>
+            <div class="field"><label for="rkConfirmKey">Confirm Recovery Key *</label><input id="rkConfirmKey" type="password" autocomplete="off" required placeholder="Re-enter recovery key"></div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn green">Save Secret Recovery Key</button>
+            <span class="note" id="rkStatusText" style="font-weight:700"></span>
+          </div>
+        </form>
+      </div>
+      <div class="panel">
         <h2>Login Role Access Control</h2>
         <p class="note">Enable or disable which staff roles can sign in. Super Admin is always enabled. Synced across devices via Firebase.</p>
         <div id="roleControlGrid" class="fee-grid"></div>
@@ -897,6 +924,54 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   </div>
 </div>
 
+<!-- MODAL 9: VERIFIED ADMIN PIN RECOVERY -->
+<div id="recoveryModal" class="modal hidden">
+  <div class="dialog">
+    <div class="panel-head">
+      <h3>🛡️ Verified Admin PIN Recovery</h3>
+      <button type="button" class="btn secondary sm" data-close-modal="recoveryModal">✕</button>
+    </div>
+    <p class="note">To prevent unauthorized resets, you must verify your <b>Secret Admin Recovery Key</b> before setting a new 10-digit PIN.</p>
+    <form id="recoveryResetForm">
+      <div class="field">
+        <label for="recAdminUser">Admin Username *</label>
+        <input id="recAdminUser" value="admin" required placeholder="e.g. admin">
+      </div>
+      <div class="field" style="margin-top:9px">
+        <label for="recSecretKey">Secret Admin Recovery Key *</label>
+        <div class="pin-wrap">
+          <input id="recSecretKey" type="password" autocomplete="off" required placeholder="Enter your Secret Recovery Key">
+          <button type="button" class="btn secondary sm toggle-pin" data-target="recSecretKey">Show</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:9px">
+        <div class="field">
+          <label for="recNewPin">New 10-Digit PIN *</label>
+          <input id="recNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="10 numeric digits">
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label for="recConfirmPin">Confirm New 10-Digit PIN *</label>
+          <input id="recConfirmPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="Re-enter 10 digits">
+        </div>
+      </div>
+      <div id="recoveryError" class="err-box hidden"></div>
+      <div class="actions" style="justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn secondary" data-close-modal="recoveryModal">Cancel</button>
+        <button type="submit" class="btn green">Verify &amp; Reset Admin PIN</button>
+      </div>
+    </form>
+
+    <details style="margin-top:14px;background:#f8faff;border:1px solid #dbe4f5;border-radius:10px;padding:10px 12px">
+      <summary style="font-size:12px;font-weight:800;color:#1e3a8a;cursor:pointer">Forgot both PIN and Recovery Key? (Firebase Owner Reset)</summary>
+      <ol style="margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.6;color:#334155">
+        <li>Sign into <b>console.firebase.google.com</b> using the Google account that owns <b>psaup-fee-management</b>.</li>
+        <li>Open <b>Build → Firestore Database</b>, navigate to <code>schools → psaup_kizhattur → data</code>, and delete only the <b><code>auth</code></b> document (keep <code>register</code> untouched so all student data stays safe).</li>
+        <li>Reload this page to create a brand-new Admin PIN and Recovery Key.</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
 <!-- TOAST CONTAINER -->
 <div id="toastWrap" class="toast-wrap"></div>
 
@@ -1124,6 +1199,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   let fsUnsubReg = null;
   let lastAuthWriteRev = 0;
   let lastRegWriteRev = 0;
+  let cloudAuthPendingCheck = false;
 
   function parseFirebaseConfigInput(rawText) {
     const txt = String(rawText || '').trim();
@@ -1188,7 +1264,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
   async function pushAuthToCloud() {
     const ref = schoolDocRef('auth');
-    if (!ref) return;
+    if (!ref || !Array.isArray(authUsers) || !authUsers.length) return;
     try {
       setCloudUiState('syncing', 'Syncing...');
       lastAuthWriteRev = Date.now();
@@ -1260,9 +1336,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
       // 1. Real-time listener for Auth & Role Settings
       fsUnsubAuth = schoolDocRef('auth').onSnapshot((snap) => {
+        cloudAuthPendingCheck = false;
         setCloudUiState('synced', 'Cloud Synced');
         if (!snap.exists) {
           if (authUsers.length > 0) pushAuthToCloud();
+          else if (!activeUser) refreshLoginScreenMode();
           return;
         }
         const data = snap.data() || {};
@@ -1281,7 +1359,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           }
         }
       }, () => {
+        cloudAuthPendingCheck = false;
         setCloudUiState('error', 'Cloud Error');
+        if (!activeUser && !authUsers.length) {
+          $('loginIntro').textContent = '⚠️ Could not reach Firebase Cloud to verify existing Admin account. Check internet or Firestore rules.';
+        }
       });
 
       // 2. Real-time listener for Students, Fee Sections, Enrollments & Payments
@@ -1367,10 +1449,13 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   });
 
   /* =========================================================================
-     5. AUTHENTICATION (10-DIGIT NUMERIC PIN + PERSISTENT SESSION)
+     5. AUTHENTICATION (10-DIGIT NUMERIC PIN + VERIFIED RECOVERY KEY)
      ========================================================================= */
   function hashPin(pin, salt) {
     return sha256Pure(salt + ':' + pin + ':psaup_fee_salt');
+  }
+  function hashRecoveryKey(key, salt) {
+    return sha256Pure(salt + ':' + String(key || '').trim().toLowerCase() + ':psaup_recovery_salt');
   }
   function setUserPin(user, pin) {
     const salt = makeId();
@@ -1378,6 +1463,15 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     user.pinHash = hashPin(pin, salt);
     delete user.pin;
     delete user.passwordHash;
+  }
+  function setUserRecoveryKey(user, key) {
+    const rSalt = makeId();
+    user.recoverySalt = rSalt;
+    user.recoveryHash = hashRecoveryKey(key, rSalt);
+  }
+  function verifyUserRecoveryKey(user, key) {
+    if (!user || !user.recoveryHash || !user.recoverySalt) return false;
+    return hashRecoveryKey(key, user.recoverySalt) === user.recoveryHash;
   }
   async function verifyUserPin(user, pin) {
     if (user.pinHash && user.salt) return hashPin(pin, user.salt) === user.pinHash;
@@ -1399,8 +1493,14 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     if (storageRestricted) $('storageWarnLogin').classList.remove('hidden');
     $('setupError').classList.add('hidden');
     $('loginError').classList.add('hidden');
+    if (!authUsers.length && cloudAuthPendingCheck) {
+      $('loginIntro').textContent = 'Connecting to Firebase Cloud to verify existing school account...';
+      $('setupFields').classList.add('hidden');
+      $('loginFields').classList.add('hidden');
+      return;
+    }
     if (!authUsers.length) {
-      $('loginIntro').textContent = 'First-time setup: create your Administrator username and 10-digit PIN.';
+      $('loginIntro').textContent = 'First-time setup: create your Administrator username, 10-digit PIN, and Recovery Key.';
       $('setupFields').classList.remove('hidden');
       $('loginFields').classList.add('hidden');
     } else {
@@ -1423,9 +1523,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     // Start Firebase sync immediately so login screen receives cloud users if available
     const cloudSettings = getStoredCloudSettings();
     if (cloudSettings) {
-      if (!authUsers.length) {
-        $('loginIntro').textContent = 'Connecting to Firebase Cloud to check existing school account...';
-      }
+      if (!authUsers.length) cloudAuthPendingCheck = true;
       connectFirebaseCloud(cloudSettings, false);
     } else {
       setCloudUiState('local', 'Local Mode');
@@ -1455,11 +1553,15 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('loginScreen').classList.add('hidden');
     $('appShell').classList.remove('hidden');
     $('signedInAs').textContent = `Signed in: ${user.name} (${user.role})`;
+    const warnBanner = $('recoveryWarnBanner');
+    if (warnBanner) {
+      warnBanner.classList.toggle('hidden', !(user.role === 'Admin' && !user.recoveryHash));
+    }
     loadDb();
     renderAll();
   }
 
-  ['setupPin', 'setupPin2', 'loginPin', 'uPin', 'oldPinInput', 'newPinInput', 'confirmPinInput'].forEach((id) => {
+  ['setupPin', 'setupPin2', 'loginPin', 'uPin', 'oldPinInput', 'newPinInput', 'confirmPinInput', 'rkCurrentPin', 'recNewPin', 'recConfirmPin'].forEach((id) => {
     const el = $(id);
     if (el) el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 10); });
   });
@@ -1475,16 +1577,24 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   });
 
   $('setupBtn').addEventListener('click', () => {
+    if (authUsers.length > 0) {
+      refreshLoginScreenMode();
+      toast('An Administrator account already exists.');
+      return;
+    }
     const username = $('setupUser').value.trim();
     const p1 = $('setupPin').value.trim();
     const p2 = $('setupPin2').value.trim();
+    const rKey = $('setupRecoveryKey').value.trim();
     const err = $('setupError');
     err.classList.add('hidden');
     if (!username) { err.textContent = 'Please enter an Administrator username.'; err.classList.remove('hidden'); return; }
     if (!isTenDigitPin(p1)) { err.textContent = 'PIN must be exactly 10 numeric digits (0–9).'; err.classList.remove('hidden'); return; }
     if (p1 !== p2) { err.textContent = 'PIN confirmation does not match.'; err.classList.remove('hidden'); return; }
+    if (rKey.length < 6) { err.textContent = 'Secret Admin Recovery Key must be at least 6 characters.'; err.classList.remove('hidden'); return; }
     const adminUser = { id: makeId(), name: 'Super Administrator', username, role: 'Admin', status: 'active' };
     setUserPin(adminUser, p1);
+    setUserRecoveryKey(adminUser, rKey);
     authUsers = [adminUser];
     roleEnabled.Admin = true;
     saveAuth();
@@ -1515,19 +1625,93 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   ['loginUser', 'loginPin'].forEach((id) => {
     $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('loginBtn').click(); });
   });
-  ['setupUser', 'setupPin', 'setupPin2'].forEach((id) => {
+  ['setupUser', 'setupPin', 'setupPin2', 'setupRecoveryKey'].forEach((id) => {
     $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('setupBtn').click(); });
   });
 
+  /* Verified Admin PIN Recovery Modal */
   $('forgotPinBtn').addEventListener('click', () => {
-    if (!confirm('Reset login accounts? All your student records and fee registers will stay safe.')) return;
-    safeStorage.remove(AUTH_KEY);
-    safeStorage.remove(SESSION_KEY);
-    authUsers = [];
-    if (fsDb) pushAuthToCloud();
+    $('recoveryResetForm').reset();
+    $('recoveryError').classList.add('hidden');
+    const adminAcc = authUsers.find((u) => u.role === 'Admin');
+    if (adminAcc) $('recAdminUser').value = adminAcc.username;
+    $('recoveryModal').classList.remove('hidden');
+  });
+
+  $('recoveryResetForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const err = $('recoveryError');
+    err.classList.add('hidden');
+    const uname = $('recAdminUser').value.trim().toLowerCase();
+    const rKey = $('recSecretKey').value.trim();
+    const p1 = $('recNewPin').value.trim();
+    const p2 = $('recConfirmPin').value.trim();
+
+    const adminAcc = authUsers.find((u) => u.role === 'Admin' && String(u.username || '').toLowerCase() === uname);
+    if (!adminAcc) {
+      err.textContent = 'Administrator username not found.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (!adminAcc.recoveryHash) {
+      err.textContent = 'No Recovery Key was configured yet for this Admin account. Log in with your current PIN to set one, or delete the "auth" document in your Firebase Console.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (!verifyUserRecoveryKey(adminAcc, rKey)) {
+      err.textContent = 'Incorrect Secret Admin Recovery Key. PIN reset denied.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (!isTenDigitPin(p1)) {
+      err.textContent = 'New PIN must be exactly 10 numeric digits.';
+      err.classList.remove('hidden');
+      return;
+    }
+    if (p1 !== p2) {
+      err.textContent = 'New PIN confirmation does not match.';
+      err.classList.remove('hidden');
+      return;
+    }
+
+    setUserPin(adminAcc, p1);
+    saveAuth();
+    $('recoveryModal').classList.add('hidden');
+    $('loginUser').value = adminAcc.username;
     $('loginPin').value = '';
-    refreshLoginScreenMode();
-    toast('Login reset. Create a new 10-digit Administrator PIN.');
+    toast('✅ Identity verified! Admin PIN updated & synced across devices.');
+  });
+
+  /* Admin Recovery Key Management inside User Management */
+  $('btnJumpRecoverySetup').addEventListener('click', () => {
+    switchView('users');
+    $('rkCurrentPin').focus();
+  });
+
+  $('recoveryKeyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!activeUser || activeUser.role !== 'Admin') return;
+    const curPin = $('rkCurrentPin').value.trim();
+    const k1 = $('rkNewKey').value.trim();
+    const k2 = $('rkConfirmKey').value.trim();
+    if (!(await verifyUserPin(activeUser, curPin))) {
+      toast('Current 10-digit Admin PIN is incorrect.');
+      return;
+    }
+    if (k1.length < 6) {
+      toast('Secret Recovery Key must be at least 6 characters.');
+      return;
+    }
+    if (k1 !== k2) {
+      toast('Recovery Key confirmation does not match.');
+      return;
+    }
+    setUserRecoveryKey(activeUser, k1);
+    saveAuth();
+    $('recoveryKeyForm').reset();
+    $('recoveryWarnBanner').classList.add('hidden');
+    renderUsers();
+    toast('🛡️ Secret Admin Recovery Key saved & synced to cloud.');
   });
 
   $('logoutBtn').addEventListener('click', () => {
@@ -3093,6 +3277,12 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
   function renderUsers() {
     if (!$('roleControlGrid')) return;
+    const rkStatus = $('rkStatusText');
+    if (rkStatus) {
+      const adminAcc = authUsers.find((u) => u.role === 'Admin');
+      rkStatus.textContent = adminAcc?.recoveryHash ? '✅ Recovery Key is Active' : '⚠️ Not set yet';
+      rkStatus.style.color = adminAcc?.recoveryHash ? 'var(--green)' : 'var(--amber)';
+    }
     $('roleControlGrid').innerHTML = ROLES.map((role) => `
       <label class="fee-chip">
         <span><b>${role === 'Admin' ? 'Super Admin' : role}</b><br><small class="note">${role === 'Admin' ? 'Full administrator access' : 'Allow role login'}</small></span>
