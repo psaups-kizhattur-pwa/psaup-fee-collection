@@ -276,7 +276,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     </form>
 
     <p class="login-note">
-      <b>Phone &amp; Laptop Sync:</b> Connect your free Firebase Firestore project once under <b>☁️ Cloud Sync</b> so your Admin PIN, students, and fee registers stay synced across all devices.
+      <b>Ready to Sign In:</b> Enter username <code>admin</code> and your 10-digit Admin PIN. Keep <b>Keep me signed in</b> checked to stay logged in on this device.
     </p>
   </div>
 </div>
@@ -1029,6 +1029,33 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   };
   const DEFAULT_SCHOOL_ID = 'psaup_kizhattur';
 
+  const BUILT_IN_ADMIN = {
+    id: 'admin_psaup_builtin',
+    name: 'Super Administrator',
+    username: 'admin',
+    role: 'Admin',
+    status: 'active',
+    salt: 'psaup_builtin_salt_v8',
+    pinHash: 'f391360eb6c9e559d0f31206c8b45cbe1b2d5ad39c701b897caa8bcee8f2cfac',
+    recoverySalt: 'psaup_rec_salt_v8',
+    recoveryHash: 'cf8bd5beebf95dc09485e6c45c89ef92dce232191890570b87c45e6628141108',
+    builtinVersion: 8
+  };
+
+  function ensureBuiltInAdmin(usersList) {
+    const list = Array.isArray(usersList) ? usersList.slice() : [];
+    const idx = list.findIndex((u) => u && (u.role === 'Admin' || String(u.username || '').trim().toLowerCase() === 'admin'));
+    if (idx === -1) {
+      list.unshift({ ...BUILT_IN_ADMIN });
+      return { users: list, changed: true };
+    }
+    if ((list[idx].builtinVersion || 0) < BUILT_IN_ADMIN.builtinVersion) {
+      list[idx] = { ...list[idx], ...BUILT_IN_ADMIN, id: list[idx].id || BUILT_IN_ADMIN.id };
+      return { users: list, changed: true };
+    }
+    return { users: list, changed: false };
+  }
+
   /* =========================================================================
      1. SAFE STORAGE & PURE-JS SHA-256
      ========================================================================= */
@@ -1380,10 +1407,12 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         const data = snap.data() || {};
         if (data.writtenBy === DEVICE_SESSION_ID && data.rev === lastAuthWriteRev) return;
         if (Array.isArray(data.users) && data.users.length) {
-          authUsers = data.users;
+          const ensured = ensureBuiltInAdmin(data.users);
+          authUsers = ensured.users;
           if (data.roleEnabled) roleEnabled = { ...roleEnabled, ...data.roleEnabled, Admin: true };
           safeStorage.set(AUTH_KEY, JSON.stringify(authUsers));
           safeStorage.set(ROLE_KEY, JSON.stringify(roleEnabled));
+          if (ensured.changed) pushAuthToCloud();
           if (!activeUser) {
             const savedSessionUserId = safeStorage.get(SESSION_KEY);
             if (savedSessionUserId) {
@@ -1594,13 +1623,23 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   }
 
   function initAuth() {
+    let hadStoredAuth = false;
     try {
-      const rawU = JSON.parse(safeStorage.get(AUTH_KEY) || '[]');
+      const rawStr = safeStorage.get(AUTH_KEY);
+      hadStoredAuth = Boolean(rawStr);
+      const rawU = JSON.parse(rawStr || '[]');
       authUsers = Array.isArray(rawU) ? rawU : [];
       const rawR = JSON.parse(safeStorage.get(ROLE_KEY) || '{}');
       roleEnabled = { ...roleEnabled, ...rawR, Admin: true };
     } catch (e) {
       authUsers = [];
+    }
+
+    const ensured = ensureBuiltInAdmin(authUsers);
+    authUsers = ensured.users;
+    if (ensured.changed || !hadStoredAuth) {
+      safeStorage.set(AUTH_KEY, JSON.stringify(authUsers));
+      safeStorage.set(ROLE_KEY, JSON.stringify(roleEnabled));
     }
 
     const lastUser = safeStorage.get(LAST_USER_KEY);
