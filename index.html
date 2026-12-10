@@ -337,6 +337,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
             <button type="button" class="btn" id="btnSelectMaster">👥 Select Students from Master List</button>
             <button type="button" class="btn secondary" id="btnQuickAddStudent">+ Add New Student</button>
             <button type="button" class="btn green hidden" id="btnEnrollAllAnnual">Enroll All Master Students</button>
+            <button type="button" class="btn secondary admin-only" id="btnEditActiveFee">✏️ Edit / Rename Fee</button>
             <button type="button" class="btn secondary admin-only" id="btnNewFeeSection">+ New Fee Section</button>
           </div>
         </div>
@@ -356,6 +357,23 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
               <option value="academic">Jun – May (Academic)</option>
               <option value="calendar">Jan – Dec (Calendar)</option>
             </select>
+            <select id="regDueUpToSelect" title="Calculate Monthly Pending Up To" aria-label="Due Up To Month">
+              <option value="auto">Due: Up to Current Month</option>
+              <option value="school10">Due: Jun – Mar (10 Mo)</option>
+              <option value="all12">Due: All 12 Months</option>
+              <option value="Jun">Due: Up to Jun</option>
+              <option value="Jul">Due: Up to Jul</option>
+              <option value="Aug">Due: Up to Aug</option>
+              <option value="Sep">Due: Up to Sep</option>
+              <option value="Oct">Due: Up to Oct</option>
+              <option value="Nov">Due: Up to Nov</option>
+              <option value="Dec">Due: Up to Dec</option>
+              <option value="Jan">Due: Up to Jan</option>
+              <option value="Feb">Due: Up to Feb</option>
+              <option value="Mar">Due: Up to Mar</option>
+              <option value="Apr">Due: Up to Apr</option>
+              <option value="May">Due: Up to May</option>
+            </select>
             <input id="regSearch" placeholder="Search name or Adm No...">
             <input id="regClassFilter" placeholder="Class" style="width:82px">
             <input id="regDivFilter" placeholder="Div" style="width:72px">
@@ -364,6 +382,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
             <label class="quick-toggle" id="quickModeWrap" title="Click any unpaid month cell to mark paid immediately">
               <input type="checkbox" id="quickOneClick"> ⚡ Quick 1-Click Mode
             </label>
+            <button type="button" class="btn amber sm admin-only" id="btnBulkRateRegister" title="Bulk update fee rate for enrolled students">₹ Bulk Update Rate</button>
             <button type="button" class="btn secondary sm" id="btnExportRegCsv">Export CSV</button>
             <button type="button" class="btn secondary sm" onclick="window.print()">🖨 Print</button>
           </div>
@@ -764,9 +783,12 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         <div class="field"><label>Date *</label><input id="cpDate" type="date" required></div>
       </div>
       <div class="field" style="margin-top:9px"><label>Remarks / Reference</label><input id="cpRef" placeholder="Optional note"></div>
-      <div class="actions" style="justify-content:flex-end">
-        <button type="button" class="btn secondary" data-close-modal="cellPayModal">Cancel</button>
-        <button type="submit" class="btn green">Save &amp; Generate Receipt</button>
+      <div class="actions" style="justify-content:space-between">
+        <button type="button" class="btn amber sm hidden" id="btnToggleMonthNa">Mark Month N/A (Exempt)</button>
+        <div style="display:flex;gap:8px;margin-left:auto">
+          <button type="button" class="btn secondary" data-close-modal="cellPayModal">Cancel</button>
+          <button type="submit" class="btn green">Save &amp; Generate Receipt</button>
+        </div>
       </div>
     </form>
   </div>
@@ -1000,6 +1022,115 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   </div>
 </div>
 
+<!-- MODAL 10: EDIT / RENAME FEE SECTION & BULK UPDATE ENROLLED RATES -->
+<div id="editFeeModal" class="modal hidden">
+  <div class="dialog">
+    <div class="panel-head">
+      <h3>✏️ Edit / Rename Fee Section</h3>
+      <button type="button" class="btn secondary sm" data-close-modal="editFeeModal">✕</button>
+    </div>
+    <p class="note">Rename this fee section, change its collection type or default rate, and optionally apply the new rate to currently enrolled students.</p>
+    <form id="editFeeForm">
+      <input type="hidden" id="efFeeId">
+      <div class="row">
+        <div class="field" style="grid-column:span 2">
+          <label for="efName">Fee Section Name *</label>
+          <input id="efName" required placeholder="e.g. Bus Fee">
+        </div>
+        <div class="field">
+          <label for="efIcon">Icon</label>
+          <select id="efIcon">
+            <option value="💰">💰 General Fee</option>
+            <option value="🏫">🏫 PTA / School Fund</option>
+            <option value="🚌">🚌 Bus / Transport</option>
+            <option value="🥋">🥋 Karate / Sports</option>
+            <option value="📝">📝 Exam / Academic</option>
+            <option value="💻">💻 Computer / Lab</option>
+            <option value="📚">📚 Library / Books</option>
+            <option value="🎒">🎒 Tour / Event</option>
+            <option value="⚽">⚽ Sports / Club</option>
+            <option value="🎨">🎨 Arts / Activities</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:9px">
+        <div class="field" style="grid-column:span 2">
+          <label for="efMode">Collection Type *</label>
+          <select id="efMode">
+            <option value="monthly">Monthly (12-Month Register)</option>
+            <option value="onetime">One-Time / Annual (Single Fee)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="efRate">Default Rate (₹) *</label>
+          <input id="efRate" type="number" min="1" step="0.01" required>
+        </div>
+      </div>
+
+      <div style="background:#f8faff;border:1px solid #dbe4f5;border-radius:11px;padding:11px 13px;margin-top:11px">
+        <label for="efBulkApplyMode" style="font-size:12px;font-weight:800;color:#152542;display:block;margin-bottom:5px">
+          Apply New Rate to Currently Enrolled Students (<span id="efEnrolledCountLabel">0 students</span> in <span class="active-yr-txt">2026-27</span>):
+        </label>
+        <select id="efBulkApplyMode" style="width:100%;min-height:38px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;background:#fff;font-size:13px">
+          <option value="none">Do not change existing students' rates (future enrollments only)</option>
+          <option value="matching" id="efOptMatching">Only update students currently on old default rate</option>
+          <option value="all" id="efOptAll">Update ALL enrolled students to the new rate</option>
+        </select>
+      </div>
+
+      <div class="actions" style="margin-top:10px">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#334155">
+          <input type="checkbox" id="efPinned"> Show as dedicated tab in top navigation bar
+        </label>
+      </div>
+
+      <div class="actions" style="justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn secondary" data-close-modal="editFeeModal">Cancel</button>
+        <button type="submit" class="btn green">Save Fee Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL 11: BULK UPDATE ENROLLED RATES IN REGISTER -->
+<div id="bulkRateModal" class="modal hidden">
+  <div class="dialog">
+    <div class="panel-head">
+      <h3 id="brTitle">₹ Bulk Update Enrolled Student Rates</h3>
+      <button type="button" class="btn secondary sm" data-close-modal="bulkRateModal">✕</button>
+    </div>
+    <p class="note" id="brSubtitle">Update the fee rate at once for enrolled students in this register.</p>
+    <form id="bulkRateForm">
+      <div class="field">
+        <label for="brScope">Which Students to Update *</label>
+        <select id="brScope">
+          <option value="all" id="brOptAll">All Enrolled Students in Register</option>
+          <option value="filtered" id="brOptFiltered">Only Currently Filtered / Shown Students</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:9px">
+        <label for="brNewRate">New Fee Rate (₹) *</label>
+        <input id="brNewRate" type="number" min="1" step="0.01" required>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer">
+          <input type="checkbox" id="brKeepCustom"> Preserve custom/concession rates (only update students at default rate <b id="brOldDefTxt">₹0</b>)
+        </label>
+      </div>
+      <div class="actions" style="margin-top:6px">
+        <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer">
+          <input type="checkbox" id="brAlsoSetDefault" checked> Also set this as the section's new Default Rate
+        </label>
+      </div>
+      <div class="actions" style="justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn secondary" data-close-modal="bulkRateModal">Cancel</button>
+        <button type="submit" class="btn green">Apply New Rate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- TOAST CONTAINER -->
 <div id="toastWrap" class="toast-wrap"></div>
 
@@ -1214,6 +1345,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   let activeFeeId = 'pta_fund';
   let activeYear = '2026-27';
   let activeCycle = 'academic';
+  let activeDueCutoff = 'auto';
   let currentReceipt = null;
   let cellPayContext = null;
   let tempEnrollMap = {};
@@ -1949,11 +2081,19 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     db.feeConfigs = Array.isArray(raw.feeConfigs) && raw.feeConfigs.length ? raw.feeConfigs : defaultFeeConfigs();
     db.enrollments = (raw.enrollments && typeof raw.enrollments === 'object') ? raw.enrollments : {};
 
+    let fixedModes = false;
     const pta = db.feeConfigs.find((f) => f.id === 'pta_fund' || f.name.toLowerCase() === 'pta fund');
     if (pta) {
-      pta.mode = 'onetime';
+      if (!pta.userModeLocked && pta.mode !== 'onetime') { pta.mode = 'onetime'; fixedModes = true; }
       if (!pta.defaultRate) pta.defaultRate = 300;
     }
+    ['bus_fee', 'karate_fee'].forEach((mid) => {
+      const mCfg = db.feeConfigs.find((f) => f.id === mid || (mid === 'bus_fee' && /\bbus\b/i.test(f.name)) || (mid === 'karate_fee' && /\bkarate\b/i.test(f.name)));
+      if (mCfg && !mCfg.userModeLocked && mCfg.mode !== 'monthly') {
+        mCfg.mode = 'monthly';
+        fixedModes = true;
+      }
+    });
 
     if (!db.enrollments[activeYear]) db.enrollments[activeYear] = {};
     db.payments.forEach((p) => {
@@ -1970,6 +2110,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
     if (!db.feeConfigs.some((f) => f.id === activeFeeId)) {
       activeFeeId = db.feeConfigs[0].id;
+    }
+    if (fixedModes) {
+      safeStorage.set(DATA_KEY, JSON.stringify(db));
     }
   }
 
@@ -1995,6 +2138,45 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   function getCycleMonths() {
     return activeCycle === 'calendar' ? CALENDAR_MONTHS : ACADEMIC_MONTHS;
   }
+  function getDueMonthsForYear(year) {
+    const months = getCycleMonths();
+    if (activeDueCutoff === 'all12') return months.slice();
+    if (activeDueCutoff === 'school10') {
+      return activeCycle === 'calendar' ? months.slice(0, 10) : ACADEMIC_MONTHS.slice(0, 10); // Jun - Mar
+    }
+    if (activeDueCutoff !== 'auto') {
+      const idx = months.indexOf(activeDueCutoff);
+      return idx >= 0 ? months.slice(0, idx + 1) : months.slice();
+    }
+    // Auto: calculate elapsed months up to current month for the given academic year
+    const m = String(year || '').match(/^(\d{4})-(\d{2})$/);
+    if (!m) return months.slice();
+    const startYear = Number(m[1]);
+    const now = new Date();
+    const curYear = now.getFullYear();
+    const curMonthIdx = now.getMonth(); // 0=Jan .. 11=Dec
+    const MONTH_NUM = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+
+    if (activeCycle === 'calendar') {
+      if (curYear > startYear) return months.slice();
+      if (curYear < startYear) return [];
+      return months.slice(0, curMonthIdx + 1);
+    }
+    // Academic cycle: Jun..Dec belong to startYear; Jan..May belong to startYear + 1
+    const curSerial = curYear * 12 + curMonthIdx;
+    const startSerial = startYear * 12 + 5; // Jun of startYear
+    const endSerial = (startYear + 1) * 12 + 4; // May of startYear + 1
+    if (curSerial > endSerial) return months.slice();
+    if (curSerial < startSerial) return [];
+    return months.filter((mon) => {
+      const mNum = MONTH_NUM[mon];
+      const mYear = mNum >= 5 ? startYear : startYear + 1;
+      return (mYear * 12 + mNum) <= curSerial;
+    });
+  }
+  function isMonthExempt(enr, month) {
+    return Array.isArray(enr?.naMonths) && enr.naMonths.includes(month);
+  }
   function paidForCell(studentId, feeId, year, month) {
     return db.payments
       .filter((p) => p.studentId === studentId && p.feeId === feeId && p.year === year && p.month === month)
@@ -2010,7 +2192,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     const enr = getYearEnrollMap(year, feeId)[studentId];
     if (!cfg || !enr) return 0;
     const rate = Number(enr.rate || cfg.defaultRate || 0);
-    return cfg.mode === 'monthly' ? rate * 12 : rate;
+    if (cfg.mode !== 'monthly') return rate;
+    const dueMonths = getDueMonthsForYear(year).filter((m) => !isMonthExempt(enr, m));
+    return rate * dueMonths.length;
   }
   function totalPaidAllTime(studentId) {
     return db.payments.filter((p) => p.studentId === studentId).reduce((s, p) => s + Number(p.amount || 0), 0);
@@ -2102,8 +2286,13 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     const isMonthly = cfg.mode === 'monthly';
 
     $('regTitle').textContent = `${cfg.icon} ${cfg.name} Register (${activeYear})`;
+    const dueMonthsList = isMonthly ? getDueMonthsForYear(activeYear) : [];
+    const duePeriodLabel = dueMonthsList.length
+      ? `${dueMonthsList[0]}–${dueMonthsList[dueMonthsList.length - 1]} (${dueMonthsList.length} mo)`
+      : '0 mo elapsed';
+
     $('regSubtitle').textContent = isMonthly
-      ? `12-Month School Register · Default Rate: ${money(cfg.defaultRate)}/month (Click any student's rate to customize).`
+      ? `Monthly Fee Register (NOT Annual) · Rate: ${money(cfg.defaultRate)}/month · Pending calculated for ${duePeriodLabel}.`
       : `One-Time / Annual Fee Register · Default Fee: ${money(cfg.defaultRate)} per academic year.`;
 
     $('regSectionSelect').innerHTML = db.feeConfigs
@@ -2111,7 +2300,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       .join('');
     $('regYearSelect').value = activeYear;
     $('regCycleSelect').value = activeCycle;
+    $('regDueUpToSelect').value = activeDueCutoff;
     $('regCycleSelect').classList.toggle('hidden', !isMonthly);
+    $('regDueUpToSelect').classList.toggle('hidden', !isMonthly);
     $('quickModeWrap').classList.toggle('hidden', !isMonthly);
     $('btnEnrollAllAnnual').classList.toggle('hidden', isMonthly);
     if (!isMonthly) $('btnEnrollAllAnnual').textContent = `Enroll All Students @ ${money(cfg.defaultRate)}`;
@@ -2131,10 +2322,10 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
     $('secKpis').innerHTML = `
       <div class="sec-kpi"><small>Enrolled Students</small><strong>${allEnrolledIds.length}</strong></div>
-      <div class="sec-kpi"><small>Expected (${activeYear})</small><strong>${money(totalExpected)}</strong></div>
+      <div class="sec-kpi"><small>${isMonthly ? 'Due (' + esc(duePeriodLabel) + ')' : 'Annual Expected'}</small><strong>${money(totalExpected)}</strong></div>
       <div class="sec-kpi"><small>Collected (${activeYear})</small><strong style="color:var(--green)">${money(totalCollected)}</strong></div>
-      <div class="sec-kpi"><small>Pending Balance</small><strong style="color:var(--amber)">${money(totalPending)}</strong></div>
-      <div class="sec-kpi"><small>Fully Paid</small><strong>${fullyPaidCount} / ${allEnrolledIds.length}</strong></div>
+      <div class="sec-kpi"><small>${isMonthly ? 'Pending Till Date' : 'Pending Balance'}</small><strong style="color:var(--amber)">${money(totalPending)}</strong></div>
+      <div class="sec-kpi"><small>${isMonthly ? 'Up-to-Date Paid' : 'Fully Paid'}</small><strong>${fullyPaidCount} / ${allEnrolledIds.length}</strong></div>
     `;
 
     const q = $('regSearch').value.trim().toLowerCase();
@@ -2167,18 +2358,23 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       let grandPaid = 0, grandPending = 0;
 
       const bodyHtml = students.map((st, idx) => {
-        const rate = Number(enrMap[st.id]?.rate || cfg.defaultRate || 0);
+        const enr = enrMap[st.id] || {};
+        const rate = Number(enr.rate || cfg.defaultRate || 0);
         let rowPaid = 0;
         const cells = months.map((m) => {
+          const exempt = isMonthExempt(enr, m);
           const paid = paidForCell(st.id, cfg.id, activeYear, m);
           rowPaid += paid;
           monthTotals[m] += paid;
           let cls = 'm-btn', label = '+ Pay';
-          if (paid >= rate && rate > 0) { cls += ' paid'; label = '✓ ' + money(paid); }
+          if (exempt && paid <= 0) { label = 'N/A'; }
+          else if (paid >= rate && rate > 0) { cls += ' paid'; label = '✓ ' + money(paid); }
           else if (paid > 0) { cls += ' partial'; label = money(paid); }
-          return `<td class="m-cell"><button type="button" class="${cls}" data-pay-cell="${st.id}" data-month="${m}">${label}</button></td>`;
+          const styleAttr = (exempt && paid <= 0) ? ' style="opacity:.55;background:#f1f5f9;border-style:dashed"' : '';
+          return `<td class="m-cell"><button type="button" class="${cls}"${styleAttr} data-pay-cell="${st.id}" data-month="${m}">${label}</button></td>`;
         }).join('');
-        const rowExp = rate * 12;
+        const activeDueCount = dueMonthsList.filter((m) => !isMonthExempt(enr, m)).length;
+        const rowExp = rate * activeDueCount;
         const rowPend = Math.max(0, rowExp - rowPaid);
         grandPaid += rowPaid;
         grandPending += rowPend;
@@ -2285,6 +2481,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     renderAll();
   });
   $('regCycleSelect').addEventListener('change', (e) => { activeCycle = e.target.value; renderRegister(); });
+  $('regDueUpToSelect').addEventListener('change', (e) => { activeDueCutoff = e.target.value; renderAll(); });
   ['regSearch', 'regClassFilter', 'regDivFilter'].forEach((id) => $(id).addEventListener('input', renderRegister));
 
   $('regTableContainer').addEventListener('click', (e) => {
@@ -2357,10 +2554,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     const waMonSid = e.target.closest('[data-wa-monthly]')?.dataset.waMonthly;
     if (waMonSid) {
       const st = db.students.find((s) => s.id === waMonSid);
-      const rate = Number(enrMap[waMonSid]?.rate || cfg.defaultRate || 0);
-      const unpaidMonths = getCycleMonths().filter((m) => paidForCell(waMonSid, cfg.id, activeYear, m) < rate);
-      const totPend = Math.max(0, rate * 12 - paidForStudentYearFee(waMonSid, cfg.id, activeYear));
-      if (totPend <= 0) { toast('No pending dues for this student.'); return; }
+      const enr = enrMap[waMonSid] || {};
+      const rate = Number(enr.rate || cfg.defaultRate || 0);
+      const unpaidMonths = getDueMonthsForYear(activeYear).filter((m) => !isMonthExempt(enr, m) && paidForCell(waMonSid, cfg.id, activeYear, m) < rate);
+      const totPend = Math.max(0, expectedForStudentYearFee(waMonSid, cfg.id, activeYear) - paidForStudentYearFee(waMonSid, cfg.id, activeYear));
+      if (totPend <= 0) { toast('No pending dues up to selected month for this student.'); return; }
       openWa(st.mobile, `Dear Parent, ${cfg.name} (${activeYear}) for ${st.name} (Adm No: ${st.admno}, Class ${st.className}-${st.division}) has a pending balance of ${money(totPend)} (${unpaidMonths.length} month(s): ${unpaidMonths.join(', ')}). Kindly remit at the earliest. Thank you.`);
       return;
     }
@@ -2412,9 +2610,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     const rows = students.map((st) => {
       const rate = Number(enrMap[st.id]?.rate || cfg.defaultRate || 0);
       if (cfg.mode === 'monthly') {
-        const mObj = Object.fromEntries(months.map((m) => [m, paidForCell(st.id, cfg.id, activeYear, m)]));
+        const enr = enrMap[st.id] || {};
+        const mObj = Object.fromEntries(months.map((m) => [m, isMonthExempt(enr, m) ? 'N/A' : paidForCell(st.id, cfg.id, activeYear, m)]));
         const paid = paidForStudentYearFee(st.id, cfg.id, activeYear);
-        return { Slno: st.slno, AdmNo: st.admno, Name: st.name, Class: st.className, Division: st.division, Mobile: st.mobile, MonthlyRate: rate, ...mObj, TotalPaid: paid, Pending: Math.max(0, rate * 12 - paid) };
+        const exp = expectedForStudentYearFee(st.id, cfg.id, activeYear);
+        return { Slno: st.slno, AdmNo: st.admno, Name: st.name, Class: st.className, Division: st.division, Mobile: st.mobile, MonthlyRate: rate, ...mObj, TotalPaid: paid, PendingTillDate: Math.max(0, exp - paid) };
       } else {
         const paid = paidForCell(st.id, cfg.id, activeYear, 'Annual');
         return { Slno: st.slno, AdmNo: st.admno, Name: st.name, Class: st.className, Division: st.division, Mobile: st.mobile, AnnualFee: rate, Paid: paid, Balance: Math.max(0, rate - paid) };
@@ -2599,8 +2799,34 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('cpAmount').value = defaultAmt;
     $('cpDate').value = todayStr();
     $('cpRef').value = '';
+    const naBtn = $('btnToggleMonthNa');
+    if (naBtn) {
+      if (cfg.mode === 'monthly' && month !== 'Annual') {
+        const enr = getYearEnrollMap(activeYear, cfg.id)[st.id] || {};
+        const exempt = isMonthExempt(enr, month);
+        naBtn.classList.remove('hidden');
+        naBtn.textContent = exempt ? `Restore ${month} Fee` : `Mark ${month} N/A (Exempt)`;
+      } else {
+        naBtn.classList.add('hidden');
+      }
+    }
     $('cellPayModal').classList.remove('hidden');
   }
+
+  $('btnToggleMonthNa').addEventListener('click', () => {
+    if (!cellPayContext) return;
+    const { st, cfg, month } = cellPayContext;
+    const enrMap = getYearEnrollMap(activeYear, cfg.id);
+    if (!enrMap[st.id]) return;
+    const na = Array.isArray(enrMap[st.id].naMonths) ? enrMap[st.id].naMonths.slice() : [];
+    const idx = na.indexOf(month);
+    if (idx >= 0) na.splice(idx, 1);
+    else na.push(month);
+    enrMap[st.id].naMonths = na;
+    $('cellPayModal').classList.add('hidden');
+    saveDb();
+    toast(idx >= 0 ? `Restored ${month} for ${st.name}.` : `Marked ${month} as N/A (exempt) for ${st.name}.`);
+  });
 
   $('cellPayForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2984,6 +3210,170 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     toast(`Created "${name}" (${mode === 'monthly' ? 'Monthly Register' : 'Annual/One-Time'}).`);
   });
 
+  function openEditFeeModal(feeId) {
+    if (activeUser?.role !== 'Admin') { toast('Admin access required.'); return; }
+    const cfg = getFeeConfig(feeId);
+    if (!cfg) return;
+    const enrMap = getYearEnrollMap(activeYear, cfg.id);
+    const enrolledIds = Object.keys(enrMap).filter((sid) => db.students.some((s) => s.id === sid));
+    const oldDef = Number(cfg.defaultRate || 0);
+    const matchingCount = enrolledIds.filter((sid) => Number(enrMap[sid]?.rate ?? oldDef) === oldDef).length;
+
+    $('efFeeId').value = cfg.id;
+    $('efName').value = cfg.name;
+    if ([...$('efIcon').options].some((o) => o.value === cfg.icon)) $('efIcon').value = cfg.icon;
+    $('efMode').value = cfg.mode;
+    $('efRate').value = oldDef;
+    $('efPinned').checked = Boolean(cfg.pinned);
+
+    $('efEnrolledCountLabel').textContent = `${enrolledIds.length} student(s)`;
+    $('efOptMatching').textContent = `Only update students on old default rate (${matchingCount} student(s) @ ${money(oldDef)})`;
+    $('efOptAll').textContent = `Update ALL ${enrolledIds.length} enrolled student(s) to the new rate`;
+    $('efBulkApplyMode').value = 'none';
+
+    $('editFeeModal').classList.remove('hidden');
+    $('efName').focus();
+  }
+
+  $('btnEditActiveFee').addEventListener('click', () => {
+    openEditFeeModal(activeFeeId);
+  });
+
+  $('editFeeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (activeUser?.role !== 'Admin') return;
+    const fid = $('efFeeId').value;
+    const cfg = db.feeConfigs.find((f) => f.id === fid);
+    if (!cfg) return;
+
+    const newName = $('efName').value.trim();
+    const newIcon = $('efIcon').value;
+    const newMode = $('efMode').value;
+    const newRate = Number($('efRate').value);
+    const bulkMode = $('efBulkApplyMode').value;
+    const pinned = $('efPinned').checked;
+
+    if (!newName) { toast('Please enter a Fee Section Name.'); return; }
+    if (!Number.isFinite(newRate) || newRate <= 0) { toast('Enter a valid amount greater than 0.'); return; }
+    if (db.feeConfigs.some((f) => f.id !== fid && f.name.toLowerCase() === newName.toLowerCase())) {
+      toast('Another fee section already has this name.');
+      return;
+    }
+
+    const oldName = cfg.name;
+    const oldRate = Number(cfg.defaultRate || 0);
+    const modeChanged = cfg.mode !== newMode;
+
+    cfg.name = newName;
+    cfg.icon = newIcon;
+    cfg.mode = newMode;
+    if (modeChanged) cfg.userModeLocked = true;
+    cfg.defaultRate = newRate;
+    cfg.pinned = pinned;
+
+    // Keep historical payment labels synced with renamed fee section
+    if (oldName !== newName) {
+      db.payments.forEach((p) => {
+        if (p.feeId === fid) p.feeType = newName;
+      });
+    }
+
+    // Bulk update enrolled students' rates if requested
+    let updatedStudents = 0;
+    if (bulkMode !== 'none') {
+      const enrMap = getYearEnrollMap(activeYear, fid);
+      Object.keys(enrMap).forEach((sid) => {
+        if (!db.students.some((s) => s.id === sid)) return;
+        const curRate = Number(enrMap[sid]?.rate ?? oldRate);
+        if (bulkMode === 'all' || (bulkMode === 'matching' && curRate === oldRate)) {
+          enrMap[sid] = { ...(enrMap[sid] || {}), rate: newRate };
+          updatedStudents++;
+        }
+      });
+    }
+
+    if (activeFeeId === fid) {
+      activeTab = pinned ? 'sec:' + fid : 'sec:all';
+    }
+    $('editFeeModal').classList.add('hidden');
+    saveDb();
+    toast(updatedStudents > 0
+      ? `Saved "${newName}" & updated rate to ${money(newRate)} for ${updatedStudents} student(s).`
+      : `Saved changes to "${newName}".`);
+  });
+
+  /* Register Toolbar Bulk Rate Update Modal */
+  $('btnBulkRateRegister').addEventListener('click', () => {
+    if (activeUser?.role !== 'Admin') { toast('Admin access required.'); return; }
+    const cfg = getFeeConfig(activeFeeId);
+    const enrMap = getYearEnrollMap(activeYear, cfg.id);
+    const allIds = Object.keys(enrMap).filter((sid) => db.students.some((s) => s.id === sid));
+    if (!allIds.length) { toast('No enrolled students in this register yet.'); return; }
+
+    const q = $('regSearch').value.trim().toLowerCase();
+    const cl = $('regClassFilter').value.trim().toLowerCase();
+    const dv = $('regDivFilter').value.trim().toLowerCase();
+    const filteredIds = allIds.filter((sid) => {
+      const s = db.students.find((x) => x.id === sid);
+      if (!s) return false;
+      const matchQ = !q || [s.name, s.admno, s.mobile].join(' ').toLowerCase().includes(q);
+      const matchC = !cl || String(s.className || '').toLowerCase() === cl;
+      const matchD = !dv || String(s.division || '').toLowerCase() === dv;
+      return matchQ && matchC && matchD;
+    });
+
+    $('brTitle').textContent = `₹ Bulk Update ${cfg.name} Rates (${activeYear})`;
+    $('brSubtitle').textContent = `Update the ${cfg.mode === 'monthly' ? 'monthly' : 'annual'} fee rate at once for enrolled students.`;
+    $('brOptAll').textContent = `All Enrolled Students in ${cfg.name} (${allIds.length} students)`;
+    $('brOptFiltered').textContent = `Only Filtered / Shown Students (${filteredIds.length} students)`;
+    $('brScope').value = (filteredIds.length < allIds.length && filteredIds.length > 0) ? 'filtered' : 'all';
+    $('brNewRate').value = cfg.defaultRate;
+    $('brOldDefTxt').textContent = money(cfg.defaultRate);
+    $('brKeepCustom').checked = false;
+    $('brAlsoSetDefault').checked = true;
+    $('bulkRateModal').classList.remove('hidden');
+    $('brNewRate').focus();
+  });
+
+  $('bulkRateForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (activeUser?.role !== 'Admin') return;
+    const cfg = getFeeConfig(activeFeeId);
+    const enrMap = getYearEnrollMap(activeYear, cfg.id);
+    const newRate = Number($('brNewRate').value);
+    if (!Number.isFinite(newRate) || newRate <= 0) { toast('Enter a valid amount greater than 0.'); return; }
+
+    const scope = $('brScope').value;
+    const keepCustom = $('brKeepCustom').checked;
+    const alsoDefault = $('brAlsoSetDefault').checked;
+    const oldDef = Number(cfg.defaultRate || 0);
+
+    const q = $('regSearch').value.trim().toLowerCase();
+    const cl = $('regClassFilter').value.trim().toLowerCase();
+    const dv = $('regDivFilter').value.trim().toLowerCase();
+
+    let count = 0;
+    Object.keys(enrMap).forEach((sid) => {
+      const s = db.students.find((x) => x.id === sid);
+      if (!s) return;
+      if (scope === 'filtered') {
+        const matchQ = !q || [s.name, s.admno, s.mobile].join(' ').toLowerCase().includes(q);
+        const matchC = !cl || String(s.className || '').toLowerCase() === cl;
+        const matchD = !dv || String(s.division || '').toLowerCase() === dv;
+        if (!(matchQ && matchC && matchD)) return;
+      }
+      const curRate = Number(enrMap[sid]?.rate ?? oldDef);
+      if (keepCustom && curRate !== oldDef) return;
+      enrMap[sid] = { ...(enrMap[sid] || {}), rate: newRate };
+      count++;
+    });
+
+    if (alsoDefault) cfg.defaultRate = newRate;
+    $('bulkRateModal').classList.add('hidden');
+    saveDb();
+    toast(`Updated ${cfg.name} rate to ${money(newRate)} for ${count} student(s).`);
+  });
+
   function renderFeeConfigs() {
     if (!$('feeConfigRows')) return;
     $('feeConfigRows').innerHTML = db.feeConfigs.map((f) => {
@@ -2996,7 +3386,8 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         <td data-label="Top Tab"><input type="checkbox" data-pin-fee="${f.id}" ${f.pinned ? 'checked' : ''} style="width:18px;height:18px"></td>
         <td data-label="Actions" style="white-space:nowrap">
           <button type="button" class="btn secondary sm" data-open-fee="${f.id}">Open Register</button>
-          <button type="button" class="btn secondary sm" data-rate-fee="${f.id}">Edit Rate</button>
+          <button type="button" class="btn sm" data-edit-fee="${f.id}">✏️ Edit / Rename</button>
+          <button type="button" class="btn amber sm" data-mode-fee="${f.id}">Switch to ${f.mode === 'monthly' ? 'Annual' : 'Monthly'}</button>
           ${!['pta_fund', 'bus_fee', 'karate_fee'].includes(f.id) ? `<button type="button" class="btn danger sm" data-del-fee="${f.id}">Delete</button>` : ''}
         </td>
       </tr>`;
@@ -3012,11 +3403,18 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   $('feeConfigRows').addEventListener('click', (e) => {
     const openId = e.target.closest('[data-open-fee]')?.dataset.openFee;
     if (openId) { activeFeeId = openId; switchView(getFeeConfig(openId).pinned ? 'sec:' + openId : 'sec:all'); return; }
-    const rateId = e.target.closest('[data-rate-fee]')?.dataset.rateFee;
-    if (rateId) {
-      const cfg = getFeeConfig(rateId);
-      const val = Number(prompt(`New default rate (₹) for ${cfg.name}:`, String(cfg.defaultRate)));
-      if (Number.isFinite(val) && val > 0) { cfg.defaultRate = val; saveDb(); }
+    const editId = e.target.closest('[data-edit-fee]')?.dataset.editFee;
+    if (editId) {
+      openEditFeeModal(editId);
+      return;
+    }
+    const modeId = e.target.closest('[data-mode-fee]')?.dataset.modeFee;
+    if (modeId) {
+      const cfg = getFeeConfig(modeId);
+      cfg.mode = cfg.mode === 'monthly' ? 'onetime' : 'monthly';
+      cfg.userModeLocked = true;
+      saveDb();
+      toast(`Switched "${cfg.name}" to ${cfg.mode === 'monthly' ? 'Monthly Register' : 'One-Time / Annual'}.`);
       return;
     }
     const delId = e.target.closest('[data-del-fee]')?.dataset.delFee;
@@ -3183,7 +3581,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           let details = 'Annual / One-Time';
           if (cfg.mode === 'monthly') {
             const rate = Number(enr.rate || cfg.defaultRate || 0);
-            const unpaidM = getCycleMonths().filter((m) => paidForCell(st.id, cfg.id, activeYear, m) < rate);
+            const unpaidM = getDueMonthsForYear(activeYear).filter((m) => !isMonthExempt(enr, m) && paidForCell(st.id, cfg.id, activeYear, m) < rate);
             details = `${unpaidM.length} mo unpaid (${unpaidM.slice(0, 4).join(', ')}${unpaidM.length > 4 ? '...' : ''})`;
           }
           rows.push({ st, cfg, details, exp, paid, pend });
