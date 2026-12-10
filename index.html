@@ -7,8 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fee Register">
-<meta name="description" content="PSAUP School Fee Collection, Monthly Register & Annual Fee Management with Cloud Sync">
-<title>School Fee Collection & Monthly Register</title>
+<meta name="description" content="PSAUP School Kizhattur — school fee collection, student fee registers, payment receipts and annual fee management.">
+<meta name="application-name" content="PSAUP School Finance Portal">
+<meta name="color-scheme" content="light">
+<title>PSAUP School | Finance &amp; Fee Management Portal</title>
 <link id="dynamicManifest" rel="manifest">
 <link id="dynamicAppleIcon" rel="apple-touch-icon">
 <!-- Firebase Compat SDKs for Real-Time Phone <-> Laptop Sync -->
@@ -16,156 +18,258 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 :root{
-  --navy:#101d35;--navy-mid:#1a3158;--blue:#2f5ee5;--bg:#f3f6fb;--line:#e2e8f2;
-  --muted:#64748b;--ink:#162238;--green:#128056;--green-bg:#e6f7ef;
-  --amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;
-  --shadow:0 8px 26px rgba(16,29,53,.06)
+  --navy:#0b192c;--navy-2:#142b4a;--accent:#1d4ed8;--accent-2:#0f766e;
+  --bg:#f4f7fb;--surface:#ffffff;--surface-2:#f8fafc;--line:#e2e8f0;--line-2:#cbd5e1;
+  --ink:#0f172a;--ink-2:#334155;--muted:#64748b;
+  --green:#0f766e;--green-bg:#ecfdf5;--green-br:#a7f3d0;
+  --amber:#b45309;--amber-bg:#fffbeb;--amber-br:#fde68a;
+  --red:#b91c1c;--red-bg:#fef2f2;--red-br:#fecaca;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:22px;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.05);
+  --shadow-md:0 10px 28px rgba(11,25,44,.07);
+  --shadow-lg:0 24px 64px rgba(11,25,44,.14)
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 10% -10%,#e7eeff 0,transparent 38%),var(--bg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 380px at 8% -6%, rgba(29,78,216,.09) 0%, transparent 60%),
+    radial-gradient(760px 340px at 92% 0%, rgba(15,118,110,.07) 0%, transparent 58%),
+    var(--bg);
+  font:400 14px/1.55 "Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased
+}
 .hidden{display:none!important}
 button,input,select,textarea{font:inherit;touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef2f7;padding:1px 5px;border-radius:5px;color:#0f172a}
 
-/* Header */
-.top{background:linear-gradient(115deg,#0f1c33 0%,#183057 58%,#254b82 100%);color:#fff;padding:15px clamp(14px,2.5vw,32px);box-shadow:0 4px 20px rgba(15,28,51,.22)}
-.top-inner{max-width:1480px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#6f92ff,#2f5ee5);color:#fff;font-weight:850;font-size:16px;letter-spacing:-.05em;box-shadow:0 4px 12px rgba(0,0,0,.25);flex-shrink:0}
+/* Top Utility Strip */
+.util-bar{background:#07111f;color:#cbd5e1;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.util-inner{max-width:1460px;margin:auto;padding:7px clamp(14px,2.5vw,32px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.util-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.util-tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#e2e8f0}
+.util-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Primary Website Header */
+.top{
+  background:linear-gradient(125deg,#091526 0%,#122847 56%,#183b66 100%);
+  color:#fff;
+  padding:18px clamp(14px,2.5vw,32px) 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 8px 28px rgba(9,21,38,.18)
+}
+.top-inner{max-width:1460px;margin:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand-mark{
+  width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#3b82f6,#1d4ed8 65%,#0f766e);
+  color:#fff;font-weight:800;font-size:18px;letter-spacing:-.04em;
+  box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);
+  flex-shrink:0
+}
 .brand-copy{min-width:0;flex:1}
-.top h1{margin:0;font-size:20px;letter-spacing:-.03em}
-.top p{margin:2px 0 0;color:#c7d5ec;font-size:12px}
-.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
-.top-status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid rgba(255,255,255,.24);border-radius:99px;color:#dbeafe;font-size:11.5px;font-weight:700;white-space:nowrap;cursor:pointer;background:rgba(255,255,255,.08)}
-.top-status:hover{background:rgba(255,255,255,.18)}
-.top-status i{width:8px;height:8px;background:#fbbf24;border-radius:50%;box-shadow:0 0 0 3px rgba(251,191,36,.22)}
-.top-status.synced i{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-.top-status.error i{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
-.btn-install{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.btn-install:hover{background:rgba(255,255,255,.24)}
+.brand-kicker{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#93c5fd;margin-bottom:2px}
+.top h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.top p{margin:3px 0 0;color:#cbd5e1;font-size:12.5px}
+.top-actions{display:flex;align-items:center;gap:9px;margin-left:auto;flex-wrap:wrap}
+.top-status{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 12px;
+  border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  color:#f1f5f9;font-size:12px;font-weight:700;white-space:nowrap;
+  cursor:pointer;background:rgba(255,255,255,.08);transition:all .15s
+}
+.top-status:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.top-status i{width:8px;height:8px;background:#fbbf24;border-radius:50%;box-shadow:0 0 0 3px rgba(251,191,36,.24)}
+.top-status.synced i{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.26)}
+.top-status.error i{background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.26)}
+.btn-install{
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);
+  color:#fff;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12px;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s
+}
+.btn-install:hover{background:rgba(255,255,255,.22)}
 
-/* Layout & Cards */
-.wrap{max-width:1480px;margin:18px auto 40px;padding:0 clamp(12px,2.2vw,28px)}
-.userbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-.userbar span{font-size:13px;font-weight:700;color:#334155}
+/* Page Container & Session Bar */
+.wrap{max-width:1460px;margin:20px auto 44px;padding:0 clamp(12px,2.2vw,28px)}
+.userbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-md);margin-bottom:16px;box-shadow:var(--shadow-sm)
+}
+.userbar span{font-size:13px;font-weight:700;color:var(--ink-2)}
 .userbar-btns{display:flex;gap:8px;flex-wrap:wrap}
 
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.stat,.panel{background:#fff;border:1px solid #e6ebf4;border-radius:15px;box-shadow:var(--shadow)}
-.stat{padding:14px 15px;position:relative;overflow:hidden}
-.stat-label{display:flex;align-items:center;gap:7px}
-.stat small{font-size:11px;font-weight:700;color:#64748b}
-.stat strong{display:block;font-size:22px;letter-spacing:-.04em;margin:6px 0 1px;color:var(--ink)}
-.stat em{font-style:normal;color:#8a96a9;font-size:10px}
-.stat-icon{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800}
-.ic-blue{background:#eaf0ff;color:#2f5ee5}.ic-green{background:#e6f7ef;color:#128056}.ic-violet{background:#f1eaff;color:#7c3aed}
-.ic-amber{background:#fef3c7;color:#b45309}.ic-red{background:#fee2e2;color:#b91c1c}.ic-teal{background:#e0f7fa;color:#0e7490}
+/* Executive KPI Grid */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.stat{padding:15px 16px;position:relative;overflow:hidden;transition:transform .16s,box-shadow .16s}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat-label{display:flex;align-items:center;gap:8px}
+.stat small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.stat strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;color:var(--ink)}
+.stat em{font-style:normal;color:#64748b;font-size:11px}
+.stat-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
+.ic-blue{background:#eff6ff;color:#1d4ed8}.ic-green{background:#ecfdf5;color:#0f766e}.ic-violet{background:#f5f3ff;color:#6d28d9}
+.ic-amber{background:#fffbeb;color:#b45309}.ic-red{background:#fef2f2;color:#b91c1c}.ic-teal{background:#f0fdfa;color:#0f766e}
 
-/* Navigation Tabs */
-.tabs{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;padding:7px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;margin-bottom:15px;box-shadow:0 6px 18px rgba(16,29,53,.06);scrollbar-width:thin}
-.tab{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:9px;white-space:nowrap;font-weight:700;font-size:12.5px;color:#475569;cursor:pointer;transition:all .15s}
-.tab:hover{background:#f1f5fb;color:#1e293b}
-.tab.active{background:#132646;color:#fff;border-color:#132646;box-shadow:0 3px 9px rgba(19,38,70,.24)}
+/* Sticky Website Navigation Bar */
+.tabs{
+  position:sticky;top:8px;z-index:8;display:flex;gap:6px;overflow-x:auto;
+  padding:7px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:14px;margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(15,23,42,.06);scrollbar-width:thin
+}
+.tab{
+  border:1px solid transparent;background:transparent;padding:9px 14px;
+  border-radius:9px;white-space:nowrap;font-weight:700;font-size:12.5px;
+  color:#475569;cursor:pointer;transition:all .14s
+}
+.tab:hover{background:#f1f5f9;color:#0f172a}
+.tab.active{
+  background:linear-gradient(135deg,#0f233f,#1d4ed8);color:#fff;
+  box-shadow:0 4px 12px rgba(29,78,216,.24)
+}
 
-/* Panels & Forms */
-.panel{padding:18px;margin-bottom:15px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.panel h2{font-size:16.5px;margin:0;letter-spacing:-.02em;color:#152542}
-.panel h3{font-size:14px;margin:16px 0 8px;color:#334155}
-.note{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.row-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:11.5px;font-weight:700;color:#475569}
-.field input,.field select,.field textarea{width:100%;min-width:0;min-height:40px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;background:#fbfcfe;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#5b82f2;box-shadow:0 0 0 3px rgba(47,94,229,.14);outline:0;background:#fff}
+/* Panels, Typography & Forms */
+.panel{padding:20px;margin-bottom:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
+.panel h2{font-size:17px;font-weight:800;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.panel h3{font-size:14.5px;font-weight:700;margin:18px 0 10px;color:var(--ink-2)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:4px 0}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.row-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;color:var(--ink-2)}
+.field input,.field select,.field textarea{
+  width:100%;min-width:0;min-height:40px;border:1px solid var(--line-2);
+  border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);
+  transition:border-color .14s,box-shadow .14s
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.14);outline:0
+}
 
-.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.btn{border:0;border-radius:9px;padding:9px 14px;min-height:38px;font-weight:700;font-size:13px;background:linear-gradient(135deg,#3868f1,#2651d4);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 7px rgba(47,94,229,.2);transition:filter .14s,transform .12s}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{
+  border:0;border-radius:10px;padding:9px 15px;min-height:38px;
+  font-weight:700;font-size:13px;background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;box-shadow:0 2px 8px rgba(29,78,216,.2);transition:filter .14s,transform .12s
+}
 .btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
-.btn.secondary{background:#edf1f8;color:#283750;box-shadow:none}
-.btn.green{background:linear-gradient(135deg,#159667,#0d7650);box-shadow:0 2px 7px rgba(18,128,86,.2)}
-.btn.amber{background:#fef3c7;color:#92400e;box-shadow:none}
-.btn.danger{background:#fee2e2;color:#991b1b;box-shadow:none}
-.btn.sm{padding:6px 10px;min-height:30px;font-size:12px;border-radius:7px}
+.btn.secondary{background:#eef2f7;color:#1e293b;box-shadow:none;border:1px solid #dde4ee}
+.btn.secondary:hover{background:#e2e8f0}
+.btn.green{background:linear-gradient(135deg,#0d9488,#0f766e);box-shadow:0 2px 8px rgba(15,118,110,.2)}
+.btn.amber{background:var(--amber-bg);color:var(--amber);box-shadow:none;border:1px solid var(--amber-br)}
+.btn.danger{background:var(--red-bg);color:var(--red);box-shadow:none;border:1px solid var(--red-br)}
+.btn.sm{padding:6px 11px;min-height:31px;font-size:12px;border-radius:8px}
 
-.searchbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin-bottom:12px}
-.searchbar input,.searchbar select{min-height:40px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 11px;background:#fff}
+.searchbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.searchbar input,.searchbar select{min-height:40px;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;background:#fff}
 
-/* Section KPI strip */
-.sec-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0 14px}
-.sec-kpi{background:#f8faff;border:1px solid #e3eaf6;border-radius:11px;padding:10px 12px}
-.sec-kpi small{display:block;font-size:11px;font-weight:700;color:#64748b}
-.sec-kpi strong{display:block;font-size:18px;margin-top:3px;color:#152542}
+/* Section KPI Strip */
+.sec-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.sec-kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.sec-kpi small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.sec-kpi strong{display:block;font-size:18px;font-weight:800;margin-top:3px;color:var(--ink)}
 
-/* Register Toolbar & Switch */
-.reg-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;background:#f8fafd;border:1px solid #e3eaf5;border-radius:12px;padding:11px 13px;margin-bottom:12px}
+/* Register Toolbar */
+.reg-toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:11px 14px;margin-bottom:14px
+}
 .reg-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.reg-filters select,.reg-filters input{min-height:36px;border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;background:#fff;font-size:13px}
-.quick-toggle{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #cbd5e1;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700;color:#1e293b;cursor:pointer}
+.reg-filters select,.reg-filters input{
+  min-height:36px;border:1px solid var(--line-2);border-radius:9px;
+  padding:6px 10px;background:#fff;font-size:13px
+}
+.quick-toggle{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;
+  border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;
+  font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer
+}
 .quick-toggle input{width:16px;height:16px;accent-color:var(--green)}
 
 /* Tables & Register Matrix */
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:780px;background:#fff}
-th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #edf1f7;font-size:13px}
-th{background:#f6f8fc;color:#475569;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;z-index:2}
-tbody tr:hover td{background:#fafcff}
-tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;position:sticky;bottom:0;z-index:2}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #f1f5f9;font-size:13px}
+th{background:#f8fafc;color:#475569;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;z-index:2}
+tbody tr:hover td{background:#f8faff}
+tfoot td{background:#f1f5f9;font-weight:800;border-top:2px solid var(--line-2);position:sticky;bottom:0;z-index:2}
 
-/* Sticky columns for 12-month school register */
 .reg-table{min-width:1280px}
-.reg-table th.st-col,.reg-table td.st-col{position:sticky;left:0;background:#fff;z-index:3;border-right:1px solid #e2e8f2}
-.reg-table th.st-col{background:#f6f8fc;z-index:4}
-.reg-table tfoot td.st-col{background:#f1f5fb;z-index:4}
+.reg-table th.st-col,.reg-table td.st-col{position:sticky;left:0;background:#fff;z-index:3;border-right:1px solid var(--line)}
+.reg-table th.st-col{background:#f8fafc;z-index:4}
+.reg-table tfoot td.st-col{background:#f1f5f9;z-index:4}
 
-.rate-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:#eef3ff;color:#2349b8;font-weight:700;font-size:12px;cursor:pointer;border:1px dashed #9db5f8}
-.rate-badge:hover{background:#dfe9ff}
+.rate-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:7px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:12px;cursor:pointer;border:1px dashed #93c5fd}
+.rate-badge:hover{background:#dbeafe}
 .m-cell{text-align:center;min-width:74px;padding:6px 5px}
-.m-btn{width:100%;border:1px solid #dbe3ef;background:#f8fafc;color:#475569;border-radius:7px;padding:6px 4px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .12s}
-.m-btn:hover{border-color:#2f5ee5;background:#eef3ff;color:#1d4ed8}
-.m-btn.paid{background:var(--green-bg);border-color:#86efac;color:var(--green)}
-.m-btn.partial{background:var(--amber-bg);border-color:#fcd34d;color:var(--amber)}
+.m-btn{width:100%;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;border-radius:8px;padding:6px 4px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .12s}
+.m-btn:hover{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.m-btn.paid{background:var(--green-bg);border-color:var(--green-br);color:var(--green)}
+.m-btn.partial{background:var(--amber-bg);border-color:var(--amber-br);color:var(--amber)}
 
-.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#eaf1ff;color:#274db5;font-size:11px;font-weight:700}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:700}
 .pill.green{background:var(--green-bg);color:var(--green)}
 .pill.amber{background:var(--amber-bg);color:var(--amber)}
 .pill.red{background:var(--red-bg);color:var(--red)}
-.empty{text-align:center;color:var(--muted);padding:24px!important}
+.empty{text-align:center;color:var(--muted);padding:28px!important}
 
 .fee-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.fee-chip{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#f8faff;border:1px solid #e3eaf5;border-radius:10px;padding:10px 12px;font-size:13px}
+.fee-chip{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px}
 
-/* Login Screen */
-.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 18% 15%,#335899 0,transparent 35%),linear-gradient(135deg,#0d1930,#1b3863 68%,#284c7c)}
-.login-card{width:min(450px,100%);background:#fff;border-radius:20px;padding:26px;box-shadow:0 24px 70px rgba(7,19,38,.45)}
-.login-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.login-card h1{margin:0;font-size:21px;color:#132442;letter-spacing:-.03em}
-.login-card p{color:#64748b;font-size:13px;line-height:1.5;margin:4px 0 12px}
-.login-card .field{margin:11px 0}
+/* Portal Login Screen */
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(59,130,246,.28) 0%, transparent 40%),
+    radial-gradient(circle at 86% 82%, rgba(20,184,166,.22) 0%, transparent 42%),
+    linear-gradient(135deg,#081222 0%,#102544 58%,#163861 100%)
+}
+.login-card{
+  width:min(460px,100%);background:#fff;border-radius:var(--radius-xl);
+  padding:28px;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.7)
+}
+.login-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.login-card h1{margin:0;font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.login-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:4px 0 12px}
+.login-card .field{margin:12px 0}
 .pin-wrap{display:flex;gap:6px;align-items:center}
 .pin-wrap input{flex:1;letter-spacing:2px;font-weight:700;font-size:16px}
-.err-box{background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;padding:9px 12px;border-radius:9px;font-size:12.5px;font-weight:700;margin:10px 0}
-.warn-box{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;padding:9px 12px;border-radius:9px;font-size:12px;margin:10px 0}
-.cloud-banner{background:#eef4ff;border:1px solid #bfd4ff;color:#1e3a8a;padding:9px 12px;border-radius:10px;font-size:12px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cloud-banner.connected{background:#e6f7ef;border-color:#86efac;color:#065f46}
-.login-note{font-size:11.5px!important;background:#f3f6fc;color:#5a687e!important;padding:10px 12px;border-radius:9px;margin-top:14px!important}
+.err-box{background:var(--red-bg);border:1px solid var(--red-br);color:var(--red);padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700;margin:10px 0}
+.warn-box{background:var(--amber-bg);border:1px solid var(--amber-br);color:var(--amber);padding:10px 13px;border-radius:10px;font-size:12.5px;margin:10px 0}
+.cloud-banner{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:10px 13px;border-radius:11px;font-size:12px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cloud-banner.connected{background:var(--green-bg);border-color:var(--green-br);color:#065f46}
+.login-note{font-size:11.5px!important;background:#f8fafc;border:1px solid var(--line);color:#475569!important;padding:11px 13px;border-radius:10px;margin-top:14px!important}
+
+/* Website Footer */
+.site-footer{
+  max-width:1460px;margin:28px auto 36px;padding:16px clamp(12px,2.2vw,28px);
+  border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)
+}
 
 /* Modals & Toasts */
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:14px;z-index:30}
-.dialog{background:#fff;border-radius:16px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 70px rgba(8,21,44,.4)}
+.modal{position:fixed;inset:0;background:rgba(9,18,34,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:30}
+.dialog{background:#fff;border-radius:18px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
 .dialog.wide{width:min(820px,100%)}
-.dialog h3{margin:0 0 10px;font-size:17px;color:#132442}
-.receipt{border:1px dashed #94a3b8;padding:16px;margin-top:10px;border-radius:8px;background:#fff}
+.dialog h3{margin:0 0 10px;font-size:17px;font-weight:800;color:var(--ink)}
+.receipt{border:1px dashed #94a3b8;padding:16px;margin-top:10px;border-radius:10px;background:#fff}
 .receipt h3{text-align:center;margin-bottom:10px}
 .receipt p{margin:6px 0;font-size:13px}
 .right{text-align:right}
 
 .toast-wrap{position:fixed;bottom:18px;right:18px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 28px))}
-.toast{background:#132442;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 12px 32px rgba(10,20,40,.35);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;animation:slideUp .18s ease}
+.toast{background:#0b192c;color:#fff;padding:12px 14px;border-radius:12px;box-shadow:0 12px 32px rgba(9,18,34,.35);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;border:1px solid rgba(255,255,255,.12);animation:slideUp .18s ease}
 @keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-/* Responsive Breakpoints */
 @media(max-width:1100px){
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sec-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -176,24 +280,220 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   .row,.row-4,.fee-grid{grid-template-columns:1fr}
   .searchbar{grid-template-columns:1fr 1fr}
   .searchbar input:first-child{grid-column:1/-1}
-  .top h1{font-size:17px}
-  .panel{padding:13px}
+  .top h1{font-size:17.5px}
+  .panel{padding:14px}
   .mobile-cards,.mobile-cards tbody{display:block;width:100%;min-width:0}
   .mobile-cards thead{display:none}
-  .mobile-cards tr{display:block;border:1px solid var(--line);border-radius:11px;margin:0 0 10px;padding:8px 11px;background:#fff}
+  .mobile-cards tr{display:block;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:9px 12px;background:#fff}
   .mobile-cards td{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 2px;border-bottom:1px solid #f1f5f9;overflow-wrap:anywhere}
   .mobile-cards td:last-child{border-bottom:0;flex-wrap:wrap;justify-content:flex-end}
-  .mobile-cards td:before{content:attr(data-label);font-weight:700;color:#64748b;font-size:11px;flex:0 0 38%}
+  .mobile-cards td:before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:11px;flex:0 0 38%}
   .mobile-cards td.empty{display:block;text-align:center}.mobile-cards td.empty:before{content:none}
 }
 @media print{
   body{background:#fff}
-  .top,.userbar,.stats,.tabs,.reg-toolbar,.actions,.no-print,.toast-wrap{display:none!important}
+  .util-bar,.top,.userbar,.stats,.tabs,.reg-toolbar,.actions,.site-footer,.no-print,.toast-wrap{display:none!important}
   .wrap{margin:0;padding:0;max-width:100%}
   .panel{border:0;box-shadow:none;padding:0}
   .table-wrap{border:0;overflow:visible}
   .reg-table th.st-col,.reg-table td.st-col{position:static}
 }
+
+
+/* ==========================================================================
+   PROFESSIONAL UI LAYER — PSAUP SCHOOL FEE PORTAL
+   Presentation-only overrides. Existing application logic and IDs preserved.
+   ========================================================================== */
+:root{
+  --navy:#101f36;
+  --navy-2:#1b3558;
+  --accent:#2457d6;
+  --accent-2:#0e8178;
+  --bg:#f3f6fb;
+  --surface:#fff;
+  --surface-2:#f7f9fc;
+  --line:#e5eaf2;
+  --line-2:#d4dce8;
+  --ink:#17243a;
+  --ink-2:#42516a;
+  --muted:#718096;
+  --radius-sm:9px;
+  --radius-md:13px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+  --shadow-sm:0 2px 8px rgba(16,31,54,.045);
+  --shadow-md:0 8px 26px rgba(16,31,54,.065);
+  --shadow-lg:0 22px 55px rgba(16,31,54,.14);
+}
+body{
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(36,87,214,.055),transparent 34%),
+    radial-gradient(ellipse at 100% 8%,rgba(14,129,120,.045),transparent 28%),
+    #f3f6fb;
+  color:var(--ink);
+  letter-spacing:.005em;
+}
+button,input,select,textarea{font-family:inherit}
+.util-bar{background:#0b1728;border-bottom:1px solid rgba(255,255,255,.08)}
+.util-inner{min-height:36px}
+.util-tag{letter-spacing:.015em}
+.top{
+  background:linear-gradient(118deg,#0b1728 0%,#132b4b 58%,#1d416d 100%);
+  padding-top:22px;padding-bottom:23px;
+  box-shadow:0 12px 30px rgba(11,23,40,.13);
+}
+.top-inner{gap:17px}
+.brand-mark{
+  width:54px;height:54px;border-radius:16px;
+  background:linear-gradient(145deg,#5b8df5,#285bd7 62%,#0e8178);
+  font-size:19px;letter-spacing:-.06em;
+  border:1px solid rgba(255,255,255,.22);
+}
+.brand-kicker{color:#a9c7ff;font-size:10px;letter-spacing:.12em}
+.top h1{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em}
+.top p{font-size:12.5px;color:#c8d5e7}
+.top-status,.btn-install{border-radius:11px}
+.wrap{max-width:1500px;margin-top:22px}
+.userbar{
+  border-radius:14px;padding:12px 16px;
+  box-shadow:var(--shadow-sm);border-color:#e1e7f0;
+}
+.userbar span{color:#33445f}
+.stats{gap:13px;margin-bottom:18px}
+.stat{
+  border-radius:16px;padding:16px 17px;
+  border-color:#e4eaf3;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.stat:hover{transform:translateY(-3px);border-color:#d2def2;box-shadow:0 12px 28px rgba(16,31,54,.09)}
+.stat strong{font-size:clamp(20px,2vw,25px);letter-spacing:-.045em}
+.stat-icon{width:30px;height:30px;border-radius:9px}
+.tabs{
+  top:7px;gap:5px;padding:6px;border-radius:15px;
+  background:rgba(255,255,255,.94);
+  border-color:#e0e7f1;box-shadow:0 8px 24px rgba(16,31,54,.07);
+}
+.tab{padding:10px 15px;border-radius:10px;font-size:12.5px}
+.tab.active{
+  background:linear-gradient(135deg,#18365d,#285bd7);
+  box-shadow:0 4px 12px rgba(36,87,214,.2);
+}
+.panel{
+  padding:22px;border-radius:18px;border-color:#e3e9f2;
+  box-shadow:0 4px 18px rgba(16,31,54,.045);
+}
+.panel-head{border-bottom-color:#edf1f6;padding-bottom:15px;margin-bottom:17px}
+.panel h2{font-size:18px;letter-spacing:-.03em}
+.panel h3{font-size:14px;letter-spacing:-.01em}
+.note{color:#718096}
+.field label{font-size:12px;color:#3e4e67}
+.field input,.field select,.field textarea,
+.searchbar input,.searchbar select,
+.reg-filters select,.reg-filters input{
+  border-color:#d9e1ec;border-radius:10px;background:#fff;
+  min-height:42px;transition:border-color .15s,box-shadow .15s;
+}
+.field input:hover,.field select:hover,.field textarea:hover,
+.searchbar input:hover,.searchbar select:hover{border-color:#b9c8dc}
+.field input:focus,.field select:focus,.field textarea:focus,
+.searchbar input:focus,.searchbar select:focus{
+  border-color:#5682e8;box-shadow:0 0 0 3px rgba(36,87,214,.11);outline:0;
+}
+.btn{
+  min-height:40px;padding:9px 15px;border-radius:10px;
+  background:linear-gradient(135deg,#3268e5,#2454c7);
+  box-shadow:0 3px 9px rgba(36,87,214,.16);
+  font-weight:750;letter-spacing:.005em;
+}
+.btn.secondary{background:#f6f8fb;border-color:#dfe6ef;color:#34445d}
+.btn.secondary:hover{background:#edf2f8}
+.btn.green{background:linear-gradient(135deg,#11998e,#08796f)}
+.btn.amber{background:#fff8e8;border-color:#f3dfad;color:#98600b}
+.btn.danger{background:#fff1f1;border-color:#f1d0d0;color:#a52828}
+.btn.sm{min-height:32px}
+.reg-toolbar{background:#f8fafd;border-color:#e5ebf3;border-radius:14px}
+.quick-toggle{border-color:#dce4ee}
+.table-wrap{border-color:#e2e8f0;border-radius:13px}
+table{background:#fff}
+th{background:#f5f8fc;color:#52627b;letter-spacing:.055em}
+td{color:#34445d}
+tbody tr:hover td{background:#f7faff}
+.reg-table th.st-col{background:#f5f8fc}
+.sec-kpi{background:linear-gradient(145deg,#fbfcfe,#f5f8fc);border-color:#e5ebf3;border-radius:13px}
+.sec-kpi strong{letter-spacing:-.025em}
+.fee-chip{border-color:#e3e9f2;border-radius:12px;background:#f8fafd}
+.pill{border-radius:7px;letter-spacing:.01em}
+.site-footer{max-width:1500px;color:#7b8799;border-top-color:#e2e8f0}
+.login-screen{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 18%,rgba(71,126,237,.28),transparent 35%),
+    radial-gradient(circle at 88% 82%,rgba(20,184,166,.18),transparent 34%),
+    linear-gradient(135deg,#081323 0%,#102847 60%,#183d67 100%);
+}
+.login-screen:before,.login-screen:after{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.08);
+  border-radius:50%;pointer-events:none;
+}
+.login-screen:before{width:520px;height:520px;right:-210px;top:-240px}
+.login-screen:after{width:360px;height:360px;left:-190px;bottom:-190px}
+.login-card{
+  position:relative;z-index:1;width:min(480px,100%);
+  padding:32px;border-radius:23px;border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 28px 80px rgba(0,0,0,.27);
+}
+.login-card h1{font-size:23px;letter-spacing:-.04em}
+.login-card p{line-height:1.65}
+.login-card .btn:not(.secondary){min-height:44px}
+.login-note{line-height:1.65!important}
+.cloud-banner{border-radius:12px}
+.modal{backdrop-filter:blur(7px)}
+.dialog{border-radius:20px;box-shadow:0 28px 80px rgba(0,0,0,.24)}
+.toast{border-radius:13px}
+input[type="checkbox"]{accent-color:#2457d6}
+::selection{background:rgba(36,87,214,.18);color:#14284a}
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .top{padding:15px 14px 17px}
+  .top-inner{gap:12px}
+  .brand-mark{width:44px;height:44px;border-radius:13px;font-size:16px}
+  .top h1{font-size:17px}
+  .top p{font-size:11.5px}
+  .top-actions{width:100%;margin-left:0}
+  .top-status,.top-actions .btn-install{flex:1;justify-content:center}
+  .wrap{margin-top:13px;padding:0 10px}
+  .userbar{padding:10px 12px}
+  .userbar-btns{width:100%}
+  .userbar-btns .btn{flex:1}
+  .stats{gap:8px}
+  .stat{padding:12px;border-radius:13px}
+  .stat strong{font-size:19px;margin:6px 0 1px}
+  .stat small{font-size:10.5px}
+  .stat em{font-size:10px}
+  .stat-icon{width:25px;height:25px}
+  .tabs{top:4px;border-radius:12px;margin-bottom:12px}
+  .tab{padding:9px 12px;font-size:11.5px}
+  .panel{padding:14px;border-radius:15px;margin-bottom:12px}
+  .panel h2{font-size:16px}
+  .panel-head{gap:8px}
+  .actions{gap:7px}
+  .actions .btn{flex:0 1 auto}
+  .searchbar{gap:7px}
+  .sec-kpi{padding:9px 10px}
+  .sec-kpi strong{font-size:16px}
+  .login-card{padding:23px 19px;border-radius:19px}
+  .login-card h1{font-size:21px}
+  .login-top{display:block}
+  .login-top>div:last-child{margin-top:12px}
+  .login-top>div:last-child button{flex:1}
+  .site-footer{margin:20px auto 25px;line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -203,8 +503,8 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   <div class="login-card">
     <div class="login-top">
       <div>
-        <h1>School Fee Collection</h1>
-        <p id="loginIntro">Sign in with your assigned username and 10-digit PIN.</p>
+        <h1>PSAUP School Fee Portal</h1>
+        <p id="loginIntro">A professional workspace for fee collection, student records and payment management. Sign in with your assigned account.</p>
       </div>
       <div style="display:flex;gap:6px">
         <button type="button" class="btn secondary sm cloud-setup-trigger">☁️ Cloud Sync</button>
@@ -276,8 +576,21 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     </form>
 
     <p class="login-note">
-      <b>Ready to Sign In:</b> Enter username <code>admin</code> and your 10-digit Admin PIN. Keep <b>Keep me signed in</b> checked to stay logged in on this device.
+      <b>Secure access:</b> Use the username and 10-digit PIN assigned to your account. Keep your credentials private.
     </p>
+  </div>
+</div>
+
+<!-- TOP WEBSITE UTILITY BAR -->
+<div class="util-bar">
+  <div class="util-inner">
+    <div class="util-left">
+      <span class="util-tag">🏫 PSAUP School · Kizhattur</span>
+      <span>Academic Fee &amp; Monthly Register Portal</span>
+    </div>
+    <div class="util-right">
+      <span>Cloud-Synced Web Application</span>
+    </div>
   </div>
 </div>
 
@@ -287,8 +600,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     <div class="top-inner">
       <div class="brand-mark">SF</div>
       <div class="brand-copy">
+        <span class="brand-kicker">PSAUP Institutional Finance Portal</span>
         <h1>School Fee Collection &amp; Register</h1>
-        <p>PSAUP School Finance · Real-Time Cloud Sync, Monthly Registers &amp; Receipts</p>
+        <p>Real-Time Cloud Sync · Monthly Bus &amp; Karate Registers · Annual PTA &amp; Receipts</p>
       </div>
       <div class="top-actions">
         <button type="button" class="top-status cloud-setup-trigger" id="cloudStatusBadge" title="Configure Firebase Cloud Sync"><i></i> <span id="cloudStatusText">Local Mode</span></button>
@@ -298,6 +612,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   </header>
 
   <main class="wrap">
+    <div id="dataRecoveryAlertBar" class="warn-box hidden" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;background:#fef2f2;border-color:#fca5a5;color:#7f1d1d">
+      <span id="dataRecoveryAlertText">⚠️ <b>Register appears empty on this device.</b> Recover your previous backup or pull from Firebase Cloud.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="dataRecoveryAlertBtns"></div>
+    </div>
+
     <div id="recoveryWarnBanner" class="warn-box hidden" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <span>🛡️ <b>Security Notice:</b> Set your <b>Secret Admin Recovery Key</b> so only you can reset a forgotten PIN.</span>
       <button type="button" class="btn amber sm" id="btnJumpRecoverySetup">Set Recovery Key Now</button>
@@ -629,9 +948,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       <div class="panel">
         <h2>Cloud Sync &amp; Local JSON Backup</h2>
         <p class="note">Connect Firebase Firestore so your phone and laptop stay synced automatically, or download manual JSON backups.</p>
+        <div id="backupSyncSummary" class="note" style="background:#f8faff;border:1px solid #dbe4f5;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:700;color:#152542"></div>
         <div class="actions">
           <button type="button" class="btn green cloud-setup-trigger">☁️ Configure Firebase Cloud Sync</button>
           <button type="button" class="btn" id="btnForceCloudPush">⬆ Force Push Local Data to Cloud</button>
+          <button type="button" class="btn amber hidden" id="btnRestorePrevInPlace">♻️ Restore Previous Auto-Backup Now</button>
           <button type="button" class="btn secondary" id="btnDownloadBackup">⬇ Download Full JSON Backup</button>
           <button type="button" class="btn secondary" id="btnDownloadPrevBackup">Download Previous Auto-Backup</button>
           <button type="button" class="btn secondary" id="btnExportMasterCsv">Export Master Students CSV</button>
@@ -696,6 +1017,10 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         </div>
       </div>
     </section>
+    <footer class="site-footer">
+      <div><b>PSAUP School Fee Portal</b> · Real-Time Cloud Sync, Monthly Registers &amp; Official Receipts</div>
+      <div>Built for Multi-Device Browser &amp; Mobile Home-Screen Use</div>
+    </footer>
   </main>
 </div>
 
@@ -938,10 +1263,13 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
     <div id="cloudModalStatus" class="note" style="margin-top:8px;font-weight:700"></div>
 
-    <div class="actions" style="justify-content:space-between;margin-top:14px">
+    <div id="cloudDataCountsBox" class="note" style="margin-top:8px;background:#f8faff;border:1px solid #dbe4f5;border-radius:9px;padding:8px 11px;color:#1e3a8a"></div>
+    <div class="actions" style="justify-content:space-between;margin-top:12px">
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn danger sm" id="btnDisconnectCloud">Disconnect</button>
         <button type="button" class="btn secondary sm" id="btnTestCloudConn">🔄 Test Connection</button>
+        <button type="button" class="btn sm" id="btnModalPushCloud">⬆ Push Local → Cloud</button>
+        <button type="button" class="btn secondary sm" id="btnModalPullCloud">⬇ Pull Cloud → Device</button>
       </div>
       <div style="display:flex;gap:8px">
         <button type="button" class="btn secondary" data-close-modal="cloudModal">Cancel</button>
@@ -1180,8 +1508,10 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       list.unshift({ ...BUILT_IN_ADMIN });
       return { users: list, changed: true };
     }
+    // A code-version change must never replace an administrator's existing
+    // username, PIN hash, recovery key, or account status.
     if ((list[idx].builtinVersion || 0) < BUILT_IN_ADMIN.builtinVersion) {
-      list[idx] = { ...list[idx], ...BUILT_IN_ADMIN, id: list[idx].id || BUILT_IN_ADMIN.id };
+      list[idx] = { ...list[idx], builtinVersion: BUILT_IN_ADMIN.builtinVersion };
       return { users: list, changed: true };
     }
     return { users: list, changed: false };
@@ -1441,7 +1771,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         loginTxt.innerHTML = `⏳ <b>Connecting to Firebase (${esc(fsSchoolId)})...</b> Checking cloud sync.`;
         if (loginBtn) loginBtn.textContent = 'Status';
       } else if (state === 'error') {
-        loginTxt.innerHTML = `⚠️ <b>Cloud Sync Issue:</b> ${esc(lastCloudErrorMsg || 'Enable Firestore Test Mode in Firebase Console.')}`;
+        loginTxt.innerHTML = `⚠️ <b>Cloud Sync Issue:</b> ${esc(lastCloudErrorMsg || 'Check Firebase connectivity and authenticated Firestore security rules.')}`;
         if (loginBtn) loginBtn.textContent = 'Fix';
       } else {
         loginTxt.innerHTML = `☁️ <b>Local Mode:</b> Connect Firebase to sync phone &amp; laptop.`;
@@ -1573,7 +1903,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       }, (err) => {
         cloudAuthPendingCheck = false;
         const reason = err?.code === 'permission-denied'
-          ? 'Firestore Rules blocked access (set rules to allow read, write).'
+          ? 'Firestore security rules denied access. Review authenticated, least-privilege rules.'
           : (err?.message || 'Unable to reach Firestore.');
         setCloudUiState('error', 'Cloud Error', reason);
         if (!activeUser) refreshLoginScreenMode();
@@ -1582,6 +1912,8 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       // 2. Real-time listener for Students, Fee Sections, Enrollments & Payments
       fsUnsubReg = schoolDocRef('register').onSnapshot({ includeMetadataChanges: false }, (snap) => {
         setCloudUiState('synced', 'Cloud Synced');
+        if (!db.students.length && !db.payments.length) loadDb();
+
         if (!snap.exists) {
           if (db.students.length || db.payments.length) pushRegisterToCloud(isManualConnect);
           return;
@@ -1589,7 +1921,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         const data = snap.data() || {};
         if (data.writtenBy === DEVICE_SESSION_ID && data.rev === lastRegWriteRev) return;
 
-        const cloudHasData = (Array.isArray(data.students) && data.students.length > 0) || (Array.isArray(data.payments) && data.payments.length > 0);
+        const cloudStudents = Array.isArray(data.students) ? data.students : [];
+        const cloudPayments = Array.isArray(data.payments) ? data.payments : [];
+        const cloudHasData = cloudStudents.length > 0 || cloudPayments.length > 0;
         const localHasData = db.students.length > 0 || db.payments.length > 0;
 
         // Safe guard: never overwrite populated local records with an empty cloud document
@@ -1599,16 +1933,18 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         }
 
         const merged = {
-          students: Array.isArray(data.students) ? data.students : [],
+          students: cloudStudents,
           feeConfigs: Array.isArray(data.feeConfigs) && data.feeConfigs.length ? data.feeConfigs : defaultFeeConfigs(),
           enrollments: (data.enrollments && typeof data.enrollments === 'object') ? data.enrollments : {},
-          payments: Array.isArray(data.payments) ? data.payments : []
+          payments: cloudPayments
         };
+        const prevLocal = safeStorage.get(DATA_KEY);
+        if (prevLocal && localHasData) safeStorage.set(DATA_KEY + '_previous', prevLocal);
         safeStorage.set(DATA_KEY, JSON.stringify(merged));
         loadDb();
         if (activeUser) {
           renderAll();
-          toast('☁️ Synced latest updates from cloud.');
+          if (cloudHasData) toast(`☁️ Synced ${db.students.length} student(s) & ${db.payments.length} receipt(s) from cloud.`);
         }
       }, (err) => {
         setCloudUiState('error', 'Cloud Error', err?.code || err?.message || 'Sync failed');
@@ -1619,6 +1955,30 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   }
 
   /* Cloud Modal Handlers */
+  async function refreshCloudModalDiagnostics() {
+    const countsEl = $('cloudDataCountsBox');
+    if (!countsEl) return;
+    const localSummary = `📱 This Device: <b>${db.students.length}</b> student(s), <b>${db.payments.length}</b> receipt(s)`;
+    if (!fsDb) {
+      countsEl.innerHTML = `${localSummary} · ☁️ Cloud: <b>Not connected</b>`;
+      return;
+    }
+    countsEl.innerHTML = `${localSummary} · ☁️ Cloud: <i>Checking...</i>`;
+    try {
+      const snap = await schoolDocRef('register').get();
+      if (!snap.exists) {
+        countsEl.innerHTML = `${localSummary} · ☁️ Cloud (${esc(fsSchoolId)}): <b>Empty (0 records yet)</b>`;
+      } else {
+        const d = snap.data() || {};
+        const cs = Array.isArray(d.students) ? d.students.length : 0;
+        const cp = Array.isArray(d.payments) ? d.payments.length : 0;
+        countsEl.innerHTML = `${localSummary} · ☁️ Cloud (${esc(fsSchoolId)}): <b>${cs}</b> student(s), <b>${cp}</b> receipt(s)`;
+      }
+    } catch (e) {
+      countsEl.innerHTML = `${localSummary} · ☁️ Cloud: <b style="color:var(--red)">${esc(e?.code || 'Read Error')}</b>`;
+    }
+  }
+
   document.querySelectorAll('.cloud-setup-trigger').forEach((btn) => {
     btn.addEventListener('click', () => {
       const saved = getStoredCloudSettings();
@@ -1628,7 +1988,43 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         ? `Currently connected to Firebase project: ${saved.config.projectId} (Workspace: ${saved.schoolId})`
         : 'Not connected yet. Paste your Firebase config below.';
       $('cloudModal').classList.remove('hidden');
+      refreshCloudModalDiagnostics();
     });
+  });
+
+  $('btnModalPushCloud').addEventListener('click', async () => {
+    if (!fsDb) { toast('Save & Connect Sync first.'); return; }
+    if (!db.students.length && !db.payments.length) {
+      if (!confirm('This device currently has 0 students and 0 receipts. Push anyway?')) return;
+    }
+    await pushAuthToCloud();
+    await pushRegisterToCloud(true);
+    refreshCloudModalDiagnostics();
+  });
+
+  $('btnModalPullCloud').addEventListener('click', async () => {
+    if (!fsDb) { toast('Save & Connect Sync first.'); return; }
+    try {
+      const snap = await schoolDocRef('register').get();
+      if (!snap.exists) {
+        toast('No data found in Firebase Cloud yet for workspace: ' + fsSchoolId);
+        return;
+      }
+      const data = snap.data() || {};
+      const merged = {
+        students: Array.isArray(data.students) ? data.students : [],
+        feeConfigs: Array.isArray(data.feeConfigs) && data.feeConfigs.length ? data.feeConfigs : defaultFeeConfigs(),
+        enrollments: (data.enrollments && typeof data.enrollments === 'object') ? data.enrollments : {},
+        payments: Array.isArray(data.payments) ? data.payments : []
+      };
+      safeStorage.set(DATA_KEY, JSON.stringify(merged));
+      loadDb();
+      if (activeUser) renderAll();
+      refreshCloudModalDiagnostics();
+      toast(`⬇️ Pulled ${db.students.length} student(s) & ${db.payments.length} receipt(s) from Firebase Cloud.`);
+    } catch (e) {
+      toast('Failed to pull from cloud: ' + (e?.message || e));
+    }
   });
 
   $('btnSaveCloudConfig').addEventListener('click', () => {
@@ -1755,6 +2151,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   }
 
   function initAuth() {
+    // Load local register data FIRST so cloud sync sees existing local students/payments
+    loadDb();
+
     let hadStoredAuth = false;
     try {
       const rawStr = safeStorage.get(AUTH_KEY);
@@ -1795,6 +2194,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       setCloudUiState('local', 'Local Mode');
     }
 
+    // If active register is empty on this device, check if a previous auto-backup exists
+    autoRecoverEmptyLocalIfAvailable();
+
     // Auto-restore persistent session if "Keep me signed in" was active
     try {
       const savedSessionUserId = safeStorage.get(SESSION_KEY);
@@ -1808,6 +2210,53 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     } catch (e) {}
 
     refreshLoginScreenMode();
+  }
+
+  function autoRecoverEmptyLocalIfAvailable() {
+    if (db.students.length > 0 || db.payments.length > 0) return false;
+    const prevObj = getPreviousBackupObject();
+    if (prevObj && (prevObj.students.length > 0 || prevObj.payments.length > 0)) {
+      safeStorage.set(DATA_KEY, prevObj.raw);
+      loadDb();
+      return true;
+    }
+    return false;
+  }
+
+  function refreshDataRecoveryAlertBar() {
+    const bar = $('dataRecoveryAlertBar');
+    const txt = $('dataRecoveryAlertText');
+    const btns = $('dataRecoveryAlertBtns');
+    if (!bar || !txt || !btns) return;
+
+    const isEmpty = (db.students.length === 0 && db.payments.length === 0);
+    const prevObj = getPreviousBackupObject();
+    const hasPrev = Boolean(prevObj && (prevObj.students.length > 0 || prevObj.payments.length > 0));
+
+    if (!isEmpty && !hasPrev) {
+      bar.classList.add('hidden');
+      bar.style.display = 'none';
+      return;
+    }
+
+    if (isEmpty) {
+      bar.classList.remove('hidden');
+      bar.style.display = 'flex';
+      txt.innerHTML = `⚠️ <b>No students or receipts currently showing.</b> Pull from Firebase Cloud, restore a JSON backup, or click <b>Master Students</b> / <b>Bulk CSV Import</b> to add students.`;
+      btns.innerHTML = `
+        <button type="button" class="btn sm cloud-setup-trigger">☁️ Check Cloud / Pull</button>
+        <button type="button" class="btn secondary sm" id="btnAlertGoBulk">⬆ Bulk CSV Import</button>
+      `;
+      const goBulk = document.getElementById('btnAlertGoBulk');
+      if (goBulk) goBulk.onclick = () => switchView('bulk');
+      // Re-bind cloud-setup-trigger on newly injected button
+      btns.querySelectorAll('.cloud-setup-trigger').forEach((b) => {
+        b.onclick = () => document.querySelector('.cloud-setup-trigger')?.click();
+      });
+    } else {
+      bar.classList.add('hidden');
+      bar.style.display = 'none';
+    }
   }
 
   function enterApp(user, saveSession = true) {
@@ -1922,9 +2371,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       $('recSecretKey').placeholder = 'Enter your Secret Recovery Key';
       $('recLegacyNewKeyWrap').classList.add('hidden');
     } else {
-      $('recModalIntro').innerHTML = 'Your existing Admin account has no Recovery Key yet. Enter your <b>Firebase Project ID</b> (owner verification) to set a new PIN and Recovery Key.';
-      $('recSecretKeyLabel').textContent = 'Firebase Project ID * (Owner Verification)';
-      $('recSecretKey').placeholder = 'Enter your Firebase Project ID';
+      $('recModalIntro').innerHTML = 'This Admin account has no recovery key. Project ID cannot verify ownership. Use an existing PIN or contact the verified system owner.';
+      $('recSecretKeyLabel').textContent = 'Recovery unavailable';
+      $('recSecretKey').placeholder = 'Recovery unavailable';
       $('recLegacyNewKeyWrap').classList.remove('hidden');
     }
   }
@@ -1962,20 +2411,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         return;
       }
     } else {
-      // Legacy Admin account created before Recovery Key existed: verify Firebase Project ID
-      const expectedProjId = getStoredCloudSettings()?.config?.projectId || DEFAULT_FIREBASE_CONFIG?.projectId || '';
-      if (!expectedProjId || secretInp !== expectedProjId) {
-        err.textContent = 'Incorrect Firebase Project ID. Only the Firebase project owner can claim an unconfigured Admin account.';
-        err.classList.remove('hidden');
-        return;
-      }
-      const newRKey = $('recSetNewRecoveryKey').value.trim();
-      if (newRKey.length < 6) {
-        err.textContent = 'Create a Secret Admin Recovery Key of at least 6 characters.';
-        err.classList.remove('hidden');
-        return;
-      }
-      setUserRecoveryKey(adminAcc, newRKey);
+      // A Firebase Project ID is public configuration, not proof of ownership.
+      // Fail closed rather than allowing it to reset an administrator account.
+      err.textContent = 'This administrator account has no recovery key. For security, Project ID recovery is disabled. Sign in with the existing PIN or provision a new administrator through a verified owner-controlled process.';
+      err.classList.remove('hidden');
+      return;
     }
 
     if (!isTenDigitPin(p1)) {
@@ -2118,10 +2558,28 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
   function saveDb() {
     const prev = safeStorage.get(DATA_KEY);
+    const next = JSON.stringify(db);
+    if (!safeStorage.set(DATA_KEY, next)) {
+      // Do not claim success or upload data that could not be persisted locally.
+      if (prev) {
+        try {
+          const rollback = JSON.parse(prev);
+          db.students = Array.isArray(rollback.students) ? rollback.students : [];
+          db.feeConfigs = Array.isArray(rollback.feeConfigs) ? rollback.feeConfigs : defaultFeeConfigs();
+          db.enrollments = rollback.enrollments && typeof rollback.enrollments === 'object' ? rollback.enrollments : {};
+          db.payments = Array.isArray(rollback.payments) ? rollback.payments : [];
+          // Also restore the in-memory fallback used when localStorage is blocked.
+          safeStorage.set(DATA_KEY, prev);
+        } catch (e) {}
+      }
+      toast('Save failed: this browser could not store the changes. No cloud upload was attempted. Check device storage/privacy settings and try again.');
+      renderAll();
+      return false;
+    }
     if (prev) safeStorage.set(DATA_KEY + '_previous', prev);
-    safeStorage.set(DATA_KEY, JSON.stringify(db));
     pushRegisterToCloud(false);
     renderAll();
+    return true;
   }
 
   /* =========================================================================
@@ -2344,11 +2802,48 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       .sort((a, b) => Number(a.slno || 0) - Number(b.slno || 0));
 
     if (!students.length) {
+      let extraHtml = '';
+      if (db.students.length > 0) {
+        // Check if another Academic Year has enrollments for this fee section
+        const otherYearWithData = Object.keys(db.enrollments || {}).find((yr) => {
+          if (yr === activeYear) return false;
+          const m = db.enrollments[yr]?.[cfg.id];
+          return m && Object.keys(m).some((sid) => db.students.some((s) => s.id === sid));
+        });
+        if (otherYearWithData) {
+          const cnt = Object.keys(db.enrollments[otherYearWithData][cfg.id]).length;
+          extraHtml += `<div style="margin-top:10px"><button type="button" class="btn green sm" data-switch-year="${esc(otherYearWithData)}">Switch to AY ${esc(otherYearWithData)} (${cnt} enrolled students found)</button></div>`;
+        } else {
+          extraHtml += `<p class="note" style="margin-top:6px">You have <b>${db.students.length}</b> student(s) in Master Students. Click <b>👥 Select Students from Master List</b> above to enroll them here.</p>`;
+        }
+      } else {
+        const prevObj = getPreviousBackupObject();
+        if (prevObj && prevObj.students.length > 0) {
+          extraHtml += `<div style="margin-top:10px"><button type="button" class="btn amber sm" id="btnInlineRecoverPrev">♻️ Recover Previous Local Backup (${prevObj.students.length} students, ${prevObj.payments.length} receipts)</button></div>`;
+        } else {
+          extraHtml += `<p class="note" style="margin-top:6px">If your data is on another device or offline HTML file, open it there and tap <b>☁️ Firebase Sync → ⬆ Push Local → Cloud</b> (or restore a JSON backup under <b>Backup &amp; Export</b>).</p>`;
+        }
+      }
       $('regTableContainer').innerHTML = `
         <div class="empty">
           <p style="font-size:14px;font-weight:700;color:#334155;margin-bottom:6px">No students enrolled in ${esc(cfg.name)} (${activeYear}) yet.</p>
           <p class="note">Click <b>👥 Select Students from Master List</b> above to pick students for this register, or import via CSV.</p>
+          ${extraHtml}
         </div>`;
+      const swBtn = $('regTableContainer').querySelector('[data-switch-year]');
+      if (swBtn) {
+        swBtn.addEventListener('click', () => {
+          activeYear = swBtn.dataset.switchYear;
+          $('regYearSelect').value = activeYear;
+          $('bulkTargetYear').value = activeYear;
+          $('mpYear').value = activeYear;
+          renderAll();
+        });
+      }
+      const recBtn = document.getElementById('btnInlineRecoverPrev');
+      if (recBtn) {
+        recBtn.addEventListener('click', restorePreviousAutoBackupInPlace);
+      }
       return;
     }
 
@@ -2772,7 +3267,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   function createPaymentRecord(st, cfg, year, month, amount, mode, date, reference) {
     const p = {
       id: makeId(),
-      receipt: 'FEE-' + Date.now().toString().slice(-8),
+      receipt: 'FEE-' + (window.crypto && typeof window.crypto.randomUUID === 'function'
+        ? window.crypto.randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase()
+        : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).toUpperCase()),
       studentId: st.id,
       admno: st.admno,
       studentName: st.name,
@@ -3857,6 +4354,50 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   $('btnDownloadBackup').addEventListener('click', () => {
     downloadText(`psaup_fee_backup_${todayStr()}.json`, JSON.stringify({ ...db, exportedAt: new Date().toISOString() }, null, 2), 'application/json');
   });
+  function getPreviousBackupObject() {
+    try {
+      const raw = safeStorage.get(DATA_KEY + '_previous');
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.students)) {
+        return {
+          raw,
+          students: parsed.students,
+          payments: Array.isArray(parsed.payments) ? parsed.payments : []
+        };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function restorePreviousAutoBackupInPlace() {
+    const prevObj = getPreviousBackupObject();
+    if (!prevObj) { toast('No previous auto-backup found on this browser.'); return; }
+    if (!confirm(`Restore previous auto-backup (${prevObj.students.length} students, ${prevObj.payments.length} receipts) and sync to Firebase Cloud?`)) return;
+    safeStorage.set(DATA_KEY, prevObj.raw);
+    loadDb();
+    saveDb();
+    toast(`♻️ Restored ${db.students.length} students & ${db.payments.length} receipts!`);
+  }
+
+  function updateBackupPanelStatus() {
+    const sumEl = $('backupSyncSummary');
+    if (sumEl) {
+      const prevObj = getPreviousBackupObject();
+      const prevTxt = prevObj ? ` · Previous Auto-Backup: ${prevObj.students.length} students` : '';
+      sumEl.textContent = `Current Device Data: ${db.students.length} Master Student(s), ${db.payments.length} Payment Receipt(s)${prevTxt}`;
+    }
+    const restPrevBtn = $('btnRestorePrevInPlace');
+    if (restPrevBtn) {
+      const prevObj = getPreviousBackupObject();
+      const show = Boolean(prevObj && prevObj.students.length > 0);
+      restPrevBtn.classList.toggle('hidden', !show);
+      if (show) restPrevBtn.textContent = `♻️ Restore Previous Auto-Backup (${prevObj.students.length} students)`;
+    }
+  }
+
+  $('btnRestorePrevInPlace').addEventListener('click', restorePreviousAutoBackupInPlace);
+
   $('btnDownloadPrevBackup').addEventListener('click', () => {
     const prev = safeStorage.get(DATA_KEY + '_previous');
     if (!prev) { toast('No previous auto-backup available yet.'); return; }
@@ -4008,6 +4549,8 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     renderManualPayForm();
     renderHistory();
     renderPending();
+    updateBackupPanelStatus();
+    refreshDataRecoveryAlertBar();
     renderUsers();
   }
 
