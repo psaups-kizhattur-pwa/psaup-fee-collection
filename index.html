@@ -222,46 +222,46 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     </div>
 
     <!-- First-Time Setup -->
-    <div id="setupFields" class="hidden">
+    <form id="setupFields" class="hidden" novalidate>
       <div class="field">
         <label for="setupUser">Administrator Username</label>
-        <input id="setupUser" value="admin" autocomplete="username" placeholder="e.g. admin">
+        <input id="setupUser" value="admin" autocomplete="username" placeholder="e.g. admin" required>
       </div>
       <div class="field">
-        <label for="setupPin">Create 10-Digit Numeric PIN</label>
+        <label for="setupPin" style="display:flex;justify-content:space-between"><span>Create 10-Digit Numeric PIN</span><span id="setupPinCount" style="color:#64748b;font-weight:700">0/10 digits</span></label>
         <div class="pin-wrap">
-          <input id="setupPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="new-password" placeholder="Enter 10 digits">
+          <input id="setupPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Enter 10 digits" required>
           <button type="button" class="btn secondary sm toggle-pin" data-target="setupPin">Show</button>
         </div>
       </div>
       <div class="field">
-        <label for="setupPin2">Confirm 10-Digit PIN</label>
+        <label for="setupPin2" style="display:flex;justify-content:space-between"><span>Confirm 10-Digit PIN</span><span id="setupPin2Count" style="color:#64748b;font-weight:700">0/10 digits</span></label>
         <div class="pin-wrap">
-          <input id="setupPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="new-password" placeholder="Re-enter 10 digits">
+          <input id="setupPin2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Re-enter 10 digits" required>
           <button type="button" class="btn secondary sm toggle-pin" data-target="setupPin2">Show</button>
         </div>
       </div>
       <div class="field">
         <label for="setupRecoveryKey">Secret Admin Recovery Key * <span style="font-weight:400;color:#64748b">(Required to reset PIN later)</span></label>
         <div class="pin-wrap">
-          <input id="setupRecoveryKey" type="password" autocomplete="off" placeholder="Min 6 chars (e.g. secret word/code)">
+          <input id="setupRecoveryKey" type="password" autocomplete="off" placeholder="Min 6 chars (e.g. secret word/code)" required>
           <button type="button" class="btn secondary sm toggle-pin" data-target="setupRecoveryKey">Show</button>
         </div>
       </div>
       <div id="setupError" class="err-box hidden"></div>
-      <button type="button" class="btn" id="setupBtn" style="width:100%;margin-top:6px">Create Administrator Account</button>
-    </div>
+      <button type="submit" class="btn" id="setupBtn" style="width:100%;margin-top:6px">Create Administrator Account</button>
+    </form>
 
     <!-- Returning Login -->
-    <div id="loginFields">
+    <form id="loginFields" novalidate>
       <div class="field">
         <label for="loginUser">Username</label>
-        <input id="loginUser" value="admin" autocomplete="username" placeholder="Enter username">
+        <input id="loginUser" value="admin" autocomplete="username" placeholder="Enter username" required>
       </div>
       <div class="field">
-        <label for="loginPin">10-Digit PIN</label>
+        <label for="loginPin" style="display:flex;justify-content:space-between"><span>10-Digit PIN</span><span id="loginPinCount" style="color:#64748b;font-weight:700">0/10 digits</span></label>
         <div class="pin-wrap">
-          <input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="current-password" placeholder="Enter 10-digit PIN">
+          <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter 10-digit PIN" required>
           <button type="button" class="btn secondary sm toggle-pin" data-target="loginPin">Show</button>
         </div>
       </div>
@@ -272,8 +272,8 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         <button type="button" id="forgotPinBtn" style="background:none;border:0;color:#2f5ee5;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline">Forgot PIN? (Admin Recovery)</button>
       </div>
       <div id="loginError" class="err-box hidden"></div>
-      <button type="button" class="btn" id="loginBtn" style="width:100%;margin-top:8px">Login</button>
-    </div>
+      <button type="submit" class="btn" id="loginBtn" style="width:100%;margin-top:8px">Login</button>
+    </form>
 
     <p class="login-note">
       <b>Phone &amp; Laptop Sync:</b> Connect your free Firebase Firestore project once under <b>☁️ Cloud Sync</b> so your Admin PIN, students, and fee registers stay synced across all devices.
@@ -298,7 +298,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   </header>
 
   <main class="wrap">
-    <div id="recoveryWarnBanner" class="warn-box hidden" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div id="recoveryWarnBanner" class="warn-box hidden" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <span>🛡️ <b>Security Notice:</b> Set your <b>Secret Admin Recovery Key</b> so only you can reset a forgotten PIN.</span>
       <button type="button" class="btn amber sm" id="btnJumpRecoverySetup">Set Recovery Key Now</button>
     </div>
@@ -636,9 +636,15 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         <p class="note">Only someone who knows this Secret Recovery Key (or has Google Console access to your Firebase project) can reset a forgotten Admin PIN.</p>
         <form id="recoveryKeyForm">
           <div class="row">
-            <div class="field"><label for="rkCurrentPin">Confirm Current 10-Digit Admin PIN *</label><input id="rkCurrentPin" type="password" inputmode="numeric" maxlength="10" required placeholder="Current 10-digit PIN"></div>
-            <div class="field"><label for="rkNewKey">New Secret Recovery Key * (Min 6 chars)</label><input id="rkNewKey" type="password" autocomplete="off" required placeholder="e.g. secret word or phrase"></div>
-            <div class="field"><label for="rkConfirmKey">Confirm Recovery Key *</label><input id="rkConfirmKey" type="password" autocomplete="off" required placeholder="Re-enter recovery key"></div>
+            <div class="field"><label for="rkCurrentPin">Confirm Current 10-Digit Admin PIN *</label>
+              <div class="pin-wrap"><input id="rkCurrentPin" type="password" inputmode="numeric" required placeholder="Current 10-digit PIN"><button type="button" class="btn secondary sm toggle-pin" data-target="rkCurrentPin">Show</button></div>
+            </div>
+            <div class="field"><label for="rkNewKey">New Secret Recovery Key * (Min 6 chars)</label>
+              <div class="pin-wrap"><input id="rkNewKey" type="password" autocomplete="off" required placeholder="e.g. secret word or phrase"><button type="button" class="btn secondary sm toggle-pin" data-target="rkNewKey">Show</button></div>
+            </div>
+            <div class="field"><label for="rkConfirmKey">Confirm Recovery Key *</label>
+              <div class="pin-wrap"><input id="rkConfirmKey" type="password" autocomplete="off" required placeholder="Re-enter recovery key"><button type="button" class="btn secondary sm toggle-pin" data-target="rkConfirmKey">Show</button></div>
+            </div>
           </div>
           <div class="actions">
             <button type="submit" class="btn green">Save Secret Recovery Key</button>
@@ -658,7 +664,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
             <div class="field"><label for="uFullName">Staff Name *</label><input id="uFullName" required placeholder="e.g. Sindhu Teacher"></div>
             <div class="field"><label for="uUsername">Username *</label><input id="uUsername" required autocomplete="off" placeholder="Unique username"></div>
             <div class="field"><label for="uRole">Role</label><select id="uRole"><option>Teacher</option><option>HM</option><option>Accountant</option><option>MDMS</option></select></div>
-            <div class="field"><label for="uPin">10-Digit PIN *</label><input id="uPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="10 numeric digits"></div>
+            <div class="field"><label for="uPin">10-Digit PIN *</label><div class="pin-wrap"><input id="uPin" type="password" inputmode="numeric" required placeholder="10 numeric digits"><button type="button" class="btn secondary sm toggle-pin" data-target="uPin">Show</button></div></div>
           </div>
           <div class="actions"><button type="submit" class="btn">Create User Account</button></div>
         </form>
@@ -784,9 +790,15 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   <div class="dialog">
     <h3>🔑 Change My 10-Digit PIN</h3>
     <form id="changePinForm">
-      <div class="field"><label>Current 10-Digit PIN</label><input id="oldPinInput" type="password" inputmode="numeric" maxlength="10" required></div>
-      <div class="field" style="margin-top:9px"><label>New 10-Digit PIN</label><input id="newPinInput" type="password" inputmode="numeric" maxlength="10" required></div>
-      <div class="field" style="margin-top:9px"><label>Confirm New 10-Digit PIN</label><input id="confirmPinInput" type="password" inputmode="numeric" maxlength="10" required></div>
+      <div class="field"><label>Current 10-Digit PIN</label>
+        <div class="pin-wrap"><input id="oldPinInput" type="password" inputmode="numeric" required><button type="button" class="btn secondary sm toggle-pin" data-target="oldPinInput">Show</button></div>
+      </div>
+      <div class="field" style="margin-top:9px"><label>New 10-Digit PIN</label>
+        <div class="pin-wrap"><input id="newPinInput" type="password" inputmode="numeric" required><button type="button" class="btn secondary sm toggle-pin" data-target="newPinInput">Show</button></div>
+      </div>
+      <div class="field" style="margin-top:9px"><label>Confirm New 10-Digit PIN</label>
+        <div class="pin-wrap"><input id="confirmPinInput" type="password" inputmode="numeric" required><button type="button" class="btn secondary sm toggle-pin" data-target="confirmPinInput">Show</button></div>
+      </div>
       <div class="actions" style="justify-content:flex-end">
         <button type="button" class="btn secondary" data-close-modal="changePinModal">Cancel</button>
         <button type="submit" class="btn">Update PIN</button>
@@ -905,7 +917,10 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     <div id="cloudModalStatus" class="note" style="margin-top:8px;font-weight:700"></div>
 
     <div class="actions" style="justify-content:space-between;margin-top:14px">
-      <button type="button" class="btn danger sm" id="btnDisconnectCloud">Disconnect Cloud</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn danger sm" id="btnDisconnectCloud">Disconnect</button>
+        <button type="button" class="btn secondary sm" id="btnTestCloudConn">🔄 Test Connection</button>
+      </div>
       <div style="display:flex;gap:8px">
         <button type="button" class="btn secondary" data-close-modal="cloudModal">Cancel</button>
         <button type="button" class="btn green" id="btnSaveCloudConfig">Save &amp; Connect Sync</button>
@@ -931,27 +946,40 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       <h3>🛡️ Verified Admin PIN Recovery</h3>
       <button type="button" class="btn secondary sm" data-close-modal="recoveryModal">✕</button>
     </div>
-    <p class="note">To prevent unauthorized resets, you must verify your <b>Secret Admin Recovery Key</b> before setting a new 10-digit PIN.</p>
-    <form id="recoveryResetForm">
+    <p class="note" id="recModalIntro">Verify your <b>Secret Admin Recovery Key</b> before setting a new 10-digit PIN.</p>
+    <form id="recoveryResetForm" novalidate>
       <div class="field">
         <label for="recAdminUser">Admin Username *</label>
         <input id="recAdminUser" value="admin" required placeholder="e.g. admin">
       </div>
       <div class="field" style="margin-top:9px">
-        <label for="recSecretKey">Secret Admin Recovery Key *</label>
+        <label for="recSecretKey" id="recSecretKeyLabel">Secret Admin Recovery Key *</label>
         <div class="pin-wrap">
           <input id="recSecretKey" type="password" autocomplete="off" required placeholder="Enter your Secret Recovery Key">
           <button type="button" class="btn secondary sm toggle-pin" data-target="recSecretKey">Show</button>
         </div>
       </div>
+      <div id="recLegacyNewKeyWrap" class="field hidden" style="margin-top:9px">
+        <label for="recSetNewRecoveryKey">Create New Secret Admin Recovery Key * (Min 6 chars)</label>
+        <div class="pin-wrap">
+          <input id="recSetNewRecoveryKey" type="password" autocomplete="off" placeholder="Set a secret word/phrase for future resets">
+          <button type="button" class="btn secondary sm toggle-pin" data-target="recSetNewRecoveryKey">Show</button>
+        </div>
+      </div>
       <div class="row" style="margin-top:9px">
         <div class="field">
           <label for="recNewPin">New 10-Digit PIN *</label>
-          <input id="recNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="10 numeric digits">
+          <div class="pin-wrap">
+            <input id="recNewPin" type="password" inputmode="numeric" required placeholder="10 numeric digits">
+            <button type="button" class="btn secondary sm toggle-pin" data-target="recNewPin">Show</button>
+          </div>
         </div>
         <div class="field" style="grid-column:span 2">
           <label for="recConfirmPin">Confirm New 10-Digit PIN *</label>
-          <input id="recConfirmPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="10" required placeholder="Re-enter 10 digits">
+          <div class="pin-wrap">
+            <input id="recConfirmPin" type="password" inputmode="numeric" required placeholder="Re-enter 10 digits">
+            <button type="button" class="btn secondary sm toggle-pin" data-target="recConfirmPin">Show</button>
+          </div>
         </div>
       </div>
       <div id="recoveryError" class="err-box hidden"></div>
@@ -1126,6 +1154,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   const AUTH_KEY = 'school_fee_auth_v1';
   const ROLE_KEY = 'school_fee_roles_v1';
   const SESSION_KEY = 'school_fee_session_v1';
+  const LAST_USER_KEY = 'school_fee_last_user_v1';
   const CLOUD_CFG_KEY = 'school_fee_firebase_cfg_v1';
 
   const ROLES = ['Admin', 'HM', 'Teacher', 'Accountant', 'MDMS'];
@@ -1228,7 +1257,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     return null;
   }
 
-  function setCloudUiState(state, label) {
+  let lastCloudErrorMsg = '';
+  function setCloudUiState(state, label, detailMsg = '') {
+    if (detailMsg) lastCloudErrorMsg = detailMsg;
     const badge = $('cloudStatusBadge');
     const txt = $('cloudStatusText');
     const loginBanner = $('loginCloudBanner');
@@ -1247,8 +1278,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       if (state === 'synced') {
         loginTxt.innerHTML = `☁️ <b>Cloud Synced (${esc(fsSchoolId)}):</b> Phone &amp; Laptop share the same PIN &amp; data.`;
         if (loginBtn) loginBtn.textContent = 'Settings';
+      } else if (state === 'syncing') {
+        loginTxt.innerHTML = `⏳ <b>Connecting to Firebase (${esc(fsSchoolId)})...</b> Checking cloud sync.`;
+        if (loginBtn) loginBtn.textContent = 'Status';
       } else if (state === 'error') {
-        loginTxt.innerHTML = `⚠️ <b>Cloud Connection Issue:</b> Check internet or Firebase rules.`;
+        loginTxt.innerHTML = `⚠️ <b>Cloud Sync Issue:</b> ${esc(lastCloudErrorMsg || 'Enable Firestore Test Mode in Firebase Console.')}`;
         if (loginBtn) loginBtn.textContent = 'Fix';
       } else {
         loginTxt.innerHTML = `☁️ <b>Local Mode:</b> Connect Firebase to sync phone &amp; laptop.`;
@@ -1277,7 +1311,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       });
       setCloudUiState('synced', 'Cloud Synced');
     } catch (e) {
-      setCloudUiState('error', 'Sync Error');
+      setCloudUiState('error', 'Sync Error', e?.code || e?.message || 'Permission denied');
     }
   }
 
@@ -1299,8 +1333,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       setCloudUiState('synced', 'Cloud Synced');
       if (showToastOnSuccess) toast('☁️ All records pushed to Firebase Cloud.');
     } catch (e) {
-      setCloudUiState('error', 'Sync Error');
-      if (showToastOnSuccess) toast('Failed to push to Firebase. Check Firestore rules.');
+      const reason = e?.code || e?.message || 'Permission denied';
+      setCloudUiState('error', 'Sync Error', reason);
+      if (showToastOnSuccess) toast(`Failed to push to Firebase (${reason}). Check Firestore Rules.`);
     }
   }
 
@@ -1310,7 +1345,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       return;
     }
     if (typeof window.firebase === 'undefined') {
-      setCloudUiState('error', 'SDK Offline');
+      setCloudUiState('error', 'SDK Offline', 'Firebase SDK failed to load. Check internet.');
       return;
     }
     try {
@@ -1327,7 +1362,6 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         app = firebase.initializeApp(settings.config);
       }
       fsDb = app.firestore();
-      fsDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
       if (fsUnsubAuth) { fsUnsubAuth(); fsUnsubAuth = null; }
       if (fsUnsubReg) { fsUnsubReg(); fsUnsubReg = null; }
@@ -1335,7 +1369,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       setCloudUiState('syncing', 'Connecting...');
 
       // 1. Real-time listener for Auth & Role Settings
-      fsUnsubAuth = schoolDocRef('auth').onSnapshot((snap) => {
+      fsUnsubAuth = schoolDocRef('auth').onSnapshot({ includeMetadataChanges: false }, (snap) => {
         cloudAuthPendingCheck = false;
         setCloudUiState('synced', 'Cloud Synced');
         if (!snap.exists) {
@@ -1351,26 +1385,44 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           safeStorage.set(AUTH_KEY, JSON.stringify(authUsers));
           safeStorage.set(ROLE_KEY, JSON.stringify(roleEnabled));
           if (!activeUser) {
+            const savedSessionUserId = safeStorage.get(SESSION_KEY);
+            if (savedSessionUserId) {
+              const u = authUsers.find((x) => x.id === savedSessionUserId);
+              if (u && u.status !== 'disabled' && roleEnabled[u.role] !== false) {
+                enterApp(u, false);
+                return;
+              }
+            }
             refreshLoginScreenMode();
           } else {
             const updatedMe = authUsers.find((x) => x.id === activeUser.id);
-            if (updatedMe) activeUser = updatedMe;
+            if (updatedMe) {
+              activeUser = updatedMe;
+              $('signedInAs').textContent = `Signed in: ${activeUser.name} (${activeUser.role})`;
+            }
+            const warnBanner = $('recoveryWarnBanner');
+            if (warnBanner) {
+              const showWarn = (activeUser.role === 'Admin' && !activeUser.recoveryHash);
+              warnBanner.classList.toggle('hidden', !showWarn);
+              warnBanner.style.display = showWarn ? 'flex' : 'none';
+            }
             renderUsers();
           }
         }
-      }, () => {
+      }, (err) => {
         cloudAuthPendingCheck = false;
-        setCloudUiState('error', 'Cloud Error');
-        if (!activeUser && !authUsers.length) {
-          $('loginIntro').textContent = '⚠️ Could not reach Firebase Cloud to verify existing Admin account. Check internet or Firestore rules.';
-        }
+        const reason = err?.code === 'permission-denied'
+          ? 'Firestore Rules blocked access (set rules to allow read, write).'
+          : (err?.message || 'Unable to reach Firestore.');
+        setCloudUiState('error', 'Cloud Error', reason);
+        if (!activeUser) refreshLoginScreenMode();
       });
 
       // 2. Real-time listener for Students, Fee Sections, Enrollments & Payments
-      fsUnsubReg = schoolDocRef('register').onSnapshot((snap) => {
+      fsUnsubReg = schoolDocRef('register').onSnapshot({ includeMetadataChanges: false }, (snap) => {
         setCloudUiState('synced', 'Cloud Synced');
         if (!snap.exists) {
-          if (db.students.length || db.payments.length) pushRegisterToCloud(false);
+          if (db.students.length || db.payments.length) pushRegisterToCloud(isManualConnect);
           return;
         }
         const data = snap.data() || {};
@@ -1379,8 +1431,9 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
         const cloudHasData = (Array.isArray(data.students) && data.students.length > 0) || (Array.isArray(data.payments) && data.payments.length > 0);
         const localHasData = db.students.length > 0 || db.payments.length > 0;
 
-        if (!cloudHasData && localHasData && isManualConnect) {
-          pushRegisterToCloud(true);
+        // Safe guard: never overwrite populated local records with an empty cloud document
+        if (!cloudHasData && localHasData) {
+          pushRegisterToCloud(isManualConnect);
           return;
         }
 
@@ -1396,11 +1449,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           renderAll();
           toast('☁️ Synced latest updates from cloud.');
         }
-      }, () => {
-        setCloudUiState('error', 'Cloud Error');
+      }, (err) => {
+        setCloudUiState('error', 'Cloud Error', err?.code || err?.message || 'Sync failed');
       });
     } catch (e) {
-      setCloudUiState('error', 'Config Error');
+      setCloudUiState('error', 'Config Error', e?.message || 'Invalid Firebase config');
     }
   }
 
@@ -1446,6 +1499,36 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     if (!fsDb) { toast('Connect Firebase Cloud Sync first.'); return; }
     pushAuthToCloud();
     pushRegisterToCloud(true);
+  });
+
+  $('btnTestCloudConn').addEventListener('click', async () => {
+    const statusEl = $('cloudModalStatus');
+    if (!fsDb) {
+      statusEl.textContent = '⚠️ Not connected yet. Click "Save & Connect Sync" first.';
+      statusEl.style.color = 'var(--amber)';
+      return;
+    }
+    statusEl.textContent = '⏳ Testing read/write with Firebase Firestore...';
+    statusEl.style.color = '#1e3a8a';
+    try {
+      const pingRef = schoolDocRef('_ping');
+      await pingRef.set({ checkedAt: new Date().toISOString(), device: DEVICE_SESSION_ID });
+      const snap = await pingRef.get();
+      if (snap.exists) {
+        setCloudUiState('synced', 'Cloud Synced');
+        statusEl.textContent = `✅ Connected & Writable! Project: ${fsDb.app.options.projectId} · Workspace: ${fsSchoolId}`;
+        statusEl.style.color = 'var(--green)';
+        if (authUsers.length) await pushAuthToCloud();
+        if (db.students.length || db.payments.length) await pushRegisterToCloud(false);
+      }
+    } catch (e) {
+      const msg = e?.code === 'permission-denied'
+        ? '❌ Permission Denied: Open Firebase Console → Firestore Database → Rules and set allow read, write: if true;'
+        : `❌ Connection Failed: ${e?.message || e}`;
+      setCloudUiState('error', 'Sync Error', e?.code || 'Error');
+      statusEl.textContent = msg;
+      statusEl.style.color = 'var(--red)';
+    }
   });
 
   /* =========================================================================
@@ -1520,10 +1603,22 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       authUsers = [];
     }
 
+    const lastUser = safeStorage.get(LAST_USER_KEY);
+    if (lastUser && $('loginUser')) $('loginUser').value = lastUser;
+
     // Start Firebase sync immediately so login screen receives cloud users if available
     const cloudSettings = getStoredCloudSettings();
     if (cloudSettings) {
-      if (!authUsers.length) cloudAuthPendingCheck = true;
+      if (!authUsers.length) {
+        cloudAuthPendingCheck = true;
+        // Fallback timeout: never leave login screen blank if network is slow
+        setTimeout(() => {
+          if (cloudAuthPendingCheck && !activeUser) {
+            cloudAuthPendingCheck = false;
+            refreshLoginScreenMode();
+          }
+        }, 3500);
+      }
       connectFirebaseCloud(cloudSettings, false);
     } else {
       setCloudUiState('local', 'Local Mode');
@@ -1546,6 +1641,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
 
   function enterApp(user, saveSession = true) {
     activeUser = user;
+    safeStorage.set(LAST_USER_KEY, user.username);
     if (saveSession) {
       if ($('rememberSessionChk')?.checked) safeStorage.set(SESSION_KEY, user.id);
       else safeStorage.remove(SESSION_KEY);
@@ -1555,15 +1651,34 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('signedInAs').textContent = `Signed in: ${user.name} (${user.role})`;
     const warnBanner = $('recoveryWarnBanner');
     if (warnBanner) {
-      warnBanner.classList.toggle('hidden', !(user.role === 'Admin' && !user.recoveryHash));
+      const showWarn = (user.role === 'Admin' && !user.recoveryHash);
+      warnBanner.classList.toggle('hidden', !showWarn);
+      warnBanner.style.display = showWarn ? 'flex' : 'none';
     }
     loadDb();
     renderAll();
   }
 
+  const PIN_COUNTER_MAP = {
+    setupPin: 'setupPinCount',
+    setupPin2: 'setupPin2Count',
+    loginPin: 'loginPinCount'
+  };
+  function updatePinCounter(id, len) {
+    const cEl = PIN_COUNTER_MAP[id] ? $(PIN_COUNTER_MAP[id]) : null;
+    if (!cEl) return;
+    cEl.textContent = len === 10 ? '✓ 10/10 digits' : `${len}/10 digits`;
+    cEl.style.color = len === 10 ? 'var(--green)' : '#64748b';
+  }
+
   ['setupPin', 'setupPin2', 'loginPin', 'uPin', 'oldPinInput', 'newPinInput', 'confirmPinInput', 'rkCurrentPin', 'recNewPin', 'recConfirmPin'].forEach((id) => {
     const el = $(id);
-    if (el) el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 10); });
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const clean = el.value.replace(/\D/g, '').slice(0, 10);
+      if (el.value !== clean) el.value = clean;
+      updatePinCounter(id, clean.length);
+    });
   });
 
   document.querySelectorAll('.toggle-pin').forEach((btn) => {
@@ -1576,20 +1691,21 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     });
   });
 
-  $('setupBtn').addEventListener('click', () => {
+  $('setupFields').addEventListener('submit', (e) => {
+    e.preventDefault();
     if (authUsers.length > 0) {
       refreshLoginScreenMode();
       toast('An Administrator account already exists.');
       return;
     }
     const username = $('setupUser').value.trim();
-    const p1 = $('setupPin').value.trim();
-    const p2 = $('setupPin2').value.trim();
+    const p1 = $('setupPin').value.replace(/\D/g, '');
+    const p2 = $('setupPin2').value.replace(/\D/g, '');
     const rKey = $('setupRecoveryKey').value.trim();
     const err = $('setupError');
     err.classList.add('hidden');
     if (!username) { err.textContent = 'Please enter an Administrator username.'; err.classList.remove('hidden'); return; }
-    if (!isTenDigitPin(p1)) { err.textContent = 'PIN must be exactly 10 numeric digits (0–9).'; err.classList.remove('hidden'); return; }
+    if (!isTenDigitPin(p1)) { err.textContent = `PIN must be exactly 10 numeric digits (currently ${p1.length}/10).`; err.classList.remove('hidden'); return; }
     if (p1 !== p2) { err.textContent = 'PIN confirmation does not match.'; err.classList.remove('hidden'); return; }
     if (rKey.length < 6) { err.textContent = 'Secret Admin Recovery Key must be at least 6 characters.'; err.classList.remove('hidden'); return; }
     const adminUser = { id: makeId(), name: 'Super Administrator', username, role: 'Admin', status: 'active' };
@@ -1601,14 +1717,15 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     enterApp(adminUser, true);
   });
 
-  $('loginBtn').addEventListener('click', async () => {
+  $('loginFields').addEventListener('submit', async (e) => {
+    e.preventDefault();
     const username = $('loginUser').value.trim().toLowerCase();
-    const pin = $('loginPin').value.trim();
+    const pin = $('loginPin').value.replace(/\D/g, '');
     const err = $('loginError');
     err.classList.add('hidden');
     if (!username) { err.textContent = 'Please enter your username.'; err.classList.remove('hidden'); return; }
-    if (!isTenDigitPin(pin)) { err.textContent = 'Please enter your exact 10-digit numeric PIN.'; err.classList.remove('hidden'); return; }
-    const u = authUsers.find((x) => String(x.username || '').toLowerCase() === username);
+    if (!isTenDigitPin(pin)) { err.textContent = `Please enter all 10 numeric digits (currently ${pin.length}/10).`; err.classList.remove('hidden'); return; }
+    const u = authUsers.find((x) => String(x.username || '').trim().toLowerCase() === username);
     if (!u || !(await verifyUserPin(u, pin))) {
       err.textContent = 'Incorrect username or 10-digit PIN.';
       err.classList.remove('hidden');
@@ -1622,49 +1739,76 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     enterApp(u, true);
   });
 
-  ['loginUser', 'loginPin'].forEach((id) => {
-    $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('loginBtn').click(); });
-  });
-  ['setupUser', 'setupPin', 'setupPin2', 'setupRecoveryKey'].forEach((id) => {
-    $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('setupBtn').click(); });
-  });
-
   /* Verified Admin PIN Recovery Modal */
+  function syncRecoveryModalFields() {
+    const uname = $('recAdminUser').value.trim().toLowerCase();
+    const adminAcc = authUsers.find((u) => u.role === 'Admin' && String(u.username || '').trim().toLowerCase() === uname)
+      || authUsers.find((u) => u.role === 'Admin');
+    const hasKey = Boolean(adminAcc && adminAcc.recoveryHash);
+    if (hasKey) {
+      $('recModalIntro').innerHTML = 'Verify your <b>Secret Admin Recovery Key</b> before setting a new 10-digit PIN.';
+      $('recSecretKeyLabel').textContent = 'Secret Admin Recovery Key *';
+      $('recSecretKey').placeholder = 'Enter your Secret Recovery Key';
+      $('recLegacyNewKeyWrap').classList.add('hidden');
+    } else {
+      $('recModalIntro').innerHTML = 'Your existing Admin account has no Recovery Key yet. Enter your <b>Firebase Project ID</b> (owner verification) to set a new PIN and Recovery Key.';
+      $('recSecretKeyLabel').textContent = 'Firebase Project ID * (Owner Verification)';
+      $('recSecretKey').placeholder = 'Enter your Firebase Project ID';
+      $('recLegacyNewKeyWrap').classList.remove('hidden');
+    }
+  }
+
   $('forgotPinBtn').addEventListener('click', () => {
     $('recoveryResetForm').reset();
     $('recoveryError').classList.add('hidden');
     const adminAcc = authUsers.find((u) => u.role === 'Admin');
     if (adminAcc) $('recAdminUser').value = adminAcc.username;
+    syncRecoveryModalFields();
     $('recoveryModal').classList.remove('hidden');
   });
+  $('recAdminUser').addEventListener('input', syncRecoveryModalFields);
 
   $('recoveryResetForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const err = $('recoveryError');
     err.classList.add('hidden');
     const uname = $('recAdminUser').value.trim().toLowerCase();
-    const rKey = $('recSecretKey').value.trim();
-    const p1 = $('recNewPin').value.trim();
-    const p2 = $('recConfirmPin').value.trim();
+    const secretInp = $('recSecretKey').value.trim();
+    const p1 = $('recNewPin').value.replace(/\D/g, '');
+    const p2 = $('recConfirmPin').value.replace(/\D/g, '');
 
-    const adminAcc = authUsers.find((u) => u.role === 'Admin' && String(u.username || '').toLowerCase() === uname);
+    const adminAcc = authUsers.find((u) => u.role === 'Admin' && String(u.username || '').trim().toLowerCase() === uname);
     if (!adminAcc) {
       err.textContent = 'Administrator username not found.';
       err.classList.remove('hidden');
       return;
     }
-    if (!adminAcc.recoveryHash) {
-      err.textContent = 'No Recovery Key was configured yet for this Admin account. Log in with your current PIN to set one, or delete the "auth" document in your Firebase Console.';
-      err.classList.remove('hidden');
-      return;
+
+    if (adminAcc.recoveryHash) {
+      if (!verifyUserRecoveryKey(adminAcc, secretInp)) {
+        err.textContent = 'Incorrect Secret Admin Recovery Key. PIN reset denied.';
+        err.classList.remove('hidden');
+        return;
+      }
+    } else {
+      // Legacy Admin account created before Recovery Key existed: verify Firebase Project ID
+      const expectedProjId = getStoredCloudSettings()?.config?.projectId || DEFAULT_FIREBASE_CONFIG?.projectId || '';
+      if (!expectedProjId || secretInp !== expectedProjId) {
+        err.textContent = 'Incorrect Firebase Project ID. Only the Firebase project owner can claim an unconfigured Admin account.';
+        err.classList.remove('hidden');
+        return;
+      }
+      const newRKey = $('recSetNewRecoveryKey').value.trim();
+      if (newRKey.length < 6) {
+        err.textContent = 'Create a Secret Admin Recovery Key of at least 6 characters.';
+        err.classList.remove('hidden');
+        return;
+      }
+      setUserRecoveryKey(adminAcc, newRKey);
     }
-    if (!verifyUserRecoveryKey(adminAcc, rKey)) {
-      err.textContent = 'Incorrect Secret Admin Recovery Key. PIN reset denied.';
-      err.classList.remove('hidden');
-      return;
-    }
+
     if (!isTenDigitPin(p1)) {
-      err.textContent = 'New PIN must be exactly 10 numeric digits.';
+      err.textContent = `New PIN must be exactly 10 numeric digits (currently ${p1.length}/10).`;
       err.classList.remove('hidden');
       return;
     }
@@ -1679,6 +1823,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('recoveryModal').classList.add('hidden');
     $('loginUser').value = adminAcc.username;
     $('loginPin').value = '';
+    updatePinCounter('loginPin', 0);
     toast('✅ Identity verified! Admin PIN updated & synced across devices.');
   });
 
@@ -1710,6 +1855,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     saveAuth();
     $('recoveryKeyForm').reset();
     $('recoveryWarnBanner').classList.add('hidden');
+    $('recoveryWarnBanner').style.display = 'none';
     renderUsers();
     toast('🛡️ Secret Admin Recovery Key saved & synced to cloud.');
   });
@@ -1720,6 +1866,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('appShell').classList.add('hidden');
     $('loginScreen').classList.remove('hidden');
     $('loginPin').value = '';
+    updatePinCounter('loginPin', 0);
     refreshLoginScreenMode();
   });
 
@@ -2457,14 +2604,22 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   /* =========================================================================
      12. MASTER STUDENTS, PROMOTE CLASS, MANAGE FEES, MANUAL PAY, HISTORY, PENDING
      ========================================================================= */
-  function renderMasterStudents() {
+  function renderMasterFormFees() {
     $('stFormYearLabel').textContent = activeYear;
-    $('stFormFeeChecks').innerHTML = db.feeConfigs.map((f) => `
+    const editId = $('editStudentId').value;
+    $('stFormFeeChecks').innerHTML = db.feeConfigs.map((f) => {
+      const enr = editId ? getYearEnrollMap(activeYear, f.id)[editId] : null;
+      const checked = editId ? Boolean(enr) : (f.id === 'pta_fund');
+      const rateVal = enr ? enr.rate : f.defaultRate;
+      return `
       <label class="fee-chip">
-        <span><input type="checkbox" class="st-form-fee-chk" value="${esc(f.id)}" ${f.id === 'pta_fund' ? 'checked' : ''}> <b>${esc(f.icon + ' ' + f.name)}</b></span>
-        <input type="number" class="st-form-fee-rate" data-fid="${esc(f.id)}" value="${f.defaultRate}" min="1" style="width:82px;min-height:30px;padding:3px 6px">
-      </label>`).join('');
+        <span><input type="checkbox" class="st-form-fee-chk" value="${esc(f.id)}" ${checked ? 'checked' : ''}> <b>${esc(f.icon + ' ' + f.name)}</b></span>
+        <input type="number" class="st-form-fee-rate" data-fid="${esc(f.id)}" value="${rateVal}" min="1" style="width:82px;min-height:30px;padding:3px 6px">
+      </label>`;
+    }).join('');
+  }
 
+  function renderMasterStudents() {
     const q = $('masterSearch').value.trim().toLowerCase();
     const cl = $('masterClass').value.trim().toLowerCase();
     const dv = $('masterDiv').value.trim().toLowerCase();
@@ -2548,6 +2703,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     $('stSlno').value = db.students.length + 1;
     $('studentFormTitle').textContent = 'Add Student to Master Register';
     $('saveStudentBtn').textContent = 'Save Student';
+    renderMasterFormFees();
   }
   $('cancelStudentEdit').addEventListener('click', clearMasterForm);
   ['masterSearch', 'masterClass', 'masterDiv'].forEach((id) => $(id).addEventListener('input', renderMasterStudents));
@@ -2595,9 +2751,11 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     if (low === 'ukg') return '1';
     const romanMap = { I: 'II', II: 'III', III: 'IV', IV: 'V', V: 'VI', VI: 'VII', VII: 'GRADUATE' };
     if (romanMap[s.toUpperCase()]) return romanMap[s.toUpperCase()];
-    if (/^\d+$/.test(s)) {
-      const n = Number(s);
-      return n >= 7 ? 'GRADUATE' : String(n + 1);
+    const m = s.match(/^(.*?)(\d+)(\D*)$/);
+    if (m) {
+      const n = Number(m[2]);
+      if (n >= 7) return 'GRADUATE';
+      return `${m[1]}${n + 1}${m[3]}`;
     }
     return s;
   }
@@ -2825,9 +2983,12 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
     const delId = e.target.closest('[data-del-fee]')?.dataset.delFee;
     if (delId) {
       const cfg = getFeeConfig(delId);
-      if (!confirm(`Delete fee section "${cfg.name}"?`)) return;
+      if (!confirm(`Delete fee section "${cfg.name}"? Past payment receipts will be preserved.`)) return;
       db.feeConfigs = db.feeConfigs.filter((f) => f.id !== delId);
+      Object.values(db.enrollments).forEach((yrObj) => { delete yrObj[delId]; });
+      if (activeFeeId === delId) activeFeeId = db.feeConfigs[0]?.id || 'pta_fund';
       saveDb();
+      toast(`Deleted "${cfg.name}".`);
     }
   });
 
@@ -2928,6 +3089,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
           <td data-label="Actions" style="white-space:nowrap">
             <button type="button" class="btn secondary sm" data-hist-rec="${p.id}">View</button>
             <button type="button" class="btn green sm" data-hist-wa="${p.id}">WhatsApp</button>
+            ${activeUser?.role === 'Admin' ? `<button type="button" class="btn danger sm" data-hist-del="${p.id}" title="Delete erroneous payment">Delete</button>` : ''}
           </td>
         </tr>`).join('')
       : '<tr><td colspan="10" class="empty">No payment records found.</td></tr>';
@@ -2941,6 +3103,14 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       const p = db.payments.find((x) => x.id === wid);
       const st = db.students.find((s) => s.id === p?.studentId);
       if (p) openWa(st?.mobile, `Receipt ${p.receipt}\nStudent: ${p.studentName} (Adm: ${p.admno})\nFee: ${p.feeType} (${p.month} ${p.year})\nPaid: ${money(p.amount)}\nDate: ${p.date}`);
+    }
+    const did = e.target.closest('[data-hist-del]')?.dataset.histDel;
+    if (did && activeUser?.role === 'Admin') {
+      const p = db.payments.find((x) => x.id === did);
+      if (!p || !confirm(`Delete receipt ${p.receipt} (${money(p.amount)} for ${p.studentName})?`)) return;
+      db.payments = db.payments.filter((x) => x.id !== did);
+      saveDb();
+      toast(`Deleted receipt ${p.receipt}.`);
     }
   });
   $('btnExportPaymentsCsv').addEventListener('click', () => {
@@ -3369,6 +3539,16 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
       if (m) m.classList.add('hidden');
     });
   });
+  document.querySelectorAll('.modal').forEach((m) => {
+    m.addEventListener('click', (e) => {
+      if (e.target === m) m.classList.add('hidden');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal:not(.hidden)').forEach((m) => m.classList.add('hidden'));
+    }
+  });
 
   document.querySelectorAll('.install-trigger').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -3385,6 +3565,7 @@ tfoot td{background:#f1f5fb;font-weight:800;border-top:2px solid #cbd5e1;positio
   function renderAll() {
     renderGlobalStats();
     renderTabs();
+    renderMasterFormFees();
     renderMasterStudents();
     renderFeeConfigs();
     renderManualPayForm();
